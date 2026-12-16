@@ -26,7 +26,7 @@ O agendador é um cron: só decide quando o coletor roda. É o coletor que verif
 | Tabela | Campos principais | Chave |
 |---|---|---|
 | `observacoes` | indicador, referencia, valor, unidade, recebida_em | `(indicador, referencia)` |
-| `coletas` | indicador, data_coleta, executada_em, resultado, detalhe | identificador próprio |
+| `coletas` | indicador, data_coleta, executada_em, resultado, novas, repetidas, conflitos, rejeitados | identificador próprio |
 
 ### O que acontece com cada observação recebida
 
@@ -73,8 +73,8 @@ O intervalo de 30 minutos é uma premissa: como o dado é diário, tentar com ma
 
 São dois públicos, com necessidades diferentes:
 
-- **Equipe comercial:** vê o aviso no painel, com a referência e o motivo do atraso. Não recebe alerta.
-- **Operação:** recebe um alerta quando alguém precisa agir.
+- **Equipe comercial:** vê o aviso no painel, com a referência e o motivo do atraso, e copia um texto para o cliente que já leva a ressalva. Não recebe alerta.
+- **Operação:** recebe um alerta quando alguém precisa agir. A visão da operação mostra os alertas abertos e as coletas.
 
 ### Regras para o alerta não ser ignorado
 
@@ -112,7 +112,7 @@ Logs: <link>
 
 ### Como é enviado
 
-O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição.
+O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local; o envio entra com o ambiente no GCP.
 
 Cada alerta é disparado de propósito em homologação antes de ir para produção, porque um alerta nunca testado não é confiável.
 

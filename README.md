@@ -2,7 +2,7 @@
 
 Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiável de cada série e avisa quando ele está atrasado. Os dados são fictícios, do enunciado do case.
 
-Em construção: a lógica, a saída no terminal e a página web estão prontas. Falta a publicação no GCP.
+Em construção: a lógica, a saída no terminal e as páginas do comercial e da operação estão prontas. Falta a publicação no GCP.
 
 ## Pré-requisitos
 
@@ -35,14 +35,20 @@ IPCA (mensal)
 
 Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node.
 
-### Página web
+### Páginas web
 
 ```bash
 npm run build
 npm start
 ```
 
-Abra http://localhost:3000. A página mostra a mesma consulta do terminal. O cenário é processado uma vez, quando o servidor inicia, e cada visita só lê os dados gravados. Para desenvolver, use `npm run dev`.
+| Endereço | Para quem | O que mostra |
+|---|---|---|
+| http://localhost:3000 | Comercial | A mesma consulta do terminal e um texto pronto para o cliente |
+| http://localhost:3000/operacao | Operação | O que exige ação, com impacto e próximo passo, e as coletas feitas |
+| http://localhost:3000/api/saude | Monitoramento | 200 se o painel consegue ler os dados, 503 se não |
+
+O servidor escreve no terminal uma linha JSON para cada coleta e cada alerta. O cenário é processado uma vez, quando o servidor inicia, e cada visita só lê os dados gravados. Para desenvolver, use `npm run dev`.
 
 ## Verificações
 
@@ -50,7 +56,7 @@ Abra http://localhost:3000. A página mostra a mesma consulta do terminal. O cen
 npm test
 npm run lint
 npm run typecheck
-npm run build && npm run test:pagina   # abre a página no servidor real
+npm run build && npm run test:pagina   # abre as páginas no servidor real
 ```
 
 As duas verificações pedidas no case:
@@ -69,7 +75,7 @@ As duas verificações pedidas no case:
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md) e [`specs/002-pagina-web`](specs/002-pagina-web/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md) e [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura

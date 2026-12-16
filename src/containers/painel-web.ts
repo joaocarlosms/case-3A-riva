@@ -1,5 +1,6 @@
 import { FIM_DO_DIA_2 } from "../configs/cenario.ts";
 import type { SituacaoSerie } from "../domain/tipos.ts";
+import type { SituacaoOperacao } from "../services/consulta-operacao.ts";
 import { criarPainelLocal, processarCenario, type Painel } from "./painel.ts";
 
 // O Next.js pode carregar a inicialização e a página em cópias separadas deste módulo.
@@ -24,8 +25,17 @@ export async function iniciarServidor(criar?: () => Promise<Painel>): Promise<vo
   }
 }
 
-/** É o único acesso da página aos dados: só lê o que já foi gravado. */
+// As páginas só têm acesso às funções abaixo, que leem o que já foi gravado.
+
 export async function consultarFimDoDia2(): Promise<SituacaoSerie[]> {
+  return painelPreparado().consultar(FIM_DO_DIA_2.esperadas);
+}
+
+export async function consultarOperacaoDoDia2(): Promise<SituacaoOperacao> {
+  return painelPreparado().consultarOperacao(FIM_DO_DIA_2.esperadas);
+}
+
+function painelPreparado(): Painel {
   if (!servidor.painelDoCase) throw new Error("O cenário do case não foi preparado");
-  return servidor.painelDoCase.consultar(FIM_DO_DIA_2.esperadas);
+  return servidor.painelDoCase;
 }

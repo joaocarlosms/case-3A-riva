@@ -1,6 +1,7 @@
 import { COLETAS } from "../configs/cenario.ts";
 import type { Expectativa, Fonte, Indicador, Repositorio } from "../domain/tipos.ts";
 import { coletar } from "../services/coletor.ts";
+import { consultarOperacao } from "../services/consulta-operacao.ts";
 import { consultar } from "../services/consulta.ts";
 import { fonteExemplos } from "../services/fonte-exemplos.ts";
 import { criarRepositorioPglite } from "../services/repositorio-pglite.ts";
@@ -13,6 +14,7 @@ export function montarPainel(fonte: Fonte, repositorio: Repositorio) {
     coletar: (indicador: Indicador, dataColeta: string) =>
       coletar(fonte, repositorio, indicador, dataColeta),
     consultar: (esperadas: Expectativa[]) => consultar(repositorio, esperadas),
+    consultarOperacao: (esperadas: Expectativa[]) => consultarOperacao(repositorio, esperadas),
     encerrar: () => repositorio.encerrar(),
   };
 }

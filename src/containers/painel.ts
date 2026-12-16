@@ -1,0 +1,39 @@
+import { COLETAS } from "../configs/cenario.ts";
+import type { Expectativa, Fonte, Indicador, Repositorio } from "../domain/tipos.ts";
+import { coletar } from "../services/coletor.ts";
+import { consultarOperacao } from "../services/consulta-operacao.ts";
+import { consultar } from "../services/consulta.ts";
+import { fonteExemplos } from "../services/fonte-exemplos.ts";
+import { eventoDeAlerta, type Registrar } from "../services/registro.ts";
+import { criarRepositorioPglite } from "../services/repositorio-pglite.ts";
+
+export type Painel = ReturnType<typeof montarPainel>;
+
+/**
+ * Liga a fonte e o banco à coleta e à consulta. Trocar de ambiente é trocar os argumentos.
+ * Sem `registrar`, nada é escrito no log, como no comando de terminal.
+ */
+export function montarPainel(fonte: Fonte, repositorio: Repositorio, registrar?: Registrar) {
+  return {
+    coletar: (indicador: Indicador, dataColeta: string) =>
+      coletar(fonte, repositorio, indicador, dataColeta, registrar),
+    consultar: (esperadas: Expectativa[]) => consultar(repositorio, esperadas),
+    consultarOperacao: (esperadas: Expectativa[]) => consultarOperacao(repositorio, esperadas),
+    /** Para o fim do dia: registra uma vez cada problema que exige ação. */
+    async registrarAlertas(esperadas: Expectativa[]) {
+      const { alertas } = await consultarOperacao(repositorio, esperadas);
+      for (const alerta of alertas) registrar?.(eventoDeAlerta(alerta));
+    },
+    encerrar: () => repositorio.encerrar(),
+  };
+}
+
+/** Ambiente local: respostas do anexo e banco em memória. */
+export async function criarPainelLocal(registrar?: Registrar) {
+  return montarPainel(fonteExemplos, await criarRepositorioPglite(), registrar);
+}
+
+/** Executa as coletas do dia 1 e do dia 2, na ordem do case. */
+export async function processarCenario(painel: Painel): Promise<void> {
+  for (const { indicador, dataColeta } of COLETAS) await painel.coletar(indicador, dataColeta);
+}

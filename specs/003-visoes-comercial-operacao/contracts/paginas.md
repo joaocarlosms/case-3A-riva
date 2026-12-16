@@ -37,7 +37,7 @@ Outros alertas, que o cenário do case não gera:
 
 ```text
 CDI de 10/06/2026 tem valores divergentes
-Impacto  O painel mantém 0,040%.
+Impacto  O valor gravado foi mantido: 0,040%.
 Motivo   gravado 0,040%; recebido 0,050%
 Ação     Conferir na publicação oficial qual valor está correto.
 
@@ -47,6 +47,8 @@ Motivo   1 item fora do contrato em 10/06/2026
 Ação     Verificar a última versão publicada e se o contrato da fonte mudou.
 ```
 
+- Valores divergentes aparecem com todas as casas decimais, para a diferença não sumir no arredondamento.
+- Motivo do problema de contrato, conforme a coleta: "1 item fora do contrato em 10/06/2026", "erro na chamada à fonte em 10/06/2026" ou "resposta da fonte fora do contrato em 10/06/2026".
 - Conflito sem valor gravado: "Nenhum valor dessa referência foi gravado."
 - Série sem dados: "O painel não mostra valor para esta série."
 - Sem alertas: "Nenhum problema exige ação agora."

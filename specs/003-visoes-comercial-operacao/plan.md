@@ -89,6 +89,7 @@ src/
     ├── coletor.ts                # muda: registra cada coleta
     ├── consulta-operacao.ts      # novo: alertas e coletas
     ├── registro.ts               # novo: eventos em JSON
+    ├── saude.ts                  # novo: monta a resposta 200 ou 503, testável sem o Next.js
     └── repositorio-pglite.ts     # muda: quantidades e lista de coletas
 
 tests/
@@ -96,6 +97,7 @@ tests/
 ├── texto-cliente.test.ts         # novo
 ├── registro.test.ts              # novo
 ├── operacao.test.ts              # novo: visão da operação
+├── saude.test.ts                 # novo
 └── ...                           # coleta, repositorio, pagina e servidor.e2e mudam
 ```
 

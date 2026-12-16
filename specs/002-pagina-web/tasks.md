@@ -40,12 +40,12 @@ description: "Tarefas da entrega: página web do painel"
 
 **Independent Test**: abrir `/` e comparar com `npm run saida`.
 
-- [ ] T004 [US1] Escrever tests/pagina.test.ts e confirmar que falha: com o painel do cenário, o conteúdo tem todos os campos de contracts/pagina.md e os textos são os das funções do terminal; 10 consultas não chamam a fonte de novo nem alteram observações
-- [ ] T005 [US1] Implementar src/containers/painel-web.ts, conforme research.md (item 2): preparar recebe como criar o painel, para ser testável, e só a consulta é exposta à página
-- [ ] T006 [US1] Implementar src/components/cartao-serie.tsx e src/components/situacao-atual.tsx com `SituacaoSerie.indicador`, `SituacaoSerie.ultima`, `SituacaoSerie.status`, `SituacaoSerie.motivo` e a orientação (data-model.md) e a estrutura de contracts/pagina.md
-- [ ] T007 [US1] Implementar src/instrumentation.ts, que prepara o cenário uma vez quando o servidor inicia
-- [ ] T008 [US1] Implementar src/app/page.tsx: título, aviso, data e as séries dentro de `<Suspense>`, com `connection()`, conforme research.md (item 3)
-- [ ] T009 [US1] Escrever tests/servidor.e2e.ts, que inicia o servidor do build em uma porta livre, faz 10 visitas, confere os campos e uma única preparação, e encerra o servidor mesmo se falhar; criar o script `test:pagina` em package.json e executá-lo depois do build em .github/workflows/ci.yml
+- [X] T004 [US1] Escrever tests/pagina.test.ts e confirmar que falha: com o painel do cenário, o conteúdo tem todos os campos de contracts/pagina.md e os textos são os das funções do terminal; 10 consultas não chamam a fonte de novo nem alteram observações
+- [X] T005 [US1] Implementar src/containers/painel-web.ts, conforme research.md (item 2): preparar recebe como criar o painel, para ser testável, e só a consulta é exposta à página
+- [X] T006 [US1] Implementar src/components/cartao-serie.tsx e src/components/situacao-atual.tsx com `SituacaoSerie.indicador`, `SituacaoSerie.ultima`, `SituacaoSerie.status`, `SituacaoSerie.motivo` e a orientação (data-model.md) e a estrutura de contracts/pagina.md
+- [X] T007 [US1] Implementar src/instrumentation.ts, que prepara o cenário uma vez quando o servidor inicia
+- [X] T008 [US1] Implementar src/app/page.tsx: título, aviso, data e as séries dentro de `<Suspense>`, com `connection()`, conforme research.md (item 3)
+- [X] T009 [US1] Escrever tests/servidor.e2e.ts, que inicia o servidor do build em uma porta livre, faz 10 visitas, confere os campos e uma única preparação, e encerra o servidor mesmo se falhar; criar o script `test:pagina` em package.json e executá-lo depois do build em .github/workflows/ci.yml
 
 **Checkpoint**: página funcionando com os dados do cenário.
 

@@ -68,7 +68,7 @@ Na implementação local não há retry: registra a falha e conserva o último v
 
 Substitui a escolha anterior (Java com Spring). Motivo: segundo informação recebida, o sistema atual da empresa usa Next.js.
 
-Proposta, a confirmar: regras em TypeScript puro, sem dependência do Next.js; comando de terminal para a saída do dia 2; uma página simples lendo a mesma consulta; SQLite na execução local.
+Decidido: regras em TypeScript puro, sem dependência do Next.js; comando de terminal para a saída do dia 2; uma página simples lendo a mesma consulta; banco local definido na decisão 9.
 
 ### 6. Infraestrutura: GCP
 
@@ -136,7 +136,7 @@ Decidido: além da execução local, publicar em um ambiente validado no GCP. É
 
 Proposto, a confirmar:
 
-- Banco local com PGlite (Postgres embutido, sem Docker) e Cloud SQL no GCP, para usar o mesmo SQL nos dois. Substitui a proposta de SQLite.
+- Decidido: banco local com PGlite (Postgres embutido, sem Docker) e Cloud SQL no GCP, para usar o mesmo SQL nos dois. Substitui a proposta de SQLite.
 - Fonte simulada publicada como um serviço pequeno, com as respostas do anexo, porque a API do case não existe.
 - Datas do cenário fixas (10 e 11/06/2026), com aviso de dados fictícios na tela.
 - Um projeto no GCP e uma instância de banco, com bases separadas para homologação e produção, para reduzir custo.
@@ -152,7 +152,7 @@ Decidido: alertar a operação em falha persistente e conflito. O detalhamento e
 
 ### 11. Execução serverless com Cloud Run
 
-Proposta: painel no Cloud Run (serviço) e coletor no Cloud Run Jobs, iniciado pelo Cloud Scheduler. O Cloud SQL não é serverless: fica ligado e cobra mesmo parado.
+Decidido: painel no Cloud Run (serviço) e coletor no Cloud Run Jobs, iniciado pelo Cloud Scheduler. O Cloud SQL não é serverless: fica ligado e cobra mesmo parado.
 
 Comparação com uma aplicação única em Next.js, em um servidor sempre ligado, com o cron no mesmo processo:
 
@@ -167,11 +167,30 @@ Comparação com uma aplicação única em Next.js, em um servidor sempre ligado
 | Rollback | Processo próprio | Por revisão do Cloud Run |
 | Dependência do provedor | Menor | Maior no agendador, nas permissões e nos alertas |
 
-Motivo: o uso é esporádico, e separar coletor e painel evita que um problema na coleta afete a consulta.
+Justificativa, a partir do problema:
+
+| Característica do problema | O que ela pede | Como o Cloud Run atende |
+|---|---|---|
+| A coleta dura pouco e roda poucas vezes por dia | Algo que ligue, trabalhe e desligue | Job iniciado pelo agendador |
+| A falha da coleta não pode derrubar o painel | Separação entre os dois | Painel e coletor rodam separados |
+| É preciso voltar à versão anterior com segurança | Versões guardadas | Revisões do Cloud Run |
+
+Custo aceito: mais peças para configurar e uma primeira abertura mais lenta. O maior gasto tende a ser o banco, que fica ligado nas duas opções.
+
+Escala não é o motivo da escolha: são duas séries e uma equipe interna. Para rodar localmente, serverless seria exagero, e por isso a versão local só precisa do Node.
 
 Quando reconsiderar: tráfego constante, necessidade de resposta sempre imediata ou equipe que já mantém servidores próprios.
 
 Cloud Run functions (equivalente ao Lambda) foi descartado: o Next.js é uma aplicação completa, e usar contêineres nos dois mantém um único processo de deploy.
+
+### 12. Produto e extras
+
+Os requisitos e critérios de aceite estão em `prd.md`. Decidido:
+
+- Entram: página web, aviso orientativo, teste de recuperação e diagnóstico de fonte ou versão.
+- IPCA com referência `05/2026` e 2 casas decimais; CDI com 3 casas.
+- Horários e calendário fixos no cenário local.
+- No GCP, link público (os dados são fictícios), agendador pausado e coleta iniciada manualmente.
 
 ## Alternativas descartadas
 
@@ -201,7 +220,5 @@ Cloud Run functions (equivalente ao Lambda) foi descartado: o Next.js é uma apl
 
 ## Em aberto
 
-- Banco na execução local (proposta: SQLite).
 - Infraestrutura: detalhar acessos, configurações, diagnóstico e valores de custo.
-- Confirmar os extras: aviso orientativo, diagnóstico de fonte ou versão e teste de recuperação.
 - Sequência de deploy em homologação e critério de rollback.

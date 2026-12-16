@@ -66,7 +66,7 @@ O status compara a última referência gravada com a esperada, e não a idade do
 
 1. **Na mesma execução:** até 3 tentativas com espera crescente, para instabilidades rápidas.
 2. **Nas execuções seguintes:** o agendador inicia o coletor a cada 30 minutos dentro da janela do dia. Se não falta nada, ele encerra sem chamar a fonte.
-3. **Falha persistente:** na terceira execução seguida com falha, cerca de 1 hora depois da primeira, o coletor gera um alerta por e-mail, sem esperar o fim da janela. Se a janela terminar sem a referência e sem esse alerta, a última execução do dia o gera. Isso cobre a fonte que responde, mas ainda não publicou.
+3. **Falha persistente:** na terceira execução seguida com falha, cerca de 1 hora depois da primeira, o coletor gera um alerta, sem esperar o fim da janela. Se a janela terminar sem a referência e sem esse alerta, a última execução do dia o gera. Isso cobre a fonte que responde, mas ainda não publicou.
 4. **Na manhã seguinte:** uma tentativa extra antes do expediente (por exemplo, às 7h). Se a fonte voltou durante a noite, o painel já abre atualizado; se não, o alerta sobe de urgência.
 5. **Quando a fonte volta:** o coletor busca todas as referências que faltam, não só a do dia.
 
@@ -91,7 +91,7 @@ São dois públicos, com necessidades diferentes:
 ### Regras para o alerta não ser ignorado
 
 1. **Só alerta o que exige ação.** Um 503 isolado fica apenas registrado, porque a próxima tentativa costuma resolver.
-2. **Um aviso por problema,** e não um a cada tentativa. Quem já foi avisado da falha persistente não recebe outro e-mail no fim da janela.
+2. **Um aviso por problema,** e não um a cada tentativa. Quem já foi avisado da falha persistente não recebe outro aviso no fim da janela.
 3. **Cada alerta tem um responsável definido.**
 4. **A mensagem traz o impacto e o próximo passo,** com link para os logs.
 5. **A normalização também é avisada,** para ninguém investigar o que já foi resolvido.
@@ -100,17 +100,17 @@ São dois públicos, com necessidades diferentes:
 
 A urgência depende do risco de alguém falar com um cliente usando um dado atrasado ou incorreto.
 
-| Situação | Canal | O que a operação faz |
+| Situação | Quando avisar | O que a operação faz |
 |---|---|---|
-| 3 execuções seguidas falharam com 503, 429 ou timeout | E-mail, na terceira falha | Verifica a fonte; o coletor continua tentando |
-| A janela do dia terminou sem a referência esperada e sem alerta anterior | E-mail | Verifica a fonte; ainda há uma tentativa antes do expediente |
-| A referência continua faltando após a tentativa da manhã | Chat da equipe, com o responsável marcado | Contata a fonte e avisa a equipe comercial |
-| Conflito: a fonte enviou valores diferentes para a mesma referência | Chat da equipe, na hora | Confere na publicação oficial e decide qual valor vale |
-| 400, 404 ou resposta 200 com itens fora do contrato | Chat da equipe, na hora | Verifica a última versão publicada e se o contrato da fonte mudou |
-| O coletor terminou com erro | Chat da equipe, na hora | Consulta os logs da execução |
-| A referência que faltava chegou | Mesmo canal do alerta | Nada: o problema está encerrado |
+| 3 execuções seguidas falharam com 503, 429 ou timeout | Na terceira falha | Verifica a fonte; o coletor continua tentando |
+| A janela do dia terminou sem a referência esperada e sem alerta anterior | No fim da janela | Verifica a fonte; ainda há uma tentativa antes do expediente |
+| A referência continua faltando após a tentativa da manhã | Na manhã seguinte, com urgência maior e o responsável marcado | Contata a fonte e avisa a equipe comercial |
+| Conflito: a fonte enviou valores diferentes para a mesma referência | Na hora | Confere na publicação oficial e decide qual valor vale |
+| 400, 404 ou resposta 200 com itens fora do contrato | Na hora | Verifica a última versão publicada e se o contrato da fonte mudou |
+| O coletor terminou com erro | Na hora | Consulta os logs da execução |
+| A referência que faltava chegou | Quando chega, no mesmo canal do alerta | Nada: o problema está encerrado |
 
-O chat é o que a equipe já usa no dia a dia. Um canal novo seria mais um lugar para ninguém olhar.
+O canal é uma configuração do monitoramento, e não do coletor: e-mail, chat da equipe, Telegram, WhatsApp ou outro. Deve ser um que a operação já acompanhe, porque um canal novo seria mais um lugar para ninguém olhar. Este projeto começa pelo e-mail, o mais simples de configurar. Telegram e WhatsApp precisam de uma integração a mais.
 
 Exemplo de alerta na manhã seguinte:
 
@@ -125,7 +125,7 @@ Logs: <link>
 
 ### Como é enviado
 
-O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` e a página `/demonstracao` mostram a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
+O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em uma mensagem no canal escolhido. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` e a página `/demonstracao` mostram a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
 
 Cada alerta é disparado de propósito em homologação antes de ir para produção, porque um alerta nunca testado não é confiável.
 
@@ -137,7 +137,7 @@ O valor gravado continua no painel até alguém decidir. Se o novo for o correto
 
 | Neste projeto | Documentado como evolução |
 |---|---|
-| Falha persistente e conflito, por e-mail, quando houver ambiente no GCP | Chat, aviso de normalização e alerta por ausência de execução |
+| Falha persistente e conflito, por e-mail, quando houver ambiente no GCP | Outros canais, aviso de normalização e alerta por ausência de execução |
 
 ### Limites conhecidos
 

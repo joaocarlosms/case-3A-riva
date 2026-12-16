@@ -6,6 +6,8 @@
 
 ## Estrutura
 
+O visual e a posição da linha do tempo mudaram na [entrega 006](../../006-visual-escuro/contracts/visual.md). Endereços, textos e regras abaixo continuam valendo.
+
 ```text
 Comercial   Operação   Demonstração
 

@@ -70,7 +70,7 @@ Na demonstração, a pessoa vê a notificação chegar à operação e o registr
 
 **Acceptance Scenarios**:
 
-1. **Dado** o momento das 19:00 de 11/06, **Quando** ele é mostrado, **Então** há uma notificação identificada como e-mail simulado, com data, hora e o problema, acima do alerta aberto.
+1. **Dado** o momento das 19:00 de 11/06, **Quando** ele é mostrado, **Então** há uma notificação identificada como simulada, com data, hora e o problema, acima do alerta aberto.
 2. **Dado** o momento das 19:30, **Quando** ele é mostrado, **Então** o alerta continua aberto e não há notificação.
 3. **Dado** o momento de 12/06, **Quando** ele é mostrado, **Então** há uma notificação do valor divergente.
 4. **Dado** os demais momentos, **Quando** são mostrados, **Então** não há notificação.
@@ -112,7 +112,7 @@ Todos são extras deste projeto.
 ### Measurable Outcomes
 
 - **SC-001**: As três páginas mostram os mesmos valores, situações, alertas e coletas de antes.
-- **SC-002**: Em 1366 × 768, os sete momentos da demonstração cabem na tela sem rolagem.
+- **SC-002**: Em 1366 × 768, os sete momentos da demonstração cabem na tela sem rolagem, com o registro do alerta fechado.
 - **SC-003**: A pessoa percorre a demonstração com 6 toques na seta para a direita.
 - **SC-004**: A avaliação automática de acessibilidade não aponta erros nas três páginas, e o contraste medido atende ao FR-010.
 - **SC-005**: Não há rolagem horizontal da página em 360 px.
@@ -124,5 +124,5 @@ Todos são extras deste projeto.
 - O protótipo aprovado é a referência visual. As correções combinadas são: trazer de volta a orientação ao comercial e mostrar o aviso antes da linha do tempo no celular.
 - O tema escuro é o único. Alternar entre claro e escuro fica fora.
 - O autor vai conferir o visual no projetor ou na tela da apresentação, porque o contraste real depende do equipamento.
-- No GCP, o monitoramento transformará o registro em e-mail (RF-17). Aqui, só o envio é simulado.
+- No GCP, o monitoramento transformará o registro em mensagem no canal configurado, começando pelo e-mail (RF-17). Pode ser também chat, Telegram ou WhatsApp, por isso a tela não cita um canal fixo. Aqui, só o envio é simulado.
 - Ficam fora: envio real, notificação do navegador, logotipo, biblioteca de componentes, gráficos, alternância de tema e mudanças nas regras.

@@ -86,7 +86,8 @@ Decidido. Motivo: a empresa utiliza GCP. Serviços propostos:
 - A coleta não tem endpoint público: o Scheduler inicia o job com permissão do IAM.
 - O painel só lê o banco; o coletor lê e grava.
 - Rollback: redirecionar o tráfego para a revisão anterior do Cloud Run. Não desfaz mudanças no banco, que precisam ser compatíveis com as duas versões.
-- Custo: o Cloud SQL é o principal, pois cobra mesmo parado. Confirmar valores na calculadora.
+- Custo: cerca de US$ 10 por mês, quase tudo do Cloud SQL, que cobra mesmo parado. A conta, os acessos e o diagnóstico estão em [infraestrutura.md](infraestrutura.md).
+- Proposto, a confirmar: região de Iowa no início, pelo preço e por serem dados fictícios; São Paulo em uso real. A página `/demonstracao` fica fora do GCP, porque o banco embutido exigiria um contêiner muito maior.
 
 ### 7. Organização de pastas
 
@@ -331,5 +332,5 @@ Outro episódio possível:
 
 ## Em aberto
 
-- Infraestrutura: detalhar acessos, configurações, diagnóstico e valores de custo.
+- Custo: confirmar na calculadora o IP público do Cloud SQL e os preços de São Paulo.
 - Sequência de deploy em homologação e critério de rollback.

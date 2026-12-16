@@ -60,12 +60,12 @@ description: "Tarefas da entrega: último valor confiável"
 
 - [X] T011 [P] [US1] Escrever tests/situacao.test.ts (vigente, atrasado, sem dados, coleta não executada e referência não publicada) e implementar src/domain/situacao.ts conforme a "Situação da série" de data-model.md
 - [X] T012 [P] [US1] Escrever tests/formatacao.test.ts e implementar src/common/utils/formatacao.ts: valores, referências, textos de motivo, orientação e o texto completo da saída, conforme contracts/saida-terminal.md
-- [ ] T013 [P] [US1] Escrever tests/fonte-exemplos.test.ts e implementar src/services/fonte-exemplos.ts, que devolve os exemplos por série e data e interrompe a execução se não houver arquivo, conforme contracts/api-fonte.md
-- [ ] T014 [US1] Implementar src/services/coletor.ts: buscar na fonte, aplicar `processarColeta` e gravar no repositório
-- [ ] T015 [US1] Implementar src/services/consulta.ts: ler o repositório e calcular a situação de cada série, sem receber a fonte
-- [ ] T016 [US1] Implementar src/containers/painel.ts, que liga fonte, repositório, coletor e consulta
-- [ ] T017 [US1] Escrever tests/cenario.test.ts: após o 503, o CDI continua 0,04 de 10/06/2026 e atrasado, o IPCA segue vigente, nenhuma observação muda e o texto é igual ao do contrato
-- [ ] T018 [US1] Implementar scripts/saida-dia-2.ts, que executa o cenário e imprime a saída
+- [X] T013 [P] [US1] Escrever tests/fonte-exemplos.test.ts e implementar src/services/fonte-exemplos.ts, que devolve os exemplos por série e data e interrompe a execução se não houver arquivo, conforme contracts/api-fonte.md
+- [X] T014 [US1] Implementar src/services/coletor.ts: buscar na fonte, aplicar `processarColeta` e gravar no repositório
+- [X] T015 [US1] Implementar src/services/consulta.ts: ler o repositório e calcular a situação de cada série, sem receber a fonte
+- [X] T016 [US1] Implementar src/containers/painel.ts, que liga fonte, repositório, coletor e consulta
+- [X] T017 [US1] Escrever tests/cenario.test.ts: após o 503, o CDI continua 0,04 de 10/06/2026 e atrasado, o IPCA segue vigente, nenhuma observação muda e o texto é igual ao do contrato
+- [X] T018 [US1] Implementar scripts/saida-dia-2.ts, que executa o cenário e imprime a saída
 
 **Checkpoint**: segunda verificação exigida pelo case atendida. É o MVP.
 
@@ -80,7 +80,7 @@ description: "Tarefas da entrega: último valor confiável"
 - [X] T019 [US3] Acrescentar a tests/coleta.test.ts os três cenários da US3 e implementar em src/domain/coleta.ts os conflitos com valor gravado e entre valores da mesma resposta, conforme `Coleta.conflitos` (data-model.md)
 - [X] T020 [P] [US3] Acrescentar a tests/repositorio.test.ts a gravação e a leitura de `Coleta.conflitos` (data-model.md) e completar src/services/repositorio-pglite.ts
 - [X] T021 [P] [US3] Acrescentar a tests/situacao.test.ts e src/domain/situacao.ts o motivo `conflito_de_valores`
-- [ ] T022 [US3] Acrescentar a tests/cenario.test.ts que o CDI exibido continua 0,040% após um conflito e após uma resposta inválida
+- [X] T022 [US3] Acrescentar a tests/cenario.test.ts que o CDI exibido continua 0,040% após um conflito e após uma resposta inválida
 
 ---
 
@@ -90,7 +90,7 @@ description: "Tarefas da entrega: último valor confiável"
 
 **Independent Test**: após o fim do dia 2, processar 10/06 e 11/06/2026 com dados criados por nós.
 
-- [ ] T023 [US4] Acrescentar a tests/cenario.test.ts a recuperação: só 11/06/2026 é acrescentada e o CDI fica vigente; identificar no teste que o dado não é do case
+- [X] T023 [US4] Acrescentar a tests/cenario.test.ts a recuperação: só 11/06/2026 é acrescentada e o CDI fica vigente; identificar no teste que o dado não é do case
 
 ---
 

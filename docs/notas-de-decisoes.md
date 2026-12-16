@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`). Faltam o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`), e visual escuro, com a notificação simulada (`specs/006-visual-escuro`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 

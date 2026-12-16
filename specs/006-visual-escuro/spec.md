@@ -81,7 +81,7 @@ Na demonstração, a pessoa vê a notificação chegar à operação e o registr
 - Celular de 360 px: tudo fica em uma coluna, e o aviso de dados criados por nós vem antes da linha do tempo.
 - Vários alertas ao mesmo tempo: cada um tem o próprio cartão.
 - Tabela de coletas maior que a tela: só a tabela rola, como hoje.
-- Sem JavaScript no navegador: as páginas e os links continuam funcionando; só a cópia e as setas não.
+- Sem JavaScript no navegador: só o título, o menu e "Consultando os dados..." aparecem, como já acontecia antes desta entrega. O painel precisa de JavaScript.
 - Projetor com pouco contraste: o texto principal e os valores têm contraste acima do mínimo.
 
 ## Requirements *(mandatory)*

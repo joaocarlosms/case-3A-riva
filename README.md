@@ -41,7 +41,7 @@ Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro d
 npm run demonstracao
 ```
 
-O cenário do case tem uma única falha. Este comando simula uma fonte fora do ar por várias execuções: o alerta sai na terceira falha seguida, não se repete e é encerrado quando o dado chega. Depois, mostra um valor divergente, que alerta na hora. Os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós. Nenhum e-mail é enviado. A página `/demonstracao` mostra a mesma sequência.
+O cenário do case tem uma única falha. Este comando simula uma fonte fora do ar por várias execuções: o alerta sai na terceira falha seguida, não se repete e é encerrado quando o dado chega. Depois, mostra um valor divergente, que alerta na hora. Os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós. Nenhum alerta é enviado de verdade. A página `/demonstracao` mostra a mesma sequência, avança com as setas do teclado e simula a notificação que a operação receberia, com o log que a gerou.
 
 ### Páginas web
 
@@ -84,7 +84,7 @@ As duas verificações pedidas no case:
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md) e [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md) e [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura

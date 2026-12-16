@@ -16,9 +16,11 @@
 ## 3. Setas do teclado
 
 - **Decision**: um componente de navegador que, ao receber a seta, aciona o link "Anterior" ou "Próximo" que já está na página.
-- **Rationale**: o destino continua definido em um só lugar, os links, e tudo funciona sem JavaScript.
+- **Rationale**: o destino continua definido em um só lugar, os links. O componente não precisa saber quantos momentos existem.
 - **Não age** com Alt, Ctrl, Shift ou Meta, nem quando o link está desativado. Alt com seta é o "voltar" do navegador.
 - **Alternatives considered**: guardar o momento no navegador, que perderia o ponto ao recarregar.
+
+**Sem JavaScript**: a primeira versão deste plano dizia que os links bastariam. A verificação no Chrome mostrou que não. O Next.js envia o título primeiro e os dados depois, na mesma resposta, e um script os coloca no lugar. Isso vale desde a entrega 002, e mudar exigiria abrir mão desse envio em partes.
 
 ## 4. Ordem do conteúdo
 
@@ -34,7 +36,7 @@
 
 - **Decision**: a página usa os alertas novos de cada execução, que o coletor já informa, e monta o registro com a mesma função que escreve no servidor.
 - **Rationale**: a decisão de avisar e o conteúdo são os reais; só o envio é simulado. O assunto segue o exemplo do system design.
-- **Registro**: fica fechado em um elemento `details`, que funciona sem JavaScript, e quebra em linhas, sem rolagem lateral própria, para não disputar as setas do teclado.
+- **Registro**: fica fechado em um elemento `details`, que abre e fecha sem código nosso, e quebra em linhas, sem rolagem lateral própria, para não disputar as setas do teclado.
 - **Alternatives considered**: notificação do navegador, que pediria permissão durante a apresentação; escrever no terminal do servidor, que misturaria os registros com os do case.
 
 ## 7. Fontes

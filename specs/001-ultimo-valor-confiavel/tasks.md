@@ -98,7 +98,7 @@ description: "Tarefas da entrega: último valor confiável"
 
 - [X] T024 [P] Atualizar README.md com o comando `npm run saida`, as duas verificações exigidas, a estrutura atual e o uso do Spec Kit
 - [X] T025 [P] Atualizar docs/notas-de-decisoes.md com o que foi implementado e o episódio de uso de IA
-- [ ] T026 Executar specs/001-ultimo-valor-confiavel/quickstart.md em uma cópia limpa do repositório e registrar o resultado na descrição do PR
+- [X] T026 Executar specs/001-ultimo-valor-confiavel/quickstart.md em uma cópia limpa do repositório e registrar o resultado na descrição do PR
 
 ---
 

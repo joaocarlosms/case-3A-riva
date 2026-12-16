@@ -77,6 +77,7 @@ Quando a fonte volta, o valor que faltava é recuperado e o aviso de atraso desa
 - Nenhuma observação válida foi gravada: a série aparece como "sem dados", sem valor.
 - A coleta prevista não foi executada: o CDI aparece atrasado, com o motivo "coleta não executada".
 - A fonte respondeu sem a referência esperada: o CDI aparece atrasado, com o motivo "referência não publicada".
+- A referência esperada chegou com valores divergentes e não foi gravada: a série aparece atrasada, com o motivo "valores divergentes".
 - A resposta traz uma referência posterior à data da coleta: é tratada como fora do contrato.
 - A fonte recusa a chamada por erro nosso: é registrada separadamente da indisponibilidade da fonte.
 

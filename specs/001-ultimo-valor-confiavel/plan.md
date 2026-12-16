@@ -79,7 +79,10 @@ src/
 scripts/saida-dia-2.ts            # npm run saida
 
 tests/
-├── coleta.test.ts                # repetição, conflito e validação
+├── validacao.test.ts             # contrato de uma observação
+├── coleta.test.ts                # repetição e conflito
+├── formatacao.test.ts            # textos da saída
+├── fonte-exemplos.test.ts        # exemplo inexistente é erro
 ├── situacao.test.ts              # status e motivo
 ├── repositorio.test.ts           # unicidade e gravação no banco
 └── cenario.test.ts               # fim do dia 2, saída e recuperação

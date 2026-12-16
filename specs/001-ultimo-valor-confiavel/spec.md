@@ -56,7 +56,8 @@ A equipe não deve ver um número que o sistema não consegue confirmar. Dados f
 
 1. **Dado** que o CDI de 10/06/2026 foi gravado com 0,040%, **Quando** a fonte envia outro valor para a mesma referência, **Então** o valor gravado é mantido e o conflito é registrado.
 2. **Dado** que uma referência ainda não foi gravada, **Quando** a mesma resposta traz dois valores diferentes para ela, **Então** nenhum é gravado e o conflito é registrado.
-3. **Dado** que uma resposta tem um item fora do contrato, **Quando** ela é processada, **Então** nada dela é gravado e a coleta é registrada como erro de contrato.
+3. **Dado** que uma resposta tem itens válidos e um item fora do contrato, **Quando** ela é processada, **Então** os válidos são gravados, o inválido é descartado e a quantidade de rejeitados fica registrada na coleta.
+4. **Dado** que nenhum item da resposta atende ao contrato, **Quando** ela é processada, **Então** nada é gravado e a coleta é registrada como erro de contrato.
 
 ---
 
@@ -78,6 +79,7 @@ Quando a fonte volta, o valor que faltava é recuperado e o aviso de atraso desa
 - A coleta prevista não foi executada: o CDI aparece atrasado, com o motivo "coleta não executada".
 - A fonte respondeu sem a referência esperada: o CDI aparece atrasado, com o motivo "referência não publicada".
 - A referência esperada chegou com valores divergentes e não foi gravada: a série aparece atrasada, com o motivo "valores divergentes".
+- A referência esperada não foi gravada e a coleta teve itens rejeitados: a série aparece atrasada, com o motivo "resposta da fonte fora do contrato".
 - A resposta traz uma referência posterior à data da coleta: é tratada como fora do contrato.
 - A fonte recusa a chamada por erro nosso: é registrada separadamente da indisponibilidade da fonte.
 
@@ -93,7 +95,7 @@ Quando a fonte volta, o valor que faltava é recuperado e o aviso de atraso desa
 - **FR-006**: O sistema DEVE calcular o status no momento da consulta, comparando a última referência gravada com a esperada: vigente, atrasado ou sem dados. (RF-06 e RF-07, case e premissa)
 - **FR-007**: O sistema DEVE informar o motivo do atraso e a orientação de uso. (RF-08 e RF-18, premissa)
 - **FR-008**: O sistema DEVE identificar a periodicidade de cada série e exibir valores e datas no formato brasileiro, com 3 casas decimais para o CDI e 2 para o IPCA. (RF-09 e RNF-04, premissa)
-- **FR-009**: O sistema DEVE rejeitar a resposta inteira se algum item fugir do contrato. (RF-10, premissa)
+- **FR-009**: O sistema DEVE descartar os itens fora do contrato, aproveitar os válidos e registrar na coleta quantos foram rejeitados. (RF-10, premissa)
 - **FR-010**: O sistema DEVE manter o valor gravado quando a fonte enviar outro para a mesma referência, e registrar o conflito. (RF-11, premissa)
 - **FR-011**: O sistema NÃO PODE gravar uma referência nova que chegue com valores diferentes na mesma resposta, e DEVE registrar o conflito. (RF-12, premissa)
 - **FR-012**: O sistema DEVE recuperar a referência que faltava quando a fonte voltar, sem duplicar as demais. (RF-19, premissa)

@@ -21,14 +21,15 @@
 | `data_coleta` | texto | `AAAA-MM-DD` |
 | `resultado` | texto | Ver abaixo |
 | `conflitos` | JSON | Observações recebidas que divergem; lista vazia se não houver |
+| `rejeitados` | número | Quantidade de itens fora do contrato; zero se não houver |
 | `executada_em` | data e hora | Preenchida pelo banco, só para auditoria |
 
 | Resultado | Quando |
 |---|---|
-| `sucesso` | 200 e todos os itens dentro do contrato, mesmo com repetidos ou conflitos |
+| `sucesso` | 200 com ao menos um item válido ou lista vazia, mesmo com repetidos, conflitos ou rejeitados |
 | `fonte_indisponivel` | 5xx ou 429 |
 | `erro_requisicao` | Outros códigos diferentes de 200 |
-| `resposta_invalida` | 200 com corpo ou item fora do contrato |
+| `resposta_invalida` | 200 com corpo que não é uma lista, ou sem nenhum item válido |
 
 Cada execução gera um registro novo. Se houver mais de uma no mesmo dia, a consulta usa a mais recente (maior `id`).
 
@@ -62,4 +63,5 @@ Cada execução gera um registro novo. Se houver mais de uma no mesmo dia, a con
 | Não existe | `coleta_nao_executada` |
 | Terminou com falha | O próprio resultado da coleta |
 | Teve conflito na referência esperada | `conflito_de_valores` |
+| Terminou com sucesso, sem a referência esperada e com itens rejeitados | `resposta_invalida` |
 | Terminou com sucesso, sem a referência esperada | `referencia_nao_publicada` |

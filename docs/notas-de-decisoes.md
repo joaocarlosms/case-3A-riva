@@ -60,7 +60,7 @@ O status da série (vigente ou atrasado) é separado do resultado da coleta (suc
 |---|---|
 | 503, timeout, 429 | Tenta de novo |
 | 400, 404 | Não repete; alerta |
-| 200 com dado inválido | Não grava; registra e alerta |
+| 200 com dado inválido | Descarta o inválido, grava os válidos, registra e alerta |
 
 Na implementação local não há retry: registra a falha e conserva o último valor.
 
@@ -210,6 +210,14 @@ Feita com o Codex em modo somente leitura, com os achados reproduzidos por nós:
 Não foram encontrados caminhos para injeção de SQL, poluição de protótipo ou caracteres de controle no terminal.
 
 Para a fonte real por HTTP: limitar o tamanho da resposta antes de interpretá-la e tratar timeout e erro de rede como fonte indisponível.
+
+### 15. Aproveitar os itens válidos
+
+Decidido pelo autor na revisão do código. Com 9 registros certos e 1 errado, a primeira versão descartava os 10. Agora os 9 são gravados, e a coleta registra 1 rejeitado.
+
+Motivo: um erro isolado não deve deixar a equipe sem dados bons, e a regra fica igual à dos conflitos, que bloqueiam só a própria referência.
+
+Custo: se a fonte mudar o contrato só em parte dos itens, continuamos usando o restante. O registro dos rejeitados serve para alguém perceber.
 
 ## Alternativas descartadas
 

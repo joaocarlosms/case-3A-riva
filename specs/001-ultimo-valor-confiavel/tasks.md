@@ -102,6 +102,15 @@ description: "Tarefas da entrega: último valor confiável"
 
 ---
 
+## Phase 8: Mudança de regra na revisão do autor
+
+**Goal**: aproveitar os itens válidos de uma resposta com itens fora do contrato (FR-009, US3/AC3 e AC4).
+
+- [ ] T027 [US3] Alterar em tests/coleta.test.ts, tests/situacao.test.ts, tests/repositorio.test.ts e tests/cenario.test.ts o comportamento esperado e confirmar que falham
+- [ ] T028 [US3] Implementar `Coleta.rejeitados` (data-model.md) em src/domain/tipos.ts, src/domain/coleta.ts, src/domain/situacao.ts e src/services/repositorio-pglite.ts
+
+---
+
 ## Dependencies & Execution Order
 
 - Phase 1 → Phase 2 → US2 → US1 → US3 → US4 → Polish

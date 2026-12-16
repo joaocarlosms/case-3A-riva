@@ -41,3 +41,10 @@ Os itens marcados como **testado** foram executados com Node.js 24.24.0 e PGlite
 - **Rationale**: evita ferramentas extras. Exige `allowImportingTsExtensions` no `tsconfig.json`. O protótipo confirmou que o build do Next.js aceita esses imports (testado).
 - **Alternatives considered**: `tsx` ou compilar antes (mais uma dependência ou etapa).
 - **Atenção**: o atalho `@/` não funciona fora do Next.js; por isso, `domain`, `services`, `containers`, `configs` e `common/utils` usam caminhos relativos.
+
+## 7. Itens fora do contrato
+
+- **Decision**: aproveitar os itens válidos e registrar na coleta a quantidade de rejeitados.
+- **Rationale**: um item com erro não deve impedir o uso dos demais. É o mesmo critério dos conflitos, que bloqueiam só a própria referência. A contagem evita que o problema passe em silêncio.
+- **Alternatives considered**: descartar a resposta inteira, que era a regra da primeira versão. É mais simples, mas perde dados bons por causa de um erro isolado. O autor mudou a regra na revisão do código.
+- **Limite**: só a quantidade é guardada, não o conteúdo rejeitado, para não gravar dados não confiáveis no banco.

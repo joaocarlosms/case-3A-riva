@@ -318,21 +318,10 @@ O plano completo está em [plano-de-deploy.md](plano-de-deploy.md). A checagem p
 - 503 aponta para a fonte. Timeout pode ser da fonte ou da rede da nova versão: chamar a fonte do mesmo ambiente, fora da aplicação, ajuda a separar.
 - 400 ou erro de validação logo após o deploy sugere problema na versão publicada.
 
-## Registro de uso de IA (candidato para o item 6)
+## Registro de uso de IA
 
-- **Contexto dado:** enunciado do case em PDF e dúvidas sobre repetição, falha da fonte e atraso.
-- **Discussão:** levantei idempotência, retry, fila, Redis e circuit breaker. A IA recomendou idempotência e retry, e sugeriu descartar fila, Redis e circuit breaker pelo baixo volume.
-- **Decisão:** não usar circuit breaker, porque a coleta é diária/mensal e o fluxo é baixo.
-- **Verificação:** `tests/cenario.test.ts` processa o 503 do dia 2 e confirma que o CDI de 10/06 é conservado como atrasado, com o IPCA vigente, sem nenhum desses componentes.
-
-Outro episódio possível:
-
-- **Contexto dado:** o protótipo das regras, gerado com IA, e o system design.
-- **Sugestão recebida:** para uma referência nova com dois valores diferentes na mesma resposta, o protótipo gravava o primeiro.
-- **Decisão:** não gravar nenhum e registrar o conflito, porque não há como saber qual é o correto.
-- **Verificação:** `tests/coleta.test.ts` testa seis combinações de valores e ordem; nenhuma gera observação.
+Os três episódios escolhidos pelo autor estão em [uso-de-ia.md](uso-de-ia.md): a hora do alerta, os 9 itens válidos e os dois valores para a mesma referência.
 
 ## Em aberto
 
 - Custo: confirmar na calculadora o IP público do Cloud SQL e os preços de São Paulo.
-- Registro de uso de IA: escolher o episódio e escrever o documento.

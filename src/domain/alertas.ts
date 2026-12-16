@@ -69,7 +69,7 @@ function igual(a: Observacao, b: Observacao): boolean {
   return a.valor === b.valor && a.unidade === b.unidade;
 }
 
-function fugiuDoContrato(coleta: RegistroColeta): boolean {
+export function fugiuDoContrato(coleta: RegistroColeta): boolean {
   return (
     coleta.resultado === "erro_requisicao" ||
     coleta.resultado === "resposta_invalida" ||

@@ -35,6 +35,14 @@ IPCA (mensal)
 
 Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node.
 
+### Demonstração da falha persistente
+
+```bash
+npm run demonstracao
+```
+
+O cenário do case tem uma única falha. Este comando simula uma fonte fora do ar por várias execuções: o alerta sai na terceira falha seguida, não se repete e é encerrado quando o dado chega. Depois, mostra um valor divergente, que alerta na hora. Os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós. Nenhum e-mail é enviado. A página `/demonstracao` mostra a mesma sequência.
+
 ### Páginas web
 
 ```bash
@@ -46,6 +54,7 @@ npm start
 |---|---|---|
 | http://localhost:3000 | Comercial | A mesma consulta do terminal e um texto pronto para o cliente |
 | http://localhost:3000/operacao | Operação | O que exige ação, com impacto e próximo passo, e as coletas feitas |
+| http://localhost:3000/demonstracao | Apresentação | Uma queda longa da fonte, passo a passo, com dados criados por nós |
 | http://localhost:3000/api/saude | Monitoramento | 200 se o painel consegue ler os dados, 503 se não |
 
 O servidor escreve no terminal uma linha JSON para cada coleta e cada alerta. O cenário é processado uma vez, quando o servidor inicia, e cada visita só lê os dados gravados. Para desenvolver, use `npm run dev`.
@@ -75,7 +84,7 @@ As duas verificações pedidas no case:
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md) e [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md) e [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura

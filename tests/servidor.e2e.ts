@@ -43,6 +43,13 @@ test("o servidor prepara o cenário uma vez, e 10 visitas a cada página não cr
   const paginas = {
     "/": ["Dados fictícios do case", "0,040%", "ATRASADO", "0,35%", "VIGENTE", "Copiar texto do CDI"],
     "/operacao": ["Dados fictícios do case", "CDI de 11/06/2026 não foi recebido", "Fonte indisponível"],
+    "/demonstracao": ["criados por nós", "Início: resposta do anexo"],
+    "/demonstracao?momento=2": ["Falha 1 de 3: só registra", "Nenhum problema exige ação agora."],
+    "/demonstracao?momento=3": ["Falha 2 de 3: só registra"],
+    "/demonstracao?momento=4": ["Falha 3 de 3: alerta para a operação", "CDI de 11/06/2026 não foi recebido"],
+    "/demonstracao?momento=5": ["já avisado, não repete"],
+    "/demonstracao?momento=6": ["0,041%", "Alerta encerrado"],
+    "/demonstracao?momento=7": ["0,042%", "tem valores divergentes", "A fonte também reenviou o de 11/06/2026"],
   };
   for (let visita = 1; visita <= 10; visita++) {
     for (const [endereco, campos] of Object.entries(paginas)) {
@@ -51,6 +58,9 @@ test("o servidor prepara o cenário uma vez, e 10 visitas a cada página não cr
       const pagina = await resposta.text();
       for (const campo of campos) {
         assert.ok(pagina.includes(campo), `visita ${visita} a ${endereco} sem "${campo}"\n${log}`);
+      }
+      if (!endereco.startsWith("/demonstracao")) {
+        assert.doesNotMatch(pagina, /0,04[125]%/, `dado da demonstração em ${endereco}`);
       }
     }
   }

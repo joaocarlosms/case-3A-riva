@@ -37,8 +37,8 @@ Outros alertas, que o cenário do case não gera:
 
 ```text
 CDI de 10/06/2026 tem valores divergentes
-Impacto  O valor gravado foi mantido: 0,040%.
-Motivo   gravado 0,040%; recebido 0,050%
+Impacto  O painel mantém 0,040% para 10/06/2026 até alguém conferir.
+Motivo   a fonte enviou 0,040% e depois 0,050% para a mesma referência
 Ação     Conferir na publicação oficial qual valor está correto.
 
 IPCA: resposta da fonte com problema

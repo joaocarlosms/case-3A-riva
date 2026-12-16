@@ -265,6 +265,77 @@ tbody tr {
   border-top: 1px solid var(--linha);
 }
 
+.linha-do-tempo ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.linha-do-tempo a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.25rem;
+  background: var(--papel);
+  color: var(--acao);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.linha-do-tempo a:hover {
+  border-color: var(--acao);
+}
+
+.linha-do-tempo a[aria-current="step"] {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--papel);
+  font-weight: 600;
+}
+
+.passos {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linha-do-tempo .passos a {
+  min-width: 7rem;
+  border-color: var(--acao);
+  background: var(--acao);
+  color: var(--papel);
+  font-weight: 600;
+  text-align: center;
+}
+
+.linha-do-tempo .passos a[aria-disabled="true"] {
+  border-color: var(--linha);
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: default;
+}
+
+.momento {
+  margin: 2rem 0 1.5rem;
+}
+
+.lado-a-lado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.publico > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.publico .bloco {
+  margin-top: 0;
+}
+
 .indisponivel {
   padding: 1.25rem;
   background: var(--papel);

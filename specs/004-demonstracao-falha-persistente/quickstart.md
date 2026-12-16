@@ -9,7 +9,7 @@ npm run demonstracao
 
 | Verificação | Resultado esperado |
 |---|---|
-| Comparar a saída com o [contrato](./contracts/saida.md) | Idêntica |
+| Comparar a saída de `npm run -s demonstracao` com o [contrato](./contracts/saida.md) | Idêntica |
 | `time npm run demonstracao` | Menos de 10 segundos |
 | Repetir o comando 10 vezes | Saídas idênticas |
 | `npm run saida` | A mesma saída do case |

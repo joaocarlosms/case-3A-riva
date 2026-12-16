@@ -1,6 +1,6 @@
-# Contrato: saída de `npm run demonstracao`
+# Contrato: saída de `npm run -s demonstracao`
 
-A saída é exatamente esta, em todas as execuções:
+A saída é exatamente esta, em todas as execuções. Sem o `-s`, o npm imprime antes um cabeçalho próprio.
 
 ```text
 DEMONSTRAÇÃO: os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós e não fazem parte do case.

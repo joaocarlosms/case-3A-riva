@@ -67,9 +67,9 @@ src/
 │   ├── painel.ts                 # muda: oferece a execução com alertas
 │   └── demonstracao.ts           # novo: liga o roteiro ao painel
 ├── domain/
+│   ├── tipos.ts                  # muda: resultado da execução
 │   └── alertas-janela.ts         # novo: contagem de falhas e comparação dos alertas
 └── services/
-    ├── consulta-operacao.ts      # muda: informa também os alertas da janela
     └── execucao.ts               # novo: coleta e informa o que passou a exigir ação
 
 scripts/

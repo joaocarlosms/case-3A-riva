@@ -60,6 +60,8 @@ O autor executa um comando e mostra, em poucos segundos, como o sistema reage a 
 - A janela termina com menos de três falhas seguidas e sem o dado: vale a regra que já existe, com o alerta no fim do dia.
 - A fonte responde, mas sem a referência esperada: não conta como falha e interrompe a sequência. O fim da janela cobre esse caso.
 - A chamada é recusada ou a resposta vem fora do contrato: alerta na hora, sem esperar três execuções.
+- A fonte passa de indisponível a recusar a chamada depois de o alerta já ter sido gerado: não há outro alerta, porque falta o mesmo dado. A visão da operação mostra o motivo e a ação atuais.
+- O dado que faltava chega com valores divergentes: nada é gravado, e o alerta de conflito substitui o de ausência, sem dizer que o dado chegou.
 - Uma série falha e a outra não: cada uma tem a própria contagem.
 - O comando é executado várias vezes: o resultado é sempre o mesmo, porque nada fica guardado entre execuções.
 
@@ -72,7 +74,7 @@ Todos são extras deste projeto.
 - **FR-001**: O sistema DEVE gerar o alerta de referência ausente na terceira execução seguida com a fonte indisponível, contada por série e por referência esperada.
 - **FR-002**: Uma falha isolada ou duas seguidas DEVEM ser registradas e NÃO PODEM gerar alerta antes do fim da janela.
 - **FR-003**: Cada problema DEVE gerar um único alerta, mesmo que a falha continue ou que a janela termine depois.
-- **FR-004**: Conflito de valores, chamada recusada e resposta fora do contrato DEVEM alertar na própria execução em que aparecem.
+- **FR-004**: Conflito de valores, chamada recusada e resposta fora do contrato DEVEM alertar na própria execução em que aparecem, exceto quando a falta do mesmo dado já foi avisada (FR-003).
 - **FR-005**: Quando o dado que faltava chega, o alerta DEVE deixar de estar aberto.
 - **FR-006**: Um comando separado DEVE mostrar a sequência da User Story 2, com data e hora, resultado, situação do CDI e alerta, quando houver.
 - **FR-007**: A demonstração DEVE usar a mesma coleta, as mesmas regras e o mesmo armazenamento do painel. Só a fonte e o horário são simulados.

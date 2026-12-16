@@ -10,6 +10,8 @@
 
 - **Decision**: comparar os alertas abertos antes e depois de cada coleta. Dois alertas são o mesmo problema quando têm a mesma série, o mesmo tipo e a mesma referência.
 - **Rationale**: a mesma comparação informa o que é novo e o que foi encerrado, sem uma tabela de alertas enviados.
+- **Motivo que muda**: se a fonte passa de 503 para 400 com o alerta aberto, não há outro aviso, porque falta o mesmo dado. O custo é a operação só ver o novo motivo na tela.
+- **Conflito no dado que faltava**: o alerta de conflito substitui o de ausência, que não é informado como encerrado, porque nada foi gravado.
 - **Limite**: se o coletor cair entre gravar a coleta e registrar o alerta, a execução seguinte o verá como já aberto. No GCP, o alerta de "coletor terminou com erro", previsto no system design, cobre esse caso.
 
 ## 3. Uma resposta no meio da queda

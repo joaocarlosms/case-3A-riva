@@ -63,10 +63,10 @@ description: "Tarefas da entrega: página de demonstração"
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 
-- [ ] T011 Ampliar tests/servidor.e2e.ts: os sete momentos, 10 vezes, com as visões e os registros do case iguais
-- [ ] T012 Verificar no Chrome: foco e rolagem ao trocar de momento, inclusive nos extremos, recarregar, botão voltar, 360 px, escala de cinza e Lighthouse
-- [ ] T013 [P] Atualizar README.md com o endereço da página e o aviso sobre os dados
-- [ ] T014 [P] Atualizar docs/system-design.md e docs/notas-de-decisoes.md com o que passou a existir
+- [X] T011 Ampliar tests/servidor.e2e.ts: os sete momentos, 10 vezes, com as visões e os registros do case iguais
+- [X] T012 Verificar no Chrome: foco e rolagem ao trocar de momento, inclusive nos extremos, recarregar, botão voltar, 360 px, escala de cinza e Lighthouse
+- [X] T013 [P] Atualizar README.md com o endereço da página e o aviso sobre os dados
+- [X] T014 [P] Atualizar docs/system-design.md e docs/notas-de-decisoes.md com o que passou a existir
 - [ ] T015 Executar specs/005-pagina-demonstracao/quickstart.md em uma cópia limpa do repositório e registrar o tempo de início
 
 ---

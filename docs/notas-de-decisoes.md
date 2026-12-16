@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente (`specs/004-demonstracao-falha-persistente`). Faltam o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -277,6 +277,12 @@ Decidido pelo autor: levar a demonstração também para o painel, em `/demonstr
 - **O momento fica no endereço.** Recarregar durante a apresentação mantém o ponto. Testamos no Chrome: a troca não pisca nem perde o foco.
 - **Os momentos são calculados quando o servidor inicia.** Abrir a página não faz coleta, e uma falha ali não afeta o resto do painel.
 - **O comando de terminal continua,** como alternativa.
+
+### 21. Memória dos testes
+
+Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de teste por núcleo, e nove bancos ao mesmo tempo esgotaram os 7,6 GB da máquina do autor: o sistema encerrou processos, e os testes falharam sem defeito no código.
+
+Decidido: no máximo 2 arquivos de teste por vez. O tempo quase não mudou (35 s), e sobraram 3,5 GB livres.
 
 ## Alternativas descartadas
 

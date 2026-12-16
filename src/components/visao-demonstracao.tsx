@@ -51,8 +51,7 @@ export async function VisaoDemonstracao({ consultar, momento }: Props) {
           <CartaoSerie situacao={resultado.situacao} copiavel={false} />
         </div>
         <div className="publico">
-          <h2>O que a operação vê</h2>
-          <ListaAlertas alertas={resultado.abertos} />
+          <ListaAlertas titulo="O que a operação vê" alertas={resultado.abertos} />
         </div>
       </div>
     </>

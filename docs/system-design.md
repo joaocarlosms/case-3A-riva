@@ -125,7 +125,7 @@ Logs: <link>
 
 ### Como é enviado
 
-O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` mostra a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
+O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` e a página `/demonstracao` mostram a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
 
 Cada alerta é disparado de propósito em homologação antes de ir para produção, porque um alerta nunca testado não é confiável.
 

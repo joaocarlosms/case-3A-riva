@@ -1,10 +1,10 @@
 import { textoDoAlerta } from "../common/utils/texto-alerta.ts";
 import type { Alerta } from "../domain/tipos.ts";
 
-export function ListaAlertas({ alertas }: { alertas: Alerta[] }) {
+export function ListaAlertas({ alertas, titulo = "O que exige ação" }: { alertas: Alerta[]; titulo?: string }) {
   return (
     <section className="bloco" aria-labelledby="alertas">
-      <h2 id="alertas">O que exige ação</h2>
+      <h2 id="alertas">{titulo}</h2>
       {alertas.length === 0 && <p>Nenhum problema exige ação agora.</p>}
       {alertas.map((alerta) => {
         const { problema, impacto, motivo, acao } = textoDoAlerta(alerta);

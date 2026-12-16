@@ -23,7 +23,7 @@ export function processarColeta(
   resposta: RespostaFonte,
 ): ColetaProcessada {
   const resultadoVazio = (resultado: ResultadoColeta): ColetaProcessada => ({
-    registro: { indicador, dataColeta, resultado, conflitos: [], rejeitados: 0 },
+    registro: { indicador, dataColeta, resultado, conflitos: [], rejeitados: 0, novas: 0, repetidas: 0 },
     novas: [],
     repetidas: [],
   });
@@ -61,6 +61,8 @@ export function processarColeta(
       for (const recebida of daReferencia) coleta.registro.conflitos.push(recebida);
     }
   }
+  coleta.registro.novas = coleta.novas.length;
+  coleta.registro.repetidas = coleta.repetidas.length;
   return coleta;
 }
 

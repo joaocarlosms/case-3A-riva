@@ -27,8 +27,8 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **⚠️ Bloqueia as histórias 2 e 3.**
 
-- [ ] T001 Alterar tests/coleta.test.ts, tests/repositorio.test.ts e tests/situacao.test.ts para esperar as quantidades da coleta, com a soma igual aos itens recebidos, e a lista de coletas da mais recente para a mais antiga; confirmar que falham
-- [ ] T002 Implementar `Coleta.novas` e `Coleta.repetidas` (data-model.md) em src/domain/tipos.ts, src/domain/coleta.ts e src/services/repositorio-pglite.ts, e a operação `listarColetas` no repositório
+- [X] T001 Alterar tests/coleta.test.ts, tests/repositorio.test.ts e tests/situacao.test.ts para esperar as quantidades da coleta, com a soma igual aos itens recebidos, e a lista de coletas da mais recente para a mais antiga; confirmar que falham
+- [X] T002 Implementar `Coleta.novas` e `Coleta.repetidas` (data-model.md) em src/domain/tipos.ts, src/domain/coleta.ts e src/services/repositorio-pglite.ts, e a operação `listarColetas` no repositório
 
 **Checkpoint**: `npm run saida` imprime o mesmo texto de antes.
 

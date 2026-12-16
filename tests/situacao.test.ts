@@ -13,7 +13,7 @@ const CDI_ESPERADO: Expectativa = { indicador: "cdi", referencia: "2026-06-11", 
 const IPCA_ESPERADO: Expectativa = { indicador: "ipca", referencia: "2026-05", dataColeta: "2026-06-10" };
 
 function coleta(esperada: Expectativa, resultado: RegistroColeta["resultado"], conflitos: Observacao[] = []): RegistroColeta {
-  return { indicador: esperada.indicador, dataColeta: esperada.dataColeta, resultado, conflitos, rejeitados: 0 };
+  return { indicador: esperada.indicador, dataColeta: esperada.dataColeta, resultado, conflitos, rejeitados: 0, novas: 0, repetidas: 0 };
 }
 
 describe("situacaoDaSerie", () => {

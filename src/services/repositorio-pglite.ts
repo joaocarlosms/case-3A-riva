@@ -18,9 +18,14 @@ const TABELAS = `
     resultado text NOT NULL,
     conflitos jsonb NOT NULL,
     rejeitados integer NOT NULL,
+    novas integer NOT NULL,
+    repetidas integer NOT NULL,
     executada_em timestamptz NOT NULL DEFAULT now()
   );
 `;
+
+const CAMPOS_DA_COLETA =
+  `indicador, data_coleta AS "dataColeta", resultado, conflitos, rejeitados, novas, repetidas`;
 
 /** Banco em memória: começa vazio a cada execução. */
 export async function criarRepositorioPglite(): Promise<Repositorio> {
@@ -42,7 +47,7 @@ export async function criarRepositorioPglite(): Promise<Repositorio> {
 
     async coletaMaisRecente(indicador, dataColeta) {
       const { rows } = await banco.query<RegistroColeta>(
-        `SELECT indicador, data_coleta AS "dataColeta", resultado, conflitos, rejeitados
+        `SELECT ${CAMPOS_DA_COLETA}
            FROM coletas
           WHERE indicador = $1 AND data_coleta = $2
           ORDER BY id DESC
@@ -52,17 +57,26 @@ export async function criarRepositorioPglite(): Promise<Repositorio> {
       return rows[0] ?? null;
     },
 
+    async listarColetas() {
+      const { rows } = await banco.query<RegistroColeta>(
+        `SELECT ${CAMPOS_DA_COLETA} FROM coletas ORDER BY id DESC`,
+      );
+      return rows;
+    },
+
     async gravarColeta(registro, novas) {
       await banco.transaction(async (transacao) => {
         await transacao.query(
-          `INSERT INTO coletas (indicador, data_coleta, resultado, conflitos, rejeitados)
-           VALUES ($1, $2, $3, $4, $5)`,
+          `INSERT INTO coletas (indicador, data_coleta, resultado, conflitos, rejeitados, novas, repetidas)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
           [
             registro.indicador,
             registro.dataColeta,
             registro.resultado,
             JSON.stringify(registro.conflitos),
             registro.rejeitados,
+            registro.novas,
+            registro.repetidas,
           ],
         );
         for (const observacao of novas) {

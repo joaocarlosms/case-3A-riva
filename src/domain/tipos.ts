@@ -30,6 +30,10 @@ export interface RegistroColeta {
   conflitos: Observacao[];
   /** Quantos itens da resposta foram descartados por fugir do contrato. */
   rejeitados: number;
+  /** Quantas observações a coleta separou para gravar. */
+  novas: number;
+  /** Quantos registros eram iguais a uma observação gravada ou a outro da mesma resposta. */
+  repetidas: number;
 }
 
 /** Referência que já deveria estar gravada e a data da coleta em que ela era prevista. */
@@ -65,6 +69,8 @@ export interface Repositorio {
   listarObservacoes(indicador: Indicador): Promise<Observacao[]>;
   /** A última executada, se houver mais de uma para a mesma data. */
   coletaMaisRecente(indicador: Indicador, dataColeta: string): Promise<RegistroColeta | null>;
+  /** Todas as coletas, da mais recente para a mais antiga. */
+  listarColetas(): Promise<RegistroColeta[]>;
   /** Grava o registro da coleta e as observações novas juntos, ou nenhum dos dois. */
   gravarColeta(registro: RegistroColeta, novas: Observacao[]): Promise<void>;
   encerrar(): Promise<void>;

@@ -6,19 +6,7 @@ Esta é uma proposta: **nada foi publicado ainda**. O case exige só a execuçã
 
 ## Serviços
 
-```mermaid
-flowchart LR
-  comercial([Equipe comercial]) -->|HTTPS| painel[Painel<br/>Cloud Run]
-  painel -->|só lê| banco[(Postgres<br/>Cloud SQL)]
-  agenda[Cloud Scheduler] -->|inicia| coletor[Coletor<br/>Cloud Run Jobs]
-  coletor -->|lê e grava| banco
-  coletor -->|chama| fonte[API da fonte]
-  coletor -->|log em JSON| logs[Cloud Logging<br/>e Monitoring]
-  painel -->|log| logs
-  logs -->|alerta| operacao([Operação])
-  segredos[Secret Manager] -.->|senha de leitura| painel
-  segredos -.->|senha de gravação| coletor
-```
+![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
 O painel não tem seta para a fonte. É por isso que ele continua no ar quando ela falha.
 

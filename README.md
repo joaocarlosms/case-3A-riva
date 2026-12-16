@@ -86,6 +86,7 @@ As duas verificações pedidas no case:
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
 | Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md) e [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
+| Proposta de infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
 
 ## Estrutura
 

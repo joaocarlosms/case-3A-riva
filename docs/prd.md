@@ -26,11 +26,11 @@ A equipe comercial não recebe alertas: ela vê o aviso no próprio painel. Os c
 1. System design de alto nível: [system-design.md](system-design.md).
 2. Implementação local: identificação de registros repetidos e saída do fim do dia 2, com duas verificações automatizadas.
 3. Organização do repositório: README com pré-requisitos e comandos, e histórico Git em etapas coerentes.
-4. Proposta de infraestrutura: provedor, serviços, acessos, configurações, diagnóstico e custo inicial.
+4. Proposta de infraestrutura: provedor, serviços, acessos, configurações, diagnóstico e custo inicial: [infraestrutura.md](infraestrutura.md).
 5. Plano de deploy em homologação, com critério para voltar à versão anterior e uma checagem que separe falha da fonte de problema na versão.
 6. Registro de um episódio de uso de IA.
 
-Os itens 4, 5 e 6 ainda não têm documento próprio. O README deve indicar onde está cada um.
+Os itens 5 e 6 ainda não têm documento próprio. O README deve indicar onde está cada um.
 
 ### Extras deste projeto
 
@@ -136,7 +136,7 @@ A entrega está pronta quando:
 - **Uma revisão legítima da fonte vira conflito.** Ela não entra sozinha e depende de análise manual.
 - **Se o agendador parar, não há alerta.** O painel ainda mostra o atraso, com o motivo "coleta não executada".
 - **Um calendário errado gera status errado.** Um feriado ou uma data do IBGE fora do calendário pode marcar como atrasado um dado em dia, ou o contrário.
-- **O Cloud SQL cobra mesmo parado.** O valor depende da calculadora do GCP e ainda não foi levantado.
+- **O Cloud SQL cobra mesmo parado.** A estimativa inicial é de cerca de US$ 10 por mês ([conta](infraestrutura.md#custo-inicial)).
 
 ## Decisões sobre as dúvidas iniciais
 
@@ -154,4 +154,3 @@ A entrega está pronta quando:
 
 1. Em uso real, qual é o horário de publicação do CDI e quando terminaria a janela de coleta do dia?
 2. Em uso real, qual seria a fonte dos dias úteis e das datas de divulgação do IBGE?
-3. Qual é o custo mensal estimado do ambiente no GCP?

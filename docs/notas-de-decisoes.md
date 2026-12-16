@@ -146,6 +146,10 @@ Proposto, a confirmar:
 
 Decidido: alertar a operação em falha persistente e conflito. O detalhamento está em `system-design.md`. No GCP, a proposta é log estruturado do coletor, Cloud Monitoring e e-mail.
 
+- Urgência definida pelo impacto: e-mail no fim da janela e chat da equipe se o dado ainda faltar antes do expediente.
+- Tentativa extra de manhã (proposta: 7h), para recuperar o dado antes do uso.
+- Escopo: falha persistente e conflito por e-mail. Chat, aviso de normalização e alerta por ausência ficam como evolução.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

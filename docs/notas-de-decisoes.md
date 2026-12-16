@@ -268,6 +268,16 @@ O autor questionou esperar o fim do dia para avisar sobre uma fonte fora do ar. 
 - **Um alerta por dado que falta.** Se a fonte passa de 503 para 400, não há outro aviso; a visão da operação mostra o motivo atual. Se o dado chega com valores divergentes, o alerta de conflito substitui o de ausência.
 - **Só a fonte e o horário são simulados.** O agendador e as tentativas com espera curta ficam para o GCP, e a demonstração não os comprova.
 
+### 20. Página de demonstração
+
+Decidido pelo autor: levar a demonstração também para o painel, em `/demonstracao`. Isso muda a decisão 19, que a deixava só no terminal.
+
+- **Página própria, e não dentro das visões do case.** Os dados criados por nós têm banco, página e aviso separados.
+- **As duas visões lado a lado.** O comercial vê o atraso na primeira falha, e a operação só é chamada na terceira.
+- **O momento fica no endereço.** Recarregar durante a apresentação mantém o ponto. Testamos no Chrome: a troca não pisca nem perde o foco.
+- **Os momentos são calculados quando o servidor inicia.** Abrir a página não faz coleta, e uma falha ali não afeta o resto do painel.
+- **O comando de terminal continua,** como alternativa.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

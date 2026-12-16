@@ -39,5 +39,5 @@
 
 ## 7. Por que não na página
 
-- **Decision**: só no terminal.
+- **Decision**: só no terminal. Mudou na [entrega 005](../005-pagina-demonstracao/spec.md), que cria uma página separada, com aviso e dados próprios.
 - **Rationale**: a página mostra o resultado do case. Dados criados por nós ali poderiam ser confundidos com os do enunciado.

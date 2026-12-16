@@ -207,6 +207,16 @@ Feita com o Codex em modo somente leitura, com os achados reproduzidos por nós:
 | Resposta com 200 mil registros estourava a pilha e interrompia a coleta, sem registrá-la | Corrigido, com teste |
 | Duas coletas simultâneas com valores diferentes: o primeiro valor é mantido, mas o conflito não é registrado | Não ocorre localmente. Resolver antes do GCP: impedir execuções paralelas e registrar o conflito na gravação |
 
+Solução decidida para as coletas simultâneas, a implementar na etapa do GCP:
+
+1. Buscar na fonte fora da transação, para não segurar a trava durante a espera da rede.
+2. Na mesma transação, travar o indicador (`pg_advisory_xact_lock`), ler as observações, classificar e gravar.
+3. A segunda coleta espera a primeira e compara com o valor já gravado. O primeiro valor é mantido, e o diferente fica registrado como conflito.
+
+Evitar execuções paralelas no agendador ajuda, mas não garante: pode haver disparo duplicado ou coleta manual. Fila e Redis seriam mais uma peça para manter, e o Postgres já resolve.
+
+Verificação: teste com Postgres real no Docker e duas conexões simultâneas. O PGlite usa uma só conexão e não provaria a trava.
+
 Não foram encontrados caminhos para injeção de SQL, poluição de protótipo ou caracteres de controle no terminal.
 
 Para a fonte real por HTTP: limitar o tamanho da resposta antes de interpretá-la e tratar timeout e erro de rede como fonte indisponível.

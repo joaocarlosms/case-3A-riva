@@ -50,10 +50,10 @@ Nada a fazer: coletor, regras, banco e textos de alerta já existem.
 
 **Independent Test**: executar o comando e comparar a saída com contracts/saida.md.
 
-- [ ] T005 [US2] Escrever tests/demonstracao.test.ts, que executa scripts/demonstracao.ts e compara a saída com a de contracts/saida.md, e monta a demonstração 10 vezes com o mesmo resultado; confirmar que falha
-- [ ] T006 [P] [US2] Criar o roteiro em src/configs/demonstracao.ts, com `PassoDemonstracao.hora`, `PassoDemonstracao.esperada` e `PassoDemonstracao.resposta` (data-model.md), identificado como criado por nós
-- [ ] T007 [P] [US2] Implementar src/common/utils/texto-demonstracao.ts conforme contracts/saida.md, usando os textos de src/common/utils/texto-alerta.ts
-- [ ] T008 [US2] Implementar src/containers/demonstracao.ts, com a fonte que segue o roteiro, e scripts/demonstracao.ts, e acrescentar `demonstracao` aos scripts de package.json
+- [X] T005 [US2] Escrever tests/demonstracao.test.ts, que executa scripts/demonstracao.ts e compara a saída com a de contracts/saida.md, e monta a demonstração 10 vezes com o mesmo resultado; confirmar que falha
+- [X] T006 [P] [US2] Criar o roteiro em src/configs/demonstracao.ts, com `PassoDemonstracao.hora`, `PassoDemonstracao.esperada` e `PassoDemonstracao.resposta` (data-model.md), identificado como criado por nós
+- [X] T007 [P] [US2] Implementar src/common/utils/texto-demonstracao.ts conforme contracts/saida.md, usando os textos de src/common/utils/texto-alerta.ts
+- [X] T008 [US2] Implementar src/containers/demonstracao.ts, com a fonte que segue o roteiro, e scripts/demonstracao.ts, e acrescentar `demonstracao` aos scripts de package.json
 
 **Checkpoint**: `npm run demonstracao` imprime a saída do contrato.
 

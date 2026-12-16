@@ -39,6 +39,8 @@ Nenhum extra é necessário para cumprir o case, e nenhum requisito exigido depe
 - Publicação em um ambiente validado no GCP, com a fonte simulada publicada como serviço (decidido).
 - Alerta por e-mail à operação para falha persistente e conflito, no ambiente do GCP (decidido).
 - Página web que mostra a mesma consulta da saída de terminal (decidido).
+- Texto pronto para o cliente na visão do comercial, e visão da operação com alertas e coletas (decidido).
+- Registro estruturado de cada coleta e alerta (decidido).
 - Comando de diagnóstico que ajuda a separar falha da fonte de problema na versão (decidido).
 - Esteira de publicação com Terraform e deploy automático (decidido; entra depois da lógica e dos documentos obrigatórios).
 
@@ -76,6 +78,9 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-18 | Orientar a equipe comercial quando o dado estiver atrasado | P2 | Premissa | Junto do CDI atrasado aparece: "A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de referência." |
 | RF-19 | Verificação automatizada: quando a fonte volta, o CDI fica vigente e nada é duplicado | P2 | Premissa | Existe um teste para isso, com dados criados por nós e identificados como tal, e `npm test` passa |
 | RF-20 | Diagnóstico que processa os exemplos do anexo em um banco temporário e compara com o resultado conhecido | P3 | Extra | O comando informa se a versão processa os exemplos corretamente, sem alterar os dados gravados |
+| RF-21 | Texto pronto para o cliente, com botão de copiar, na visão do comercial | P3 | Extra | O texto do CDI atrasado traz valor, referência e a ressalva; uma série sem dados não tem texto |
+| RF-22 | Visão da operação com os alertas que exigem ação e a lista de coletas | P3 | Extra | No fim do dia 2, mostra um alerta, o do CDI de 11/06/2026, com impacto e ação, e as três coletas |
+| RF-23 | Registro estruturado de cada coleta e de cada alerta do fim do dia | P3 | Extra | O registro tem os mesmos dados da visão da operação, e abrir as páginas não cria registros |
 
 ## Requisitos não funcionais
 

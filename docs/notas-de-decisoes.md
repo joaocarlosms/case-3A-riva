@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Só o setup e a estrutura do projeto existem; nenhuma regra foi implementada ainda.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`). Faltam a página web, o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -192,6 +192,25 @@ Os requisitos e critérios de aceite estão em `prd.md`. Decidido:
 - Horários e calendário fixos no cenário local.
 - No GCP, link público (os dados são fictícios), agendador pausado e coleta iniciada manualmente.
 
+### 13. Processo com Spec Kit e agentes
+
+Decidido: cada entrega passa por especificação, plano, tarefas, análise, implementação e convergência. A implementação foi dividida entre três agentes de IA com arquivos separados (validação e coleta; banco; situação e saída). Um orquestrador definiu as interfaces antes, revisou o código, integrou e fez os commits.
+
+A `feat/dominio` foi um protótipo anterior à especificação e serviu só de rascunho.
+
+### 14. Revisão de segurança
+
+Feita com o Codex em modo somente leitura, com os achados reproduzidos por nós:
+
+| Achado | Situação |
+|---|---|
+| Resposta com 200 mil registros estourava a pilha e interrompia a coleta, sem registrá-la | Corrigido, com teste |
+| Duas coletas simultâneas com valores diferentes: o primeiro valor é mantido, mas o conflito não é registrado | Não ocorre localmente. Resolver antes do GCP: impedir execuções paralelas e registrar o conflito na gravação |
+
+Não foram encontrados caminhos para injeção de SQL, poluição de protótipo ou caracteres de controle no terminal.
+
+Para a fonte real por HTTP: limitar o tamanho da resposta antes de interpretá-la e tratar timeout e erro de rede como fonte indisponível.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |
@@ -208,7 +227,7 @@ Os requisitos e critérios de aceite estão em `prd.md`. Decidido:
 
 ## Deploy: falha da fonte ou problema na versão?
 
-- 503 ou timeout aponta para a fonte.
+- 503 aponta para a fonte. Timeout pode ser da fonte ou da rede da nova versão: chamar a fonte do mesmo ambiente, fora da aplicação, ajuda a separar.
 - 400 ou erro de validação logo após o deploy sugere problema na versão publicada.
 
 ## Registro de uso de IA (candidato para o item 6)
@@ -216,7 +235,14 @@ Os requisitos e critérios de aceite estão em `prd.md`. Decidido:
 - **Contexto dado:** enunciado do case em PDF e dúvidas sobre repetição, falha da fonte e atraso.
 - **Discussão:** levantei idempotência, retry, fila, Redis e circuit breaker. A IA recomendou idempotência e retry, e sugeriu descartar fila, Redis e circuit breaker pelo baixo volume.
 - **Decisão:** não usar circuit breaker, porque a coleta é diária/mensal e o fluxo é baixo.
-- **Verificação:** pendente. Plano: teste do 503 do dia 2 passando sem esses componentes.
+- **Verificação:** `tests/cenario.test.ts` processa o 503 do dia 2 e confirma que o CDI de 10/06 é conservado como atrasado, com o IPCA vigente, sem nenhum desses componentes.
+
+Outro episódio possível:
+
+- **Contexto dado:** o protótipo das regras, gerado com IA, e o system design.
+- **Sugestão recebida:** para uma referência nova com dois valores diferentes na mesma resposta, o protótipo gravava o primeiro.
+- **Decisão:** não gravar nenhum e registrar o conflito, porque não há como saber qual é o correto.
+- **Verificação:** `tests/coleta.test.ts` testa seis combinações de valores e ordem; nenhuma gera observação.
 
 ## Em aberto
 

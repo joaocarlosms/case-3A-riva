@@ -27,10 +27,10 @@ A equipe comercial não recebe alertas: ela vê o aviso no próprio painel. Os c
 2. Implementação local: identificação de registros repetidos e saída do fim do dia 2, com duas verificações automatizadas.
 3. Organização do repositório: README com pré-requisitos e comandos, e histórico Git em etapas coerentes.
 4. Proposta de infraestrutura: provedor, serviços, acessos, configurações, diagnóstico e custo inicial: [infraestrutura.md](infraestrutura.md).
-5. Plano de deploy em homologação, com critério para voltar à versão anterior e uma checagem que separe falha da fonte de problema na versão.
+5. Plano de deploy em homologação, com critério para voltar à versão anterior e uma checagem que separe falha da fonte de problema na versão: [plano-de-deploy.md](plano-de-deploy.md).
 6. Registro de um episódio de uso de IA.
 
-Os itens 5 e 6 ainda não têm documento próprio. O README deve indicar onde está cada um.
+O item 6 ainda não tem documento próprio. O README deve indicar onde está cada um.
 
 ### Extras deste projeto
 

@@ -113,6 +113,22 @@ Proposto, a confirmar:
 - Merge na `main` manual, com leitura do `plan` antes.
 - Terraform em `infra/`, com `fmt` e `validate` no CI. `plan`, `apply` e deploy dependem de um projeto no GCP e, sem ele, ficam só descritos.
 
+#### Esteira planejada
+
+Ainda não implementada, exceto o CI do código. As validações rodam antes do merge, e o merge dispara a publicação:
+
+| Etapa | O que acontece |
+|---|---|
+| PR para `develop` | CI do código, `fmt`, `validate` e `plan` de homologação |
+| Merge na `develop` | `apply`, deploy em homologação e diagnóstico da versão publicada |
+| PR para `main` | CI do código e `plan` de produção |
+| Merge na `main` | Aprovação manual, `apply` e deploy em produção |
+
+- A imagem é identificada pelo commit, e a mesma imagem testada em homologação é promovida para produção.
+- O Terraform cuida da infraestrutura (Cloud Run, Scheduler, Cloud SQL, permissões); a publicação de cada versão do painel é um passo separado.
+- `validate` confere se a configuração é coerente, não se ela funciona no GCP.
+- Um `plan` pode passar e ainda propor apagar um recurso, por isso a leitura humana antes da produção.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

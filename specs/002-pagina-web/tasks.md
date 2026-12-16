@@ -57,9 +57,9 @@ description: "Tarefas da entrega: página web do painel"
 
 **Independent Test**: abrir em 360 px e em escala de cinza, e rodar a avaliação de acessibilidade.
 
-- [ ] T010 [US2] Acrescentar a tests/pagina.test.ts e confirmar que falha: um `h1`, um `h2` por série, seção identificada pelo `h2`, rótulos e valores em `dl` e status escrito
-- [ ] T011 [US2] Ajustar a estrutura em src/components/cartao-serie.tsx e escrever os estilos em src/common/styles/globals.css, com contraste mínimo de 4,5:1
-- [ ] T012 [US2] Verificar no Chrome, conforme specs/002-pagina-web/quickstart.md (cenários 4 a 6): 360 px sem rolagem horizontal, escala de cinza e Lighthouse sem erros de acessibilidade
+- [X] T010 [US2] Acrescentar a tests/pagina.test.ts e confirmar que falha: um `h1`, um `h2` por série, seção identificada pelo `h2`, rótulos e valores em `dl` e status escrito
+- [X] T011 [US2] Ajustar a estrutura em src/components/cartao-serie.tsx e escrever os estilos em src/common/styles/globals.css, com contraste mínimo de 4,5:1
+- [X] T012 [US2] Verificar no Chrome, conforme specs/002-pagina-web/quickstart.md (cenários 4 a 6): 360 px sem rolagem horizontal, escala de cinza e Lighthouse sem erros de acessibilidade
 
 ---
 
@@ -69,9 +69,9 @@ description: "Tarefas da entrega: página web do painel"
 
 **Independent Test**: simular a falha da consulta e uma série sem observações, com dados criados por nós.
 
-- [ ] T013 [US3] Acrescentar a tests/pagina.test.ts e confirmar que falham: consulta com erro, preparação com erro, série sem dados ao lado de uma com dados, outro motivo de atraso e recuperação ao consultar de novo; nenhum detalhe técnico aparece
-- [ ] T014 [US3] Implementar src/components/consulta-indisponivel.tsx e o tratamento do erro em src/components/situacao-atual.tsx, com registro no log
-- [ ] T015 [US3] Tratar a falha da preparação em src/instrumentation.ts, conforme research.md (item 4), e conferir no servidor real que a página mostra a mensagem em vez do erro 500
+- [X] T013 [US3] Acrescentar a tests/pagina.test.ts e confirmar que falham: consulta com erro, preparação com erro, série sem dados ao lado de uma com dados, outro motivo de atraso e recuperação ao consultar de novo; nenhum detalhe técnico aparece
+- [X] T014 [US3] Implementar src/components/consulta-indisponivel.tsx e o tratamento do erro em src/components/situacao-atual.tsx, com registro no log
+- [X] T015 [US3] Tratar a falha da preparação em src/instrumentation.ts, conforme research.md (item 4), e conferir no servidor real que a página mostra a mensagem em vez do erro 500
 
 ---
 

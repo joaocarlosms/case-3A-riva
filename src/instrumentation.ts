@@ -2,7 +2,6 @@
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
 
-  const { prepararPainelWeb } = await import("./containers/painel-web.ts");
-  await prepararPainelWeb();
-  console.log("Cenário do case preparado");
+  const { iniciarServidor } = await import("./containers/painel-web.ts");
+  await iniciarServidor();
 }

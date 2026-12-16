@@ -5,6 +5,7 @@
   --texto: #17221f;
   --texto-suave: #50605b;
   --linha: #d3dbd8;
+  --acao: #1f4d7a;
   --vigente: #0b5a41;
   --vigente-fundo: #dff1e9;
   --atencao: #8a3500;
@@ -31,6 +32,7 @@ main {
 
 h1,
 h2,
+h3,
 p,
 dl,
 dd {
@@ -73,7 +75,8 @@ h1 {
 
 .serie dl,
 .serie .orientacao,
-.serie .explicacao {
+.serie .explicacao,
+.serie .texto-cliente {
   grid-column: 1 / -1;
 }
 
@@ -137,6 +140,37 @@ h2 {
 .explicacao {
   margin-top: 0.5rem;
   color: var(--texto-suave);
+}
+
+.texto-cliente {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linha);
+}
+
+.texto-cliente h3 {
+  font-size: 1rem;
+}
+
+.texto-cliente button {
+  margin: 0.75rem 0.75rem 0 0;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--acao);
+  color: var(--papel);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.texto-cliente button:hover {
+  background: var(--texto);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acao);
+  outline-offset: 2px;
 }
 
 .indisponivel {

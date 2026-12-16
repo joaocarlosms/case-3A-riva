@@ -23,6 +23,11 @@ export function nomeDaSerie(indicador: Indicador): string {
   return NOMES[indicador];
 }
 
+/** Só a sigla, como "CDI". */
+export function siglaDaSerie(indicador: Indicador): string {
+  return indicador.toUpperCase();
+}
+
 export function formatarStatus(status: StatusSerie): string {
   return STATUS[status];
 }

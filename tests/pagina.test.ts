@@ -60,6 +60,9 @@ describe("página com o cenário do fim do dia 2", () => {
     assert.doesNotMatch(ipca, /Motivo|não chegou/);
     assert.match(ipca, /Este é o dado mais recente esperado até agora\./);
     assert.doesNotMatch(cdi, /mais recente esperado/);
+    assert.match(cdi, /A atualização de 11\/06\/2026 ainda não está disponível\. \(Dados fictícios\) Copiar texto do CDI/);
+    assert.match(ipca, /IPCA mensal: 0,35%, referência 05\/2026\. \(Dados fictícios\) Copiar texto do IPCA/);
+    assert.match(marcacao, /role="status"/);
   });
 
   it("10 visitas não chamam a fonte de novo nem alteram as observações", async (t) => {
@@ -145,7 +148,7 @@ describe("falhas e falta de dados", () => {
     assert.match(cdi, /SEM DADOS/);
     assert.match(cdi, /sem valor confiável/);
     assert.match(cdi, /Não há valor confiável para informar ao cliente\./);
-    assert.doesNotMatch(cdi, /%/);
+    assert.doesNotMatch(cdi, /%|Copiar/);
     assert.match(ipca, /0,35%/);
   });
 

@@ -40,9 +40,9 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: copiar os textos de CDI e IPCA no fim do dia 2 e comparar com a especificação.
 
-- [ ] T003 [US1] Escrever tests/texto-cliente.test.ts (vigente, atrasado, sem dados e sem citar o motivo interno) e acrescentar a tests/pagina.test.ts o texto e o botão por série; confirmar que falham
-- [ ] T004 [US1] Implementar src/common/utils/texto-cliente.ts conforme "Texto para o cliente" de data-model.md
-- [ ] T005 [US1] Implementar src/components/copiar-texto.tsx, conforme research.md (item 6), e incluí-lo em src/components/cartao-serie.tsx, com estilos em src/common/styles/globals.css
+- [X] T003 [US1] Escrever tests/texto-cliente.test.ts (vigente, atrasado, sem dados e sem citar o motivo interno) e acrescentar a tests/pagina.test.ts o texto e o botão por série; confirmar que falham
+- [X] T004 [US1] Implementar src/common/utils/texto-cliente.ts conforme "Texto para o cliente" de data-model.md
+- [X] T005 [US1] Implementar src/components/copiar-texto.tsx, conforme research.md (item 6), e incluí-lo em src/components/cartao-serie.tsx, com estilos em src/common/styles/globals.css
 - [ ] T006 [US1] Verificar no Chrome a cópia com 1 clique, o conteúdo copiado, a confirmação e a cópia bloqueada, conforme specs/003-visoes-comercial-operacao/quickstart.md (cenários 1 e 2)
 
 **Checkpoint**: a visão do comercial está completa.

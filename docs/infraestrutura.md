@@ -1,6 +1,6 @@
 # Proposta de infraestrutura
 
-**Provedor:** Google Cloud, que a empresa já utiliza, segundo informação recebida. É uma proposta: nada foi publicado, e a execução local não depende dela.
+**Provedor:** Google Cloud, que a empresa já utiliza é uma proposta: nada foi publicado, e a execução local não depende dela.
 
 ![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 

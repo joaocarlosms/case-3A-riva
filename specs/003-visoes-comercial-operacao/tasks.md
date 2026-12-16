@@ -27,7 +27,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **⚠️ Bloqueia as histórias 2 e 3.**
 
-- [X] T001 Alterar tests/coleta.test.ts, tests/repositorio.test.ts e tests/situacao.test.ts para esperar as quantidades da coleta, com a soma igual aos itens recebidos, e a lista de coletas da mais recente para a mais antiga; confirmar que falham
+- [X] T001 Alterar tests/regras/coleta.test.ts, tests/servicos/repositorio.test.ts e tests/regras/situacao.test.ts para esperar as quantidades da coleta, com a soma igual aos itens recebidos, e a lista de coletas da mais recente para a mais antiga; confirmar que falham
 - [X] T002 Implementar `Coleta.novas` e `Coleta.repetidas` (data-model.md) em src/domain/tipos.ts, src/domain/coleta.ts e src/services/repositorio-pglite.ts, e a operação `listarColetas` no repositório
 
 **Checkpoint**: `npm run saida` imprime o mesmo texto de antes.
@@ -40,7 +40,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: copiar os textos de CDI e IPCA no fim do dia 2 e comparar com a especificação.
 
-- [X] T003 [US1] Escrever tests/texto-cliente.test.ts (vigente, atrasado, sem dados e sem citar o motivo interno) e acrescentar a tests/pagina.test.ts o texto e o botão por série; confirmar que falham
+- [X] T003 [US1] Escrever tests/textos/texto-cliente.test.ts (vigente, atrasado, sem dados e sem citar o motivo interno) e acrescentar a tests/paginas/pagina.test.ts o texto e o botão por série; confirmar que falham
 - [X] T004 [US1] Implementar src/common/utils/texto-cliente.ts conforme "Texto para o cliente" de data-model.md
 - [X] T005 [US1] Implementar src/components/copiar-texto.tsx, conforme research.md (item 6), e incluí-lo em src/components/cartao-serie.tsx, com estilos em src/common/styles/globals.css
 - [X] T006 [US1] Verificar no Chrome a cópia com 1 clique, o conteúdo copiado, a confirmação e a cópia bloqueada, conforme specs/003-visoes-comercial-operacao/quickstart.md (cenários 1 e 2)
@@ -55,10 +55,10 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: abrir `/operacao` no fim do dia 2 e encontrar só o alerta do CDI de 11/06/2026.
 
-- [X] T007 [US2] Escrever tests/alertas.test.ts com os tipos, os motivos e as regras de não repetição de research.md (item 2), inclusive o alerta que some quando a referência chega; confirmar que falha
+- [X] T007 [US2] Escrever tests/regras/alertas.test.ts com os tipos, os motivos e as regras de não repetição de research.md (item 2), inclusive o alerta que some quando a referência chega; confirmar que falha
 - [X] T008 [US2] Definir `Alerta` em src/domain/tipos.ts e implementar src/domain/alertas.ts, com `Alerta.tipo`, `Alerta.indicador`, `Alerta.referencia`, `Alerta.situacao`, `Alerta.gravada`, `Alerta.recebidas` e `Alerta.coleta` (data-model.md)
-- [X] T009 [US2] Implementar src/common/utils/texto-alerta.ts com problema, impacto, motivo e ação, conforme data-model.md e contracts/paginas.md, com os textos verificados em tests/alertas.test.ts
-- [X] T010 [US2] Escrever tests/operacao.test.ts para os alertas: cenário, nenhum problema e consulta com falha, que não pode dizer "nenhum problema"; confirmar que falha
+- [X] T009 [US2] Implementar src/common/utils/texto-alerta.ts com problema, impacto, motivo e ação, conforme data-model.md e contracts/paginas.md, com os textos verificados em tests/regras/alertas.test.ts
+- [X] T010 [US2] Escrever tests/paginas/operacao.test.ts para os alertas: cenário, nenhum problema e consulta com falha, que não pode dizer "nenhum problema"; confirmar que falha
 - [X] T011 [US2] Implementar src/services/consulta-operacao.ts, a consulta em src/containers/painel-web.ts, src/components/lista-alertas.tsx e src/components/visao-operacao.tsx
 - [X] T012 [US2] Implementar src/components/navegacao.tsx e src/app/operacao/page.tsx, e incluir a navegação em src/app/page.tsx
 
@@ -72,7 +72,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: comparar a tabela com a da especificação e com as linhas do registro.
 
-- [X] T013 [US3] Acrescentar a tests/operacao.test.ts a tabela do cenário e escrever tests/registro.test.ts conforme contracts/registro.md: campos, `severity`, uma linha por evento, nenhum conteúdo rejeitado e nada escrito sem registrador; confirmar que falham
+- [X] T013 [US3] Acrescentar a tests/paginas/operacao.test.ts a tabela do cenário e escrever tests/servicos/registro.test.ts conforme contracts/registro.md: campos, `severity`, uma linha por evento, nenhum conteúdo rejeitado e nada escrito sem registrador; confirmar que falham
 - [X] T014 [US3] Implementar src/components/tabela-coletas.tsx e os nomes de resultado em src/common/utils/formatacao.ts, e incluir a tabela em src/components/visao-operacao.tsx
 - [X] T015 [US3] Implementar src/services/registro.ts e usá-lo em src/services/coletor.ts e src/containers/painel.ts, de forma opcional
 - [X] T016 [US3] Registrar os alertas uma vez no fim da preparação, em src/containers/painel-web.ts, conforme research.md (item 5)
@@ -85,14 +85,14 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: consultar `/api/saude` nos três casos da especificação.
 
-- [X] T017 [US4] Escrever tests/saude.test.ts conforme contracts/saude.md: 200 com o CDI atrasado, 503 com falha e sem detalhe técnico no corpo; confirmar que falha
+- [X] T017 [US4] Escrever tests/servicos/saude.test.ts conforme contracts/saude.md: 200 com o CDI atrasado, 503 com falha e sem detalhe técnico no corpo; confirmar que falha
 - [X] T018 [US4] Implementar src/services/saude.ts e src/app/api/saude/route.ts
 
 ---
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [X] T019 Ampliar tests/servidor.e2e.ts: as duas páginas, `/api/saude` com 200, três registros de coleta e um de alerta depois de 10 visitas a cada página
+- [X] T019 Ampliar tests/paginas/servidor.e2e.ts: as duas páginas, `/api/saude` com 200, três registros de coleta e um de alerta depois de 10 visitas a cada página
 - [X] T020 Verificar no Chrome as duas páginas: 360 px sem rolagem horizontal da página, tabela alcançável pelo teclado, escala de cinza e Lighthouse sem erros de acessibilidade
 - [X] T021 [P] Atualizar README.md: as duas visões, o registro e o endereço de saúde
 - [X] T022 [P] Atualizar docs/notas-de-decisoes.md e docs/system-design.md com o que passou a existir

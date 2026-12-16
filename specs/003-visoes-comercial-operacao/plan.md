@@ -118,7 +118,7 @@ tests/
 | Textos, tipos de alerta, lista de coletas e registro (FR-002 a FR-010, FR-013) | `npm test` |
 | As duas páginas no servidor real; 10 visitas sem novos registros (FR-001, FR-009, SC-005) | `npm run test:pagina` |
 | Endereço de saúde com 200 e 503 (FR-014, SC-007) | `npm test` para os dois casos; `npm run test:pagina` para o 200 com o CDI atrasado |
-| Saída de terminal idêntica (FR-012) | `tests/cenario.test.ts`, sem alteração |
+| Saída de terminal idêntica (FR-012) | `tests/cenario/cenario.test.ts`, sem alteração |
 | Copiar, cópia bloqueada, 360 px e acessibilidade (FR-002, FR-011, SC-002, SC-006) | Chrome, conforme [quickstart.md](./quickstart.md) |
 
 ## Complexity Tracking

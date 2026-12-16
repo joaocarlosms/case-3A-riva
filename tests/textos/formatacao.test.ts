@@ -11,13 +11,13 @@ import {
   formatarValor,
   nomeDaSerie,
   orientacao,
-} from "../src/common/utils/formatacao.ts";
-import { FIM_DO_DIA_2 } from "../src/configs/cenario.ts";
-import type { Observacao, SituacaoSerie } from "../src/domain/tipos.ts";
+} from "../../src/common/utils/formatacao.ts";
+import { FIM_DO_DIA_2 } from "../../src/configs/cenario.ts";
+import type { Observacao, SituacaoSerie } from "../../src/domain/tipos.ts";
 
 // Os blocos ```text do contrato: o fim do dia 2 e a série sem dados.
 const contrato = readFileSync(
-  new URL("../specs/001-ultimo-valor-confiavel/contracts/saida-terminal.md", import.meta.url),
+  new URL("../../specs/001-ultimo-valor-confiavel/contracts/saida-terminal.md", import.meta.url),
   "utf8",
 );
 const [FIM_DO_DIA_2_CONTRATO, SEM_DADOS_CONTRATO] = [...contrato.matchAll(/```text\n([\s\S]*?)\n```/g)].map(

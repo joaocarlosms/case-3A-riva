@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { SituacaoAtual } from "../src/components/situacao-atual.tsx";
-import { montarPainel } from "../src/containers/painel.ts";
-import { consultarFimDoDia2, iniciarServidor, prepararPainelWeb } from "../src/containers/painel-web.ts";
-import type { Fonte, SituacaoSerie } from "../src/domain/tipos.ts";
-import { fonteExemplos } from "../src/services/fonte-exemplos.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
+import { SituacaoAtual } from "../../src/components/situacao-atual.tsx";
+import { montarPainel } from "../../src/containers/painel.ts";
+import { consultarFimDoDia2, iniciarServidor, prepararPainelWeb } from "../../src/containers/painel-web.ts";
+import type { Fonte, SituacaoSerie } from "../../src/domain/tipos.ts";
+import { fonteExemplos } from "../../src/services/fonte-exemplos.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 async function html(consultar: () => Promise<SituacaoSerie[]>): Promise<string> {
   return renderToStaticMarkup(await SituacaoAtual({ consultar }));

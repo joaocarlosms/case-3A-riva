@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { textoParaCliente } from "../src/common/utils/texto-cliente.ts";
-import type { MotivoSituacao, SituacaoSerie } from "../src/domain/tipos.ts";
+import { textoParaCliente } from "../../src/common/utils/texto-cliente.ts";
+import type { MotivoSituacao, SituacaoSerie } from "../../src/domain/tipos.ts";
 
 const CDI_ATRASADO: SituacaoSerie = {
   indicador: "cdi",

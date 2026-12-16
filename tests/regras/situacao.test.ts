@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { situacaoDaSerie } from "../src/domain/situacao.ts";
-import type { Expectativa, Observacao, RegistroColeta } from "../src/domain/tipos.ts";
+import { situacaoDaSerie } from "../../src/domain/situacao.ts";
+import type { Expectativa, Observacao, RegistroColeta } from "../../src/domain/tipos.ts";
 
 // Dados do anexo do case.
 const CDI_10_06: Observacao = { indicador: "cdi", referencia: "2026-06-10", valor: 0.04, unidade: "%" };

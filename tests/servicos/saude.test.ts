@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { montarPainel, processarCenario } from "../src/containers/painel.ts";
-import { FIM_DO_DIA_2 } from "../src/configs/cenario.ts";
-import { fonteExemplos } from "../src/services/fonte-exemplos.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
-import { responderSaude } from "../src/services/saude.ts";
+import { montarPainel, processarCenario } from "../../src/containers/painel.ts";
+import { FIM_DO_DIA_2 } from "../../src/configs/cenario.ts";
+import { fonteExemplos } from "../../src/services/fonte-exemplos.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
+import { responderSaude } from "../../src/services/saude.ts";
 
 test("responde 200 no fim do dia 2, mesmo com o CDI atrasado", async (t) => {
   const repositorio = await criarRepositorioPglite();

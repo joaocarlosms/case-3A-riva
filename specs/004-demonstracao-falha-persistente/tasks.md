@@ -35,9 +35,9 @@ Nada a fazer: coletor, regras, banco e textos de alerta já existem.
 
 **Independent Test**: processar execuções seguidas com a fonte indisponível e conferir em qual delas o alerta aparece.
 
-- [X] T001 [US1] Escrever tests/alertas-janela.test.ts, com dados criados por nós: uma, duas e três falhas; contagem que recomeça depois de uma resposta; alerta que continua aberto se a fonte responde sem o dado; uma série por vez; conflito e erro de contrato na hora; coleta não executada e referência não publicada sem alerta; confirmar que falha
+- [X] T001 [US1] Escrever tests/regras/alertas-janela.test.ts, com dados criados por nós: uma, duas e três falhas; contagem que recomeça depois de uma resposta; alerta que continua aberto se a fonte responde sem o dado; uma série por vez; conflito e erro de contrato na hora; coleta não executada e referência não publicada sem alerta; confirmar que falha
 - [X] T002 [US1] Implementar src/domain/alertas-janela.ts, com a contagem de falhas, o filtro "Alerta na janela" e a comparação pela identidade do alerta (data-model.md)
-- [X] T003 [US1] Escrever tests/execucao.test.ts, com o banco em memória: o alerta é novo só na terceira falha, não se repete na quarta, no fim da janela nem se o motivo mudar para chamada recusada, é encerrado quando o dado chega e é substituído, sem ser encerrado, se ele chegar com valores divergentes; com registrador, cada alerta gera um evento, e sem ele nada é escrito; confirmar que falha
+- [X] T003 [US1] Escrever tests/cenario/execucao.test.ts, com o banco em memória: o alerta é novo só na terceira falha, não se repete na quarta, no fim da janela nem se o motivo mudar para chamada recusada, é encerrado quando o dado chega e é substituído, sem ser encerrado, se ele chegar com valores divergentes; com registrador, cada alerta gera um evento, e sem ele nada é escrito; confirmar que falha
 - [X] T004 [US1] Implementar src/services/execucao.ts, que retorna `ResultadoExecucao.coleta`, `ResultadoExecucao.situacao`, `ResultadoExecucao.falhasSeguidas`, `ResultadoExecucao.novos` e `ResultadoExecucao.encerrados` (data-model.md), e oferecê-la em src/containers/painel.ts
 
 **Checkpoint**: `npm run saida`, a visão da operação e os registros do servidor não mudaram.
@@ -50,7 +50,7 @@ Nada a fazer: coletor, regras, banco e textos de alerta já existem.
 
 **Independent Test**: executar o comando e comparar a saída com contracts/saida.md.
 
-- [X] T005 [US2] Escrever tests/demonstracao.test.ts, que executa scripts/demonstracao.ts e compara a saída com a de contracts/saida.md, e monta a demonstração 10 vezes com o mesmo resultado; confirmar que falha
+- [X] T005 [US2] Escrever tests/cenario/demonstracao.test.ts, que executa scripts/demonstracao.ts e compara a saída com a de contracts/saida.md, e monta a demonstração 10 vezes com o mesmo resultado; confirmar que falha
 - [X] T006 [P] [US2] Criar o roteiro em src/configs/demonstracao.ts, com `PassoDemonstracao.hora`, `PassoDemonstracao.esperada` e `PassoDemonstracao.resposta` (data-model.md), identificado como criado por nós
 - [X] T007 [P] [US2] Implementar src/common/utils/texto-demonstracao.ts conforme contracts/saida.md, usando os textos de src/common/utils/texto-alerta.ts
 - [X] T008 [US2] Implementar src/containers/demonstracao.ts, com a fonte que segue o roteiro, e scripts/demonstracao.ts, e acrescentar `demonstracao` aos scripts de package.json

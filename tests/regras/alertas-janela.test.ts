@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { alertasAbertos } from "../src/domain/alertas.ts";
-import { alertasDaJanela, falhasSeguidas } from "../src/domain/alertas-janela.ts";
-import { situacaoDaSerie } from "../src/domain/situacao.ts";
-import type { Expectativa, Observacao, RegistroColeta } from "../src/domain/tipos.ts";
+import { alertasAbertos } from "../../src/domain/alertas.ts";
+import { alertasDaJanela, falhasSeguidas } from "../../src/domain/alertas-janela.ts";
+import { situacaoDaSerie } from "../../src/domain/situacao.ts";
+import type { Expectativa, Observacao, RegistroColeta } from "../../src/domain/tipos.ts";
 
 // Todos os dados deste arquivo foram criados por nós.
 const CDI_10: Observacao = { indicador: "cdi", referencia: "2026-06-10", valor: 0.04, unidade: "%" };

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
-import type { Observacao, RegistroColeta } from "../src/domain/tipos.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
+import type { Observacao, RegistroColeta } from "../../src/domain/tipos.ts";
 
 // Do anexo do case: CDI de 10/06/2026.
 const cdiDia10: Observacao = { indicador: "cdi", referencia: "2026-06-10", valor: 0.04, unidade: "%" };

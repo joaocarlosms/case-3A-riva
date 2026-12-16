@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import cdiDia1 from "../src/common/mocks/cdi-2026-06-10.json" with { type: "json" };
-import ipcaDia1 from "../src/common/mocks/ipca-2026-06-10.json" with { type: "json" };
-import type { Indicador } from "../src/domain/tipos.ts";
-import { validarObservacao } from "../src/domain/validacao.ts";
+import cdiDia1 from "../../src/common/mocks/cdi-2026-06-10.json" with { type: "json" };
+import ipcaDia1 from "../../src/common/mocks/ipca-2026-06-10.json" with { type: "json" };
+import type { Indicador } from "../../src/domain/tipos.ts";
+import { validarObservacao } from "../../src/domain/validacao.ts";
 
 const DIA_1 = "2026-06-10";
 

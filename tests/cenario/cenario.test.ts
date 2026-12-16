@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test, type TestContext } from "node:test";
-import { COLETAS, FIM_DO_DIA_2 } from "../src/configs/cenario.ts";
-import { montarPainel } from "../src/containers/painel.ts";
-import type { Fonte } from "../src/domain/tipos.ts";
-import { fonteExemplos } from "../src/services/fonte-exemplos.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
+import { COLETAS, FIM_DO_DIA_2 } from "../../src/configs/cenario.ts";
+import { montarPainel } from "../../src/containers/painel.ts";
+import type { Fonte } from "../../src/domain/tipos.ts";
+import { fonteExemplos } from "../../src/services/fonte-exemplos.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 const DIA_1 = "2026-06-10";
 const DIA_2 = "2026-06-11";

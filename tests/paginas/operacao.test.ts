@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NotificacoesNoTopo } from "../src/components/notificacoes-no-topo.tsx";
-import { VisaoOperacao } from "../src/components/visao-operacao.tsx";
-import { montarPainel } from "../src/containers/painel.ts";
-import { consultarOperacaoDoDia2, prepararPainelWeb } from "../src/containers/painel-web.ts";
-import { fonteExemplos } from "../src/services/fonte-exemplos.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
+import { NotificacoesNoTopo } from "../../src/components/notificacoes-no-topo.tsx";
+import { VisaoOperacao } from "../../src/components/visao-operacao.tsx";
+import { montarPainel } from "../../src/containers/painel.ts";
+import { consultarOperacaoDoDia2, prepararPainelWeb } from "../../src/containers/painel-web.ts";
+import { fonteExemplos } from "../../src/services/fonte-exemplos.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 type Consulta = Parameters<typeof VisaoOperacao>[0]["consultar"];
 

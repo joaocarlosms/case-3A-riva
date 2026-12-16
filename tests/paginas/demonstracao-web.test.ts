@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { lerMomento, VisaoDemonstracao } from "../src/components/visao-demonstracao.tsx";
-import { percorrerRoteiro } from "../src/containers/demonstracao.ts";
-import { consultarDemonstracao, iniciarDemonstracao } from "../src/containers/demonstracao-web.ts";
-import { consultarFimDoDia2, iniciarServidor } from "../src/containers/painel-web.ts";
-import { eventoDeAlerta } from "../src/services/registro.ts";
+import { lerMomento, VisaoDemonstracao } from "../../src/components/visao-demonstracao.tsx";
+import { percorrerRoteiro } from "../../src/containers/demonstracao.ts";
+import { consultarDemonstracao, iniciarDemonstracao } from "../../src/containers/demonstracao-web.ts";
+import { consultarFimDoDia2, iniciarServidor } from "../../src/containers/painel-web.ts";
+import { eventoDeAlerta } from "../../src/services/registro.ts";
 
 describe("momentos da demonstração", () => {
   it("são sete, calculados uma vez, quando o servidor inicia", async () => {

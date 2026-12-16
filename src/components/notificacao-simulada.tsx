@@ -1,13 +1,14 @@
+import type { ReactNode } from "react";
 import { textoDoAlerta } from "../common/utils/texto-alerta.ts";
 import type { Alerta } from "../domain/tipos.ts";
 import { eventoDeAlerta } from "../services/registro.ts";
 
-/** O alerta e o log são os reais. Só o envio, que no GCP cabe ao monitoramento, é simulado. */
-export function NotificacaoSimulada({ alerta, quando }: { alerta: Alerta; quando: string }) {
+/** O alerta e o log são os reais. Só o envio, que no GCP cabe ao monitoramento, é simulado. `children` é o texto do botão. */
+export function NotificacaoSimulada({ alerta, children }: { alerta: Alerta; children: ReactNode }) {
   return (
     <details className="notificacao">
       <summary>
-        <Sino /> <span className="rotulo">NOTIFICAÇÃO RECEBIDA</span> <span className="quando">{quando}</span>
+        <Sino /> {children}
       </summary>
       <div className="mensagem">
         <p className="envio">Envio simulado. O canal é configurável: e-mail, chat, Telegram, WhatsApp.</p>

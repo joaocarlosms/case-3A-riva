@@ -22,9 +22,9 @@ Sem dados e consulta indisponível usam texto branco e linha cinza, sem cor de s
 - **Alerta**: etiqueta ALERTA ABERTO, problema, impacto, motivo e ação, separada por uma linha.
 - **Sem alertas**: "Nenhum problema exige ação agora.", sem etiqueta de alerta.
 
-## Notificação (só na demonstração)
+## Notificação
 
-Aparece acima do alerta aberto, só quando ele é novo:
+Na demonstração, aparece acima do alerta aberto, só quando ele é novo:
 
 ```text
 [sino] NOTIFICAÇÃO RECEBIDA  11/06 19:00  (botão: abre e fecha a mensagem; começa fechado)
@@ -40,6 +40,12 @@ Ver o log que gerou o aviso        (abre a linha JSON do alerta)
 | Demais | Nenhuma |
 
 A etiqueta da notificação é branca, porque o coral identifica o alerta aberto.
+
+Na visão da operação, fica à direita na barra do topo, com o problema no próprio botão. A mensagem abre por cima da página:
+
+```text
+Comercial  Operação  Demonstração        [sino] CDI de 11/06/2026 não foi recebido
+```
 
 ## Linha do tempo
 

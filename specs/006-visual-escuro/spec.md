@@ -76,6 +76,7 @@ Na demonstração, a pessoa vê a notificação chegar à operação e o registr
 4. **Dado** os demais momentos, **Quando** são mostrados, **Então** não há notificação.
 5. **Dado** uma notificação fechada, **Quando** a pessoa aciona o botão, **Então** a mensagem se abre, com o problema e o aviso de envio simulado.
 6. **Dado** uma notificação aberta, **Quando** a pessoa pede para ver o registro, **Então** aparece a linha que o sistema escreveria para aquele alerta.
+7. **Dado** o fim do dia 2, **Quando** a visão da operação é aberta, **Então** a barra do topo mostra o sino com "CDI de 11/06/2026 não foi recebido", e o alerta aberto continua na página.
 
 ### Edge Cases
 
@@ -106,7 +107,7 @@ Todos são extras deste projeto.
 - **FR-013**: A entrega DEVE incluir verificações automatizadas das etiquetas, da contagem de falhas, dos resumos da linha do tempo, das notificações e do novo aviso.
 - **FR-014**: A demonstração DEVE mostrar uma notificação só nos momentos em que um alerta é novo, em um botão com ícone de sino que abre e fecha a mensagem. A mensagem DEVE ter o texto do próprio alerta e ser identificada como simulada. O alerta aberto NÃO PODE depender desse botão para ser visto.
 - **FR-015**: Cada notificação DEVE permitir ver o registro estruturado do alerta, igual ao que o sistema escreveria. Ele aparece só na página e NÃO PODE ir para os registros do servidor.
-- **FR-016**: A visão da operação NÃO PODE mostrar notificação, porque nela nada foi enviado.
+- **FR-016**: A visão da operação DEVE mostrar, na barra do topo, um botão com ícone de sino e o problema de cada alerta que o sistema registrou no cenário do case. Ao ser acionado, ele abre a mensagem e o registro, identificados como envio simulado. Sem alertas, ou com a consulta indisponível, o botão NÃO PODE aparecer.
 
 ## Success Criteria *(mandatory)*
 

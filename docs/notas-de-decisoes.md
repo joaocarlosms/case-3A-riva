@@ -292,7 +292,7 @@ Decidido pelo autor depois de ver um protótipo: as três páginas usam um visua
 - **Cada cor tem um significado:** ciano é vigente, amarelo é atrasado e coral é alerta, sempre com o texto.
 - **Ficaram de fora** gráficos, partículas e botões da referência. O case tem uma observação válida por série, e eles exigiriam dados inventados ou não teriam função.
 - **A demonstração mostra a operação sendo avisada.** A notificação só aparece quando o alerta é novo e traz o log que a gerou. A decisão e o log são reais; só o envio é simulado. No GCP, o monitoramento transformará o log em mensagem. O canal (e-mail, chat, Telegram, WhatsApp) é configurável e pode mudar sem mexer no coletor; começamos pelo e-mail.
-- **A notificação é um botão com sino,** pedido do autor: a mensagem abre ao clicar, e fecha de novo ao trocar de momento. O alerta aberto continua sempre visível, porque diz o que fazer.
+- **A notificação é um botão com sino,** pedido do autor: a mensagem abre ao clicar, e fecha de novo ao trocar de momento. O alerta aberto continua sempre visível, porque diz o que fazer. Na visão da operação, o sino fica na barra do topo, com o problema já escrito. Antes não haveria notificação ali; mudamos porque o servidor registra mesmo esse alerta no cenário do case, e o sino mostra o que sairia dele.
 - **O aviso do topo mudou.** "Não use com clientes" contradizia o texto para o cliente.
 - **Sem biblioteca nem fonte baixada.** São três páginas, e uma folha de estilos basta.
 

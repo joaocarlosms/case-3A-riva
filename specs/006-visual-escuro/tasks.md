@@ -84,6 +84,7 @@ Nada a fazer: sem dependência ou configuração nova.
 - [X] T014 [P] Atualizar README.md e docs/system-design.md com a notificação simulada
 - [X] T015 Executar specs/006-visual-escuro/quickstart.md em uma cópia limpa do repositório
 - [X] T016 [US4] Trocar a notificação por um botão com ícone de sino em src/components/notificacao-simulada.tsx, com teste em tests/demonstracao-web.test.ts (pedido do autor depois de ver a tela)
+- [X] T017 [US4] Mostrar o sino com a mensagem na barra do topo da visão da operação: src/components/notificacoes-no-topo.tsx, src/components/navegacao.tsx e src/app/operacao/page.tsx, com testes em tests/operacao.test.ts e tests/servidor.e2e.ts (pedido do autor)
 
 ---
 

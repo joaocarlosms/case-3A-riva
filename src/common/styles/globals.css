@@ -60,11 +60,19 @@ h2 {
   outline-offset: 3px;
 }
 
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--lateral);
+  border-bottom: 1px solid var(--linha);
+}
+
 .navegacao {
   display: flex;
   gap: clamp(1.25rem, 3vw, 2rem);
-  padding: 0 var(--lateral);
-  border-bottom: 1px solid var(--linha);
 }
 
 .navegacao a {
@@ -323,6 +331,10 @@ dd {
   transform: rotate(225deg);
 }
 
+.notificacao svg {
+  flex: none;
+}
+
 .notificacao .rotulo {
   font: 700 0.875rem/1.5 var(--mono);
   letter-spacing: 0.06em;
@@ -330,6 +342,41 @@ dd {
 
 .mensagem {
   padding: 0.75rem 1.25rem 0.9rem;
+}
+
+/* Na barra do topo, a mensagem abre por cima da página. */
+.notificacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+.notificacoes .notificacao {
+  position: relative;
+}
+
+.notificacoes .notificacao > summary {
+  flex-wrap: nowrap;
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+}
+
+.notificacoes .mensagem {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: -1px;
+  width: min(30rem, calc(100vw - 2 * var(--lateral)));
+  background: var(--papel);
+  border: 1px solid var(--texto);
+}
+
+@media (max-width: 45rem) {
+  .notificacoes,
+  .notificacoes .notificacao {
+    width: 100%;
+  }
 }
 
 .mensagem .envio {

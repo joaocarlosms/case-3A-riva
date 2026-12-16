@@ -57,11 +57,10 @@ export async function VisaoDemonstracao({ consultar, momento }: Props) {
         <div className="publico">
           <ListaAlertas titulo="O que a operação vê" alertas={resultado.abertos}>
             {resultado.novos.map((alerta) => (
-              <NotificacaoSimulada
-                key={`${atual}-${alerta.tipo}`}
-                alerta={alerta}
-                quando={quandoFoi(hora, resultado)}
-              />
+              <NotificacaoSimulada key={`${atual}-${alerta.tipo}`} alerta={alerta}>
+                <span className="rotulo">NOTIFICAÇÃO RECEBIDA</span>{" "}
+                <span className="quando">{quandoFoi(hora, resultado)}</span>
+              </NotificacaoSimulada>
             ))}
           </ListaAlertas>
         </div>

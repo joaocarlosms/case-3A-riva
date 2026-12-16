@@ -12,14 +12,16 @@ export const metadata: Metadata = {
 
 export default function PaginaOperacao() {
   return (
-    <main>
+    <>
       <Navegacao atual="Operação" />
-      <h1>Visão da operação</h1>
-      <p className="aviso">Dados fictícios do case. Não use com clientes.</p>
-      <Suspense fallback={<p>Consultando os dados...</p>}>
-        <Operacao />
-      </Suspense>
-    </main>
+      <main>
+        <h1>Visão da operação</h1>
+        <p className="aviso">Dados fictícios do case, apenas para demonstração.</p>
+        <Suspense fallback={<p>Consultando os dados...</p>}>
+          <Operacao />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

@@ -30,6 +30,8 @@ describe("alertas na visão da operação", () => {
     const pagina = texto(marcacao);
 
     assert.equal(marcacao.split("<article").length - 1, 1);
+    assert.match(pagina, /ALERTA ABERTO CDI de 11\/06\/2026/);
+    assert.doesNotMatch(pagina, /NOTIFICAÇÃO|simulado/);
     for (const trecho of [
       "Situação no fim do dia 11/06/2026",
       "CDI de 11/06/2026 não foi recebido",
@@ -44,6 +46,7 @@ describe("alertas na visão da operação", () => {
   it("sem problemas, diz isso claramente (dados criados por nós)", async () => {
     const pagina = texto(await html(async () => ({ alertas: [], coletas: [] })));
     assert.match(pagina, /Nenhum problema exige ação agora\./);
+    assert.doesNotMatch(pagina, /ALERTA ABERTO/);
   });
 
   it("consulta com falha não vira 'nenhum problema'", async (t) => {

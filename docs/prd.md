@@ -81,6 +81,7 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-21 | Texto pronto para o cliente, com botão de copiar, na visão do comercial | P3 | Extra | O texto do CDI atrasado traz valor, referência e a ressalva; uma série sem dados não tem texto |
 | RF-22 | Visão da operação com os alertas que exigem ação e a lista de coletas | P3 | Extra | No fim do dia 2, mostra um alerta, o do CDI de 11/06/2026, com impacto e ação, e as três coletas |
 | RF-23 | Registro estruturado de cada coleta e de cada alerta do fim do dia | P3 | Extra | O registro tem os mesmos dados da visão da operação, e abrir as páginas não cria registros |
+| RF-24 | Endereço de saúde do painel, para o monitoramento e o deploy | P3 | Extra | Responde 200 se os dados gravados podem ser lidos, mesmo com série atrasada, e 503 se não podem |
 
 ## Requisitos não funcionais
 

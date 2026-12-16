@@ -243,6 +243,20 @@ Ficaram fora gráficos e histórico: o case tem uma observação válida por sé
 
 Verificado no Chrome: sem rolagem horizontal em 360 px, atraso legível em escala de cinza e Lighthouse com 100 em acessibilidade.
 
+### 17. Visões do comercial e da operação
+
+Decidido pelo autor: os mesmos dados atendem a dois públicos.
+
+- **Comercial: texto pronto para o cliente.** Leva a referência e a ressalva junto do valor. Não há notificação, porque a equipe comercial não pode resolver a falha.
+- **Operação: alertas com impacto e próxima ação, e a lista de coletas.** O alerta é calculado a partir dos dados gravados, como o status, e some quando o problema acaba.
+- **Registro em JSON de cada coleta e alerta.** O e-mail do GCP partirá dele. O comando de terminal não escreve registros, para não mudar a saída exigida.
+
+### 18. Código 200 e endereço de saúde
+
+A página responde 200 mesmo com a consulta falhando, porque o envio começa antes dela. O autor questionou, e testamos fazer a página esperar: com `cacheComponents`, o código continuou 200.
+
+Decidido: a página informa a pessoa, e `/api/saude` informa o monitoramento, com 200 ou 503. Uma série atrasada responde 200, porque o painel está funcionando. Isso separa falha da fonte de problema na versão ou no banco, como pede o plano de deploy.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

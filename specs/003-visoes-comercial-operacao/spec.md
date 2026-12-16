@@ -68,6 +68,21 @@ A operação vê cada coleta feita e o que foi aproveitado dela, e encontra os m
 2. **Dado** que uma coleta terminou, **Quando** o registro do sistema é consultado, **Então** há uma entrada com a série, a data, o resultado e as mesmas quantidades da tela.
 3. **Dado** que há um alerta no fim do dia, **Quando** o registro do sistema é consultado, **Então** há uma única entrada para ele, com o impacto e a ação.
 
+---
+
+### User Story 4 - Separar problema do painel de problema da fonte (Priority: P2)
+
+Quem publica ou monitora o painel consulta um endereço de saúde e sabe se o painel consegue ler os dados, sem depender do que aparece na tela.
+
+**Why this priority**: a página responde com sucesso mesmo quando a consulta falha, então uma checagem automática não percebe o problema. O case também pede para separar falha da fonte de problema na versão publicada.
+
+**Independent Test**: consultar o endereço com os dados disponíveis, com o CDI atrasado e com a consulta falhando.
+
+**Acceptance Scenarios**:
+
+1. **Dado** o fim do dia 2, com o CDI atrasado por falha da fonte, **Quando** o endereço é consultado, **Então** ele responde que o painel está saudável.
+2. **Dado** que os dados gravados não podem ser lidos, **Quando** o endereço é consultado, **Então** ele responde com código de indisponível, sem detalhes técnicos.
+
 ### Edge Cases
 
 - A cópia é bloqueada pelo navegador: o texto continua visível para ser selecionado, e a página avisa.
@@ -96,6 +111,8 @@ Todos são extras deste projeto.
 - **FR-012**: A saída de terminal exigida pelo case NÃO PODE mudar.
 - **FR-013**: A entrega DEVE incluir verificações automatizadas do texto para o cliente, de cada tipo de alerta e da lista de coletas.
 
+- **FR-014**: O sistema DEVE ter um endereço de saúde que responde com sucesso quando os dados gravados podem ser lidos e com código de indisponível quando não podem. Uma série atrasada NÃO PODE ser tratada como painel indisponível.
+
 ### Key Entities
 
 - **Coleta**: já existe. Passa a guardar também quantas observações foram novas e quantas repetidas.
@@ -112,6 +129,7 @@ Todos são extras deste projeto.
 - **SC-004**: 100% dos alertas trazem impacto e próxima ação.
 - **SC-005**: Abrir as duas visões 10 vezes não cria nenhuma coleta nem registro de alerta.
 - **SC-006**: Nas duas visões, a avaliação automática de acessibilidade não aponta erros, e não há rolagem horizontal da página em 360 px.
+- **SC-007**: O endereço de saúde acerta os 3 casos: série atrasada, dados disponíveis e consulta com falha.
 
 ## Assumptions
 
@@ -119,4 +137,4 @@ Todos são extras deste projeto.
 - A equipe comercial não recebe notificação: ela não pode resolver a falha. O painel a ajuda na hora de usar o número.
 - As duas visões são abertas, sem login, porque os dados são fictícios. Em uso real, a da operação exigiria permissão.
 - Um conflito fica em aberto, porque a correção é manual e está fora desta entrega.
-- Ficam fora: envio por e-mail ou chat, aviso de normalização, histórico de alertas, resolver conflito pela tela, gráficos, endereço de saúde e publicação no GCP. O envio por e-mail continua no PRD (RF-17), na etapa do GCP, a partir dos registros desta entrega.
+- Ficam fora: envio por e-mail ou chat, aviso de normalização, histórico de alertas, resolver conflito pela tela, gráficos e publicação no GCP. O envio por e-mail continua no PRD (RF-17), na etapa do GCP, a partir dos registros desta entrega.

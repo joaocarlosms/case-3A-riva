@@ -45,8 +45,8 @@ description: "Tarefas da entrega: último valor confiável"
 
 - [X] T007 [US2] Escrever tests/coleta.test.ts com os três cenários da US2 e a classificação de 503, 429 e 400; confirmar que falha antes da implementação
 - [X] T008 [US2] Implementar `processarColeta` em src/domain/coleta.ts: separar novas e repetidas e definir `Coleta.resultado` (data-model.md), sem gravar nada
-- [ ] T009 [P] [US2] Escrever tests/repositorio.test.ts: gravar a mesma observação duas vezes mantém uma linha, e o valor lido é número; confirmar que falha antes da implementação
-- [ ] T010 [US2] Implementar src/services/repositorio-pglite.ts com as tabelas de data-model.md, `UNIQUE` em `Observação.indicador` e `Observação.referencia` (data-model.md), os campos `Observação.recebida_em`, `Coleta.id`, `Coleta.indicador`, `Coleta.data_coleta` e `Coleta.executada_em` (data-model.md) e gravação da coleta em uma transação
+- [X] T009 [P] [US2] Escrever tests/repositorio.test.ts: gravar a mesma observação duas vezes mantém uma linha, e o valor lido é número; confirmar que falha antes da implementação
+- [X] T010 [US2] Implementar src/services/repositorio-pglite.ts com as tabelas de data-model.md, `UNIQUE` em `Observação.indicador` e `Observação.referencia` (data-model.md), os campos `Observação.recebida_em`, `Coleta.id`, `Coleta.indicador`, `Coleta.data_coleta` e `Coleta.executada_em` (data-model.md) e gravação da coleta em uma transação
 
 **Checkpoint**: primeira verificação exigida pelo case atendida.
 
@@ -78,7 +78,7 @@ description: "Tarefas da entrega: último valor confiável"
 **Independent Test**: enviar respostas divergentes e inválidas e consultar de novo.
 
 - [X] T019 [US3] Acrescentar a tests/coleta.test.ts os três cenários da US3 e implementar em src/domain/coleta.ts os conflitos com valor gravado e entre valores da mesma resposta, conforme `Coleta.conflitos` (data-model.md)
-- [ ] T020 [P] [US3] Acrescentar a tests/repositorio.test.ts a gravação e a leitura de `Coleta.conflitos` (data-model.md) e completar src/services/repositorio-pglite.ts
+- [X] T020 [P] [US3] Acrescentar a tests/repositorio.test.ts a gravação e a leitura de `Coleta.conflitos` (data-model.md) e completar src/services/repositorio-pglite.ts
 - [ ] T021 [P] [US3] Acrescentar a tests/situacao.test.ts e src/domain/situacao.ts o motivo `conflito_de_valores`
 - [ ] T022 [US3] Acrescentar a tests/cenario.test.ts que o CDI exibido continua 0,040% após um conflito e após uma resposta inválida
 

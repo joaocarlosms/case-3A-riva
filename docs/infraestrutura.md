@@ -1,135 +1,67 @@
 # Proposta de infraestrutura
 
-Esta é uma proposta: **nada foi publicado ainda**. O case exige só a execução local, que não depende de nenhum serviço abaixo. O que o sistema faz e por quê está no [system design](system-design.md).
-
-**Provedor: Google Cloud (GCP).** Segundo informação recebida, a empresa já o utiliza, e ele tem um serviço gerenciado para cada papel do desenho.
-
-## Serviços
+**Provedor:** Google Cloud, que a empresa já utiliza, segundo informação recebida. É uma proposta: nada foi publicado, e a execução local não depende dela.
 
 ![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
-O painel não tem seta para a fonte. É por isso que ele continua no ar quando ela falha.
+## Serviços
 
 | Papel | Serviço | Por quê |
 |---|---|---|
-| Hospedar o painel | Cloud Run | Roda o Next.js em contêiner, desliga sem uso e guarda as versões anteriores |
-| Executar a coleta | Cloud Run Jobs | Liga, coleta e desliga. Um erro aqui não derruba o painel |
-| Iniciar a coleta | Cloud Scheduler | É o cron. O coletor decide se há algo a buscar |
-| Armazenar os dados | Cloud SQL (Postgres) | O mesmo SQL da execução local, com a chave única que impede duplicatas |
-| Guardar senhas | Secret Manager | Nenhuma senha no repositório nem na imagem |
-| Registrar e alertar | Cloud Logging e Monitoring | Transformam o log do coletor em aviso para a operação |
-| Guardar as imagens | Artifact Registry | Cada imagem é identificada pelo commit |
+| Painel | Cloud Run | Desliga sem uso e guarda as versões anteriores |
+| Coleta | Cloud Run Jobs e Cloud Scheduler | Liga, coleta e desliga, sem afetar o painel |
+| Dados | Cloud SQL (Postgres) | Mesmo SQL da execução local |
+| Senhas | Secret Manager | Nada de senha no repositório |
+| Logs e alertas | Cloud Logging e Monitoring | Transformam o log em aviso |
 
-As alternativas, como um servidor sempre ligado, estão na [decisão 11](notas-de-decisoes.md#11-execução-serverless-com-cloud-run).
-
-### Ambientes
-
-Homologação e produção são separadas: cada uma tem painel, coletor, agendamentos, usuários, senhas e **banco próprios**. Para reduzir o custo inicial, os dois bancos ficam no mesmo servidor do Cloud SQL:
-
-```text
-Servidor do Cloud SQL
-├── banco de homologação   ← dados de teste
-└── banco de produção      ← dados que o comercial vê
-```
-
-**O que passa da homologação para a produção é a versão aprovada, e nunca os dados.** A mesma imagem passa a usar o banco de produção, que tem as próprias coletas. Um valor de teste não pode chegar a um cliente.
-
-**Risco aceito:** se o servidor cair, os dois ambientes param. Em uso real, cada um teria o próprio projeto e o próprio servidor.
+Homologação e produção têm painel, coletor, senhas e **banco próprios**. O que passa de uma para a outra é a versão aprovada, nunca os dados. No início, os dois bancos ficam no mesmo servidor, para reduzir o custo; em uso real, seriam separados.
 
 ## Acessos
 
-Cada parte tem a própria conta de serviço, só com o que precisa:
+| Quem | Pode |
+|---|---|
+| Painel | Só ler o banco |
+| Coletor | Ler e incluir; não altera nem apaga observações |
+| Agendador | Só iniciar o coletor |
+| GitHub Actions | Publicar versões, com credencial temporária |
+| Operação | Ver logs e iniciar o coletor |
 
-| Quem | Pode | Não pode |
-|---|---|---|
-| Painel | Conectar ao banco com um usuário que só lê; ler a própria senha | Gravar no banco ou iniciar a coleta |
-| Coletor | Conectar ao banco com um usuário que lê e inclui; ler a própria senha | Alterar ou apagar observações |
-| Agendador | Iniciar o coletor | Acessar o banco ou as senhas |
-| GitHub Actions | Enviar imagens e publicar versões, por uma credencial temporária (Workload Identity Federation) | Ler as senhas do banco |
-| Pessoas | Operação: ver logs e iniciar o coletor. Só o responsável técnico administra | Usar uma conta compartilhada |
-
-- **O coletor não tem endereço público.** Só quem tem permissão o inicia.
-- **O banco não aceita conexão direta da internet.** Nenhuma rede é autorizada. O Cloud Run se conecta pelo canal do próprio Cloud SQL, que é criptografado e confere a permissão.
-- **O painel será público só porque os dados são fictícios.** Em uso real, exigiria o login da empresa.
+O coletor não tem endereço público, e o banco não aceita conexão direta da internet. O painel seria aberto só porque os dados são fictícios; em uso real, exigiria login da empresa.
 
 ## Configurações
 
-A imagem é a mesma em todos os ambientes. O que muda vem de fora dela:
-
-| Configuração | Onde fica |
-|---|---|
-| Endereço da fonte, conexão do banco e nome do ambiente | Variáveis de ambiente do Cloud Run |
-| Senhas do banco | Secret Manager |
-| Horários da coleta | Cloud Scheduler |
-| Quem recebe os alertas e por qual canal | Cloud Monitoring, fora do repositório |
-
-O canal começa pelo e-mail e pode mudar sem alterar o coletor.
+A mesma imagem roda em todos os ambientes. Endereços ficam em variáveis do Cloud Run, senhas no Secret Manager, horários no Scheduler e destino dos alertas no Monitoring.
 
 ## Diagnóstico de falhas
 
-O ponto de partida é separar três casos: a fonte falhou, a versão publicada tem problema ou o banco está fora.
-
-| O que se vê | Causa provável | Próximo passo |
+| O que se vê | Causa provável | O que fazer |
 |---|---|---|
-| `/api/saude` responde 200 e a coleta registra "fonte indisponível" | **Fonte**, ou a rede da versão nova | Chamar a fonte fora da aplicação, no mesmo ambiente. Se ela também falhar, não voltar a versão: o painel mantém o último valor, e o coletor tenta de novo |
-| A coleta registra erro de contrato ou 400 logo após uma publicação | **Versão** | Comparar com a versão anterior e voltar, se ela funcionar |
-| A coleta registra erro de contrato sem publicação recente | **Fonte mudou o contrato** | Comparar a resposta com o contrato |
-| `/api/saude` responde 503 logo após uma publicação | **Versão**, incluindo senha ou conexão | Voltar à versão anterior e ler o log |
-| `/api/saude` responde 503 sem publicação recente | **Banco** | Conferir a instância do Cloud SQL |
-| O painel mostra "coleta não executada" | **Agendador ou coletor** | Conferir a última execução do job |
+| Painel responde, coleta diz "fonte indisponível" | **Fonte**, ou a rede até ela | Aguardar a nova tentativa; chamar a fonte fora da aplicação para confirmar |
+| Erro de contrato logo após publicar | **Versão** | Comparar com a anterior e voltar |
+| Erro de contrato sem publicação recente | **Fonte** mudou o formato | Comparar a resposta com o contrato |
+| `/api/saude` responde 503 após publicar | **Versão** ou configuração | Voltar à anterior |
+| `/api/saude` responde 503 sem publicação recente | **Banco** | Conferir o Cloud SQL |
+| "Coleta não executada" | **Agendador** ou coletor | Conferir a última execução |
 
-- **`/api/saude`** testa se o painel consegue ler o banco. Um dado atrasado responde 200, porque o painel está funcionando.
-- **O log de cada coleta e de cada alerta** é uma linha JSON, com indicador, data e resultado. O Cloud Logging permite filtrar por esses campos.
-- **O histórico de coletas fica no banco** e aparece na visão da operação, mesmo depois que os logs expiram (30 dias no padrão).
-
-As regras de quando avisar a operação estão em [Alertas](system-design.md#alertas).
+`/api/saude` testa se o painel lê o banco. Um dado atrasado responde 200, porque o painel está funcionando.
 
 ## Custo inicial
 
-**Cerca de US$ 10 por mês**, quase tudo do banco, que cobra mesmo parado.
+**Cerca de US$ 10 por mês.** O banco é quase todo o gasto, porque cobra mesmo parado.
 
-| Item | Conta | US$ por mês |
-|---|---|---|
-| Cloud SQL, menor máquina (`db-f1-micro`) | 0,0105 por hora × 730 h | 7,67 |
-| Disco SSD de 10 GiB | 0,17 por GiB | 1,70 |
-| Backups, até 1 GiB | 0,08 por GiB | 0,08 |
-| Cloud Scheduler, 4 agendamentos | 3 gratuitos; 0,10 pelo outro | 0,10 |
-| Cloud Run, painel e coletor | Dentro da faixa gratuita | 0 |
-| Secret Manager, Artifact Registry e Logging | Dentro da faixa gratuita | 0 |
-| **Total** | | **9,55** |
+| Item | US$ por mês |
+|---|---|
+| Cloud SQL, menor máquina (`db-f1-micro`) | 7,67 |
+| Disco de 10 GiB e backup | 1,78 |
+| Agendamentos | 0,10 |
+| Cloud Run, senhas, imagens e logs | 0, na faixa gratuita |
 
-Premissas da conta:
+- **Controle:** aviso de orçamento em US$ 15 e limite de 2 instâncias do painel.
+- **Limite:** essa máquina não tem garantia de disponibilidade. Em uso real, o primeiro gasto a mais seria o banco.
+- **A confirmar na calculadora:** IP público do banco, que pode aumentar o total, e preços de São Paulo. A conta usa os valores padrão das páginas, que entendemos ser os de Iowa.
 
-- **Coletor:** cerca de 10 execuções por dia útil em cada ambiente, com 1 vCPU. Cada uma é cobrada por no mínimo 1 minuto, o que dá perto de 26 mil vCPU-segundos por mês. A faixa gratuita é de 240 mil.
-- **Agendamentos:** dois por ambiente, a janela do dia e a tentativa da manhã. Um agendamento pausado também é cobrado.
-- **Faixas gratuitas:** valem para a conta de cobrança inteira. Se a empresa já as usa, o custo sobe um pouco.
-- **Imagens:** a faixa gratuita é de 0,5 GiB, então as antigas precisam ser apagadas.
-
-Preços consultados em 16/12/2026, sem impostos e câmbio. A página mostra os valores padrão, que entendemos ser os de Iowa (`us-central1`). **Falta confirmar na [calculadora](https://cloud.google.com/products/calculator)** a cobrança do IP público do banco, que pode aumentar o total, e os preços de São Paulo.
-
-### Como o custo fica sob controle
-
-- **Aviso de orçamento** em US$ 15 por mês. Ele avisa, mas não interrompe os serviços.
-- **Limite de 2 instâncias do painel,** para um pico não gerar custo nem esgotar as conexões do banco.
-- **Região:** Iowa neste início, porque os dados são fictícios e a faixa de preço do Cloud Run é menor. Em uso real, São Paulo, mais perto dos usuários.
-
-### Quando o custo sobe
-
-A menor máquina **não tem garantia de disponibilidade (SLA)** e serve para homologação e demonstração. Em uso real, o primeiro gasto a mais seria um banco com núcleo dedicado e, se o painel não puder parar, uma réplica em outra zona, que dobra o preço da máquina.
+Preços de 16/12/2026, sem impostos: [Cloud SQL](https://cloud.google.com/sql/pricing), [Cloud Run](https://cloud.google.com/run/pricing), [Scheduler](https://cloud.google.com/scheduler/pricing), [Logging](https://cloud.google.com/products/observability/pricing), [Secret Manager](https://cloud.google.com/secret-manager/pricing) e [Artifact Registry](https://cloud.google.com/artifact-registry/pricing).
 
 ## O que falta para publicar
 
-| Já existe e foi testado localmente | Falta implementar |
-|---|---|
-| Regras, consulta, visões, alertas e `/api/saude` | Módulo do Cloud SQL, no lugar do banco em memória |
-| Log em JSON de cada coleta e alerta | Chamada HTTP à fonte, com timeout e novas tentativas |
-| Uma observação por referência, garantida pelo banco | Trava para duas coletas simultâneas ([decisão 14](notas-de-decisoes.md#14-revisão-de-segurança)) |
-| CI com lint, tipos, testes e build | Imagem do contêiner, comando do coletor e a criação dos serviços |
-
-- **A fonte do case não existe.** Em homologação, um serviço pequeno no Cloud Run devolveria as respostas do anexo.
-- **O servidor hoje processa o cenário ao iniciar.** Isso é só da execução local. No GCP, quem grava é o coletor.
-- **A página de demonstração fica só na execução local.** Ela abre um banco embutido que chega a 1,1 GB de memória e exigiria um contêiner muito maior.
-
-## Fontes dos preços
-
-[Cloud SQL](https://cloud.google.com/sql/pricing) · [Cloud Run](https://cloud.google.com/run/pricing) · [Regiões do Cloud Run](https://docs.cloud.google.com/run/docs/locations) · [Cloud Scheduler](https://cloud.google.com/scheduler/pricing) · [Logging e Monitoring](https://cloud.google.com/products/observability/pricing) · [Secret Manager](https://cloud.google.com/secret-manager/pricing) · [Artifact Registry](https://cloud.google.com/artifact-registry/pricing)
+Conexão com o Cloud SQL, chamada HTTP à fonte com novas tentativas, trava para coletas simultâneas, comandos do coletor e do diagnóstico, imagem do contêiner e uma fonte simulada. A página de demonstração continuaria só local, porque usa um banco em memória pesado.

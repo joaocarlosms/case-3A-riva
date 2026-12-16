@@ -58,8 +58,8 @@ description: "Tarefas da entrega: último valor confiável"
 
 **Independent Test**: `npm run saida` imprime o texto de contracts/saida-terminal.md.
 
-- [ ] T011 [P] [US1] Escrever tests/situacao.test.ts (vigente, atrasado, sem dados, coleta não executada e referência não publicada) e implementar src/domain/situacao.ts conforme a "Situação da série" de data-model.md
-- [ ] T012 [P] [US1] Escrever tests/formatacao.test.ts e implementar src/common/utils/formatacao.ts: valores, referências, textos de motivo, orientação e o texto completo da saída, conforme contracts/saida-terminal.md
+- [X] T011 [P] [US1] Escrever tests/situacao.test.ts (vigente, atrasado, sem dados, coleta não executada e referência não publicada) e implementar src/domain/situacao.ts conforme a "Situação da série" de data-model.md
+- [X] T012 [P] [US1] Escrever tests/formatacao.test.ts e implementar src/common/utils/formatacao.ts: valores, referências, textos de motivo, orientação e o texto completo da saída, conforme contracts/saida-terminal.md
 - [ ] T013 [P] [US1] Escrever tests/fonte-exemplos.test.ts e implementar src/services/fonte-exemplos.ts, que devolve os exemplos por série e data e interrompe a execução se não houver arquivo, conforme contracts/api-fonte.md
 - [ ] T014 [US1] Implementar src/services/coletor.ts: buscar na fonte, aplicar `processarColeta` e gravar no repositório
 - [ ] T015 [US1] Implementar src/services/consulta.ts: ler o repositório e calcular a situação de cada série, sem receber a fonte
@@ -79,7 +79,7 @@ description: "Tarefas da entrega: último valor confiável"
 
 - [X] T019 [US3] Acrescentar a tests/coleta.test.ts os três cenários da US3 e implementar em src/domain/coleta.ts os conflitos com valor gravado e entre valores da mesma resposta, conforme `Coleta.conflitos` (data-model.md)
 - [X] T020 [P] [US3] Acrescentar a tests/repositorio.test.ts a gravação e a leitura de `Coleta.conflitos` (data-model.md) e completar src/services/repositorio-pglite.ts
-- [ ] T021 [P] [US3] Acrescentar a tests/situacao.test.ts e src/domain/situacao.ts o motivo `conflito_de_valores`
+- [X] T021 [P] [US3] Acrescentar a tests/situacao.test.ts e src/domain/situacao.ts o motivo `conflito_de_valores`
 - [ ] T022 [US3] Acrescentar a tests/cenario.test.ts que o CDI exibido continua 0,040% após um conflito e após uma resposta inválida
 
 ---

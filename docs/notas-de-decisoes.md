@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente (`specs/004-demonstracao-falha-persistente`). Faltam o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -267,6 +267,23 @@ O autor questionou esperar o fim do dia para avisar sobre uma fonte fora do ar. 
 - **O alerta só se encerra quando o dado chega.** Uma resposta sem o dado, no meio da queda, não o encerra.
 - **Um alerta por dado que falta.** Se a fonte passa de 503 para 400, não há outro aviso; a visão da operação mostra o motivo atual. Se o dado chega com valores divergentes, o alerta de conflito substitui o de ausência.
 - **Só a fonte e o horário são simulados.** O agendador e as tentativas com espera curta ficam para o GCP, e a demonstração não os comprova.
+
+### 20. Página de demonstração
+
+Decidido pelo autor: levar a demonstração também para o painel, em `/demonstracao`. Isso muda a decisão 19, que a deixava só no terminal.
+
+- **Página própria, e não dentro das visões do case.** Os dados criados por nós têm banco, página e aviso separados.
+- **As duas visões lado a lado.** O comercial vê o atraso na primeira falha, e a operação só é chamada na terceira.
+- **O momento fica no endereço.** Recarregar durante a apresentação mantém o ponto. Testamos no Chrome: a troca não pisca nem perde o foco.
+- **Os momentos são calculados quando o servidor inicia.** Abrir a página não faz coleta, e uma falha ali não afeta o resto do painel.
+- **O comando de terminal continua,** como alternativa.
+- **Textos do conflito refeitos.** O autor não entendeu o último momento, que mistura o dado de 12/06 com o valor revisado de 11/06. Agora os textos dizem a que data cada valor pertence, também na visão da operação e nos registros.
+
+### 21. Memória dos testes
+
+Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de teste por núcleo, e até nove arquivos com banco podiam rodar juntos, quase 10 GB em uma máquina de 7,6 GB. A memória acabou, o sistema encerrou processos, e os testes falharam sem defeito no código.
+
+Decidido: no máximo 2 arquivos de teste por vez. O tempo quase não mudou (35 s), e sobraram 3,5 GB livres.
 
 ## Alternativas descartadas
 

@@ -42,6 +42,7 @@ describe("execução da coleta com alertas", () => {
     assert.deepEqual(novos(resultados), ["", "", "referencia_ausente", "", ""]);
     assert.deepEqual(encerrados(resultados), ["", "", "", "", "referencia_ausente"]);
     assert.deepEqual(resultados.map((r) => r.falhasSeguidas), [1, 2, 3, 4, 0]);
+    assert.deepEqual(resultados.map((r) => r.abertos.length), [0, 0, 1, 1, 0]);
     assert.equal(resultados[3].coleta.resultado, "fonte_indisponivel");
     assert.equal(resultados[4].situacao.status, "vigente");
   });

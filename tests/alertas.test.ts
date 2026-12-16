@@ -84,8 +84,8 @@ describe("conflito de valores", () => {
     assert.deepEqual(alertas.map(textoDoAlerta), [
       {
         problema: "CDI de 10/06/2026 tem valores divergentes",
-        impacto: "O valor gravado foi mantido: 0,040%.",
-        motivo: "gravado 0,040%; recebido 0,050%",
+        impacto: "O painel mantém 0,040% para 10/06/2026 até alguém conferir.",
+        motivo: "a fonte enviou 0,040% e depois 0,050% para a mesma referência",
         acao: "Conferir na publicação oficial qual valor está correto.",
       },
     ]);
@@ -94,7 +94,7 @@ describe("conflito de valores", () => {
   it("uma diferença pequena não some no arredondamento", () => {
     const conflito = coleta({ conflitos: [{ ...CDI_10, valor: 0.0404 }] });
     const [alerta] = alertasAbertos([VIGENTE], [conflito], [CDI_10]);
-    assert.equal(textoDoAlerta(alerta).motivo, "gravado 0,040%; recebido 0,0404%");
+    assert.equal(textoDoAlerta(alerta).motivo, "a fonte enviou 0,040% e depois 0,0404% para a mesma referência");
   });
 
   it("na referência esperada, substitui o alerta de ausência", () => {

@@ -84,6 +84,8 @@ export interface ResultadoExecucao {
   situacao: SituacaoSerie;
   /** Sequência atual de falhas da fonte; 0 se esta execução não falhou. */
   falhasSeguidas: number;
+  /** Alertas que exigem ação depois da coleta, novos ou não. */
+  abertos: Alerta[];
   novos: Alerta[];
   encerrados: Alerta[];
 }

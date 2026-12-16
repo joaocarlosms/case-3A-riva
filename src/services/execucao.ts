@@ -20,10 +20,8 @@ export async function executar(
   await coletar(fonte, repositorio, esperada.indicador, esperada.dataColeta, registrar);
   const depois = await consultarOperacao(repositorio, [esperada]);
 
-  const { novos, encerrados } = compararAlertas(
-    alertasDaJanela(antes.alertas, antes.coletas),
-    fimDaJanela ? depois.alertas : alertasDaJanela(depois.alertas, depois.coletas),
-  );
+  const abertos = fimDaJanela ? depois.alertas : alertasDaJanela(depois.alertas, depois.coletas);
+  const { novos, encerrados } = compararAlertas(alertasDaJanela(antes.alertas, antes.coletas), abertos);
   for (const alerta of novos) registrar?.(eventoDeAlerta(alerta));
 
   const [situacao] = await consultar(repositorio, [esperada]);
@@ -31,6 +29,7 @@ export async function executar(
     coleta: depois.coletas[0],
     situacao,
     falhasSeguidas: falhasSeguidas(depois.coletas, esperada),
+    abertos,
     novos,
     encerrados,
   };

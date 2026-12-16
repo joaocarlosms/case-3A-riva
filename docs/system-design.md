@@ -28,6 +28,16 @@ O agendador é um cron: só decide quando o coletor roda. É o coletor que verif
 | `observacoes` | indicador, referencia, valor, unidade, recebida_em | `(indicador, referencia)` |
 | `coletas` | indicador, data_coleta, executada_em, resultado, novas, repetidas, conflitos, rejeitados | identificador próprio |
 
+O banco é Postgres nos dois ambientes:
+
+| | Local | GCP |
+|---|---|---|
+| Banco | Postgres embutido no Node.js (PGlite) | Postgres no Cloud SQL |
+| Dados | Em memória, recriados a cada execução | Permanentes |
+| Pré-requisito | Só `npm ci` | Serviço gerenciado |
+
+A execução local não comprova a persistência nem as coletas simultâneas. Essas partes serão testadas com um Postgres completo na etapa do GCP.
+
 ### O que acontece com cada observação recebida
 
 | Situação | Ação |
@@ -115,7 +125,7 @@ Logs: <link>
 
 ### Como é enviado
 
-O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` mostra a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
+O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição. O registro de coletas e alertas já existe na execução local, e `npm run demonstracao` e a página `/demonstracao` mostram a regra das 3 falhas com dados criados por nós. O envio entra com o ambiente no GCP.
 
 Cada alerta é disparado de propósito em homologação antes de ir para produção, porque um alerta nunca testado não é confiável.
 

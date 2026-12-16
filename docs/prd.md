@@ -41,7 +41,7 @@ Nenhum extra é necessário para cumprir o case, e nenhum requisito exigido depe
 - Página web que mostra a mesma consulta da saída de terminal (decidido).
 - Texto pronto para o cliente na visão do comercial, e visão da operação com alertas e coletas (decidido).
 - Registro estruturado de cada coleta e alerta (decidido).
-- Demonstração local da falha persistente, em um comando separado (decidido).
+- Demonstração local da falha persistente, em um comando separado e em uma página própria (decidido).
 - Comando de diagnóstico que ajuda a separar falha da fonte de problema na versão (decidido).
 - Esteira de publicação com Terraform e deploy automático (decidido; entra depois da lógica e dos documentos obrigatórios).
 
@@ -84,6 +84,7 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-23 | Registro estruturado de cada coleta e de cada alerta do fim do dia | P3 | Extra | O registro tem os mesmos dados da visão da operação, e abrir as páginas não cria registros |
 | RF-24 | Endereço de saúde do painel, para o monitoramento e o deploy | P3 | Extra | Responde 200 se os dados gravados podem ser lidos, mesmo com série atrasada, e 503 se não podem |
 | RF-25 | Alertar a falha persistente na terceira execução seguida com falha, com demonstração em um comando separado | P3 | Extra | O comando mostra 6 execuções simuladas e 2 alertas, um de falha persistente e um de conflito, com os dados identificados como criados por nós |
+| RF-26 | Página de demonstração, separada das visões do case, que percorre a falha persistente e mostra o que o comercial e a operação veem em cada momento | P3 | Extra | Os 7 momentos seguem o roteiro do comando de terminal, com os dados identificados como criados por nós, e as visões do case não mudam |
 
 ## Requisitos não funcionais
 

@@ -124,6 +124,8 @@ Ação: verificar a fonte. A próxima janela tenta de novo.
 
 **Motivo:** qualquer coleta pode ser repetida sem duplicar dados. Isso resolve o registro repetido do dia 1 e torna segura a retomada após falhas.
 
+**Como é garantida:** o código compara o valor recebido com o gravado, para separar repetição de conflito. O banco tem uma restrição `UNIQUE (indicador, referencia)`, que impede a duplicata mesmo se duas execuções gravarem ao mesmo tempo.
+
 **Alternativa descartada:** incluir a data da coleta na chave. A mesma referência recebida em dois dias viraria duas observações.
 
 **Custo:** uma revisão legítima da fonte não entra sozinha; ela aparece como conflito e precisa de análise.

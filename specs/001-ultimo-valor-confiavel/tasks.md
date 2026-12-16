@@ -31,7 +31,7 @@ description: "Tarefas da entrega: último valor confiável"
 - [X] T003 [P] Criar as três respostas do anexo em src/common/mocks/cdi-2026-06-10.json, src/common/mocks/ipca-2026-06-10.json e src/common/mocks/cdi-2026-06-11.json, conforme contracts/api-fonte.md
 - [X] T004 [P] Definir em src/domain/tipos.ts as entidades de data-model.md, inclusive os valores de `Coleta.resultado` e de `Situação da série.status` (data-model.md), e as interfaces `Fonte` (buscar uma resposta) e `Repositorio` (listar observações, buscar a coleta mais recente de uma série em uma data, gravar uma coleta com suas observações novas)
 - [X] T005 Definir em src/configs/cenario.ts as coletas do dia 1 e do dia 2 e as referências esperadas no fim do dia 2, usando os tipos de T004
-- [ ] T006 Escrever tests/validacao.test.ts e implementar src/domain/validacao.ts com as regras de `Observação.indicador`, `Observação.referencia`, `Observação.valor` e `Observação.unidade` (data-model.md)
+- [X] T006 Escrever tests/validacao.test.ts e implementar src/domain/validacao.ts com as regras de `Observação.indicador`, `Observação.referencia`, `Observação.valor` e `Observação.unidade` (data-model.md)
 
 **Checkpoint**: contrato da fonte, tipos e validação prontos.
 
@@ -43,8 +43,8 @@ description: "Tarefas da entrega: último valor confiável"
 
 **Independent Test**: processar a resposta do CDI de 10/06/2026 uma e duas vezes e encontrar uma observação.
 
-- [ ] T007 [US2] Escrever tests/coleta.test.ts com os três cenários da US2 e a classificação de 503, 429 e 400; confirmar que falha antes da implementação
-- [ ] T008 [US2] Implementar `processarColeta` em src/domain/coleta.ts: separar novas e repetidas e definir `Coleta.resultado` (data-model.md), sem gravar nada
+- [X] T007 [US2] Escrever tests/coleta.test.ts com os três cenários da US2 e a classificação de 503, 429 e 400; confirmar que falha antes da implementação
+- [X] T008 [US2] Implementar `processarColeta` em src/domain/coleta.ts: separar novas e repetidas e definir `Coleta.resultado` (data-model.md), sem gravar nada
 - [ ] T009 [P] [US2] Escrever tests/repositorio.test.ts: gravar a mesma observação duas vezes mantém uma linha, e o valor lido é número; confirmar que falha antes da implementação
 - [ ] T010 [US2] Implementar src/services/repositorio-pglite.ts com as tabelas de data-model.md, `UNIQUE` em `Observação.indicador` e `Observação.referencia` (data-model.md), os campos `Observação.recebida_em`, `Coleta.id`, `Coleta.indicador`, `Coleta.data_coleta` e `Coleta.executada_em` (data-model.md) e gravação da coleta em uma transação
 
@@ -77,7 +77,7 @@ description: "Tarefas da entrega: último valor confiável"
 
 **Independent Test**: enviar respostas divergentes e inválidas e consultar de novo.
 
-- [ ] T019 [US3] Acrescentar a tests/coleta.test.ts os três cenários da US3 e implementar em src/domain/coleta.ts os conflitos com valor gravado e entre valores da mesma resposta, conforme `Coleta.conflitos` (data-model.md)
+- [X] T019 [US3] Acrescentar a tests/coleta.test.ts os três cenários da US3 e implementar em src/domain/coleta.ts os conflitos com valor gravado e entre valores da mesma resposta, conforme `Coleta.conflitos` (data-model.md)
 - [ ] T020 [P] [US3] Acrescentar a tests/repositorio.test.ts a gravação e a leitura de `Coleta.conflitos` (data-model.md) e completar src/services/repositorio-pglite.ts
 - [ ] T021 [P] [US3] Acrescentar a tests/situacao.test.ts e src/domain/situacao.ts o motivo `conflito_de_valores`
 - [ ] T022 [US3] Acrescentar a tests/cenario.test.ts que o CDI exibido continua 0,040% após um conflito e após uma resposta inválida

@@ -22,7 +22,7 @@ export function CopiarTexto({ texto, rotulo }: { texto: string; rotulo: string }
       <button type="button" onClick={copiar}>
         {rotulo}
       </button>
-      <span role="status">{mensagem}</span>
+      <p role="status">{mensagem}</p>
     </div>
   );
 }

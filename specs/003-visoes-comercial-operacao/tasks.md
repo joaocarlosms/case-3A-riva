@@ -43,7 +43,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 - [X] T003 [US1] Escrever tests/texto-cliente.test.ts (vigente, atrasado, sem dados e sem citar o motivo interno) e acrescentar a tests/pagina.test.ts o texto e o botão por série; confirmar que falham
 - [X] T004 [US1] Implementar src/common/utils/texto-cliente.ts conforme "Texto para o cliente" de data-model.md
 - [X] T005 [US1] Implementar src/components/copiar-texto.tsx, conforme research.md (item 6), e incluí-lo em src/components/cartao-serie.tsx, com estilos em src/common/styles/globals.css
-- [ ] T006 [US1] Verificar no Chrome a cópia com 1 clique, o conteúdo copiado, a confirmação e a cópia bloqueada, conforme specs/003-visoes-comercial-operacao/quickstart.md (cenários 1 e 2)
+- [X] T006 [US1] Verificar no Chrome a cópia com 1 clique, o conteúdo copiado, a confirmação e a cópia bloqueada, conforme specs/003-visoes-comercial-operacao/quickstart.md (cenários 1 e 2)
 
 **Checkpoint**: a visão do comercial está completa.
 
@@ -72,10 +72,10 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: comparar a tabela com a da especificação e com as linhas do registro.
 
-- [ ] T013 [US3] Acrescentar a tests/operacao.test.ts a tabela do cenário e escrever tests/registro.test.ts conforme contracts/registro.md: campos, `severity`, uma linha por evento, nenhum conteúdo rejeitado e nada escrito sem registrador; confirmar que falham
-- [ ] T014 [US3] Implementar src/components/tabela-coletas.tsx e os nomes de resultado em src/common/utils/formatacao.ts, e incluir a tabela em src/components/visao-operacao.tsx
-- [ ] T015 [US3] Implementar src/services/registro.ts e usá-lo em src/services/coletor.ts e src/containers/painel.ts, de forma opcional
-- [ ] T016 [US3] Registrar os alertas uma vez no fim da preparação, em src/containers/painel-web.ts, conforme research.md (item 5)
+- [X] T013 [US3] Acrescentar a tests/operacao.test.ts a tabela do cenário e escrever tests/registro.test.ts conforme contracts/registro.md: campos, `severity`, uma linha por evento, nenhum conteúdo rejeitado e nada escrito sem registrador; confirmar que falham
+- [X] T014 [US3] Implementar src/components/tabela-coletas.tsx e os nomes de resultado em src/common/utils/formatacao.ts, e incluir a tabela em src/components/visao-operacao.tsx
+- [X] T015 [US3] Implementar src/services/registro.ts e usá-lo em src/services/coletor.ts e src/containers/painel.ts, de forma opcional
+- [X] T016 [US3] Registrar os alertas uma vez no fim da preparação, em src/containers/painel-web.ts, conforme research.md (item 5)
 
 ---
 
@@ -85,15 +85,15 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: consultar `/api/saude` nos três casos da especificação.
 
-- [ ] T017 [US4] Escrever tests/saude.test.ts conforme contracts/saude.md: 200 com o CDI atrasado, 503 com falha e sem detalhe técnico no corpo; confirmar que falha
-- [ ] T018 [US4] Implementar src/services/saude.ts e src/app/api/saude/route.ts
+- [X] T017 [US4] Escrever tests/saude.test.ts conforme contracts/saude.md: 200 com o CDI atrasado, 503 com falha e sem detalhe técnico no corpo; confirmar que falha
+- [X] T018 [US4] Implementar src/services/saude.ts e src/app/api/saude/route.ts
 
 ---
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T019 Ampliar tests/servidor.e2e.ts: as duas páginas, `/api/saude` com 200, três registros de coleta e um de alerta depois de 10 visitas a cada página
-- [ ] T020 Verificar no Chrome as duas páginas: 360 px sem rolagem horizontal da página, tabela alcançável pelo teclado, escala de cinza e Lighthouse sem erros de acessibilidade
+- [X] T019 Ampliar tests/servidor.e2e.ts: as duas páginas, `/api/saude` com 200, três registros de coleta e um de alerta depois de 10 visitas a cada página
+- [X] T020 Verificar no Chrome as duas páginas: 360 px sem rolagem horizontal da página, tabela alcançável pelo teclado, escala de cinza e Lighthouse sem erros de acessibilidade
 - [ ] T021 [P] Atualizar README.md: as duas visões, o registro e o endereço de saúde
 - [ ] T022 [P] Atualizar docs/notas-de-decisoes.md e docs/system-design.md com o que passou a existir
 - [ ] T023 Executar specs/003-visoes-comercial-operacao/quickstart.md em uma cópia limpa do repositório

@@ -1,4 +1,4 @@
-import type { Indicador, MotivoSituacao, Observacao, SituacaoSerie, StatusSerie } from "../../domain/tipos.ts";
+import type { Indicador, MotivoSituacao, Observacao, ResultadoColeta, SituacaoSerie, StatusSerie } from "../../domain/tipos.ts";
 
 const NOMES: Record<Indicador, string> = { cdi: "CDI (diário)", ipca: "IPCA (mensal)" };
 const CASAS_DECIMAIS: Record<Indicador, number> = { cdi: 3, ipca: 2 };
@@ -12,6 +12,17 @@ const TEXTOS_DO_MOTIVO: Record<MotivoSituacao, string> = {
   coleta_nao_executada: "coleta não executada",
   referencia_nao_publicada: "referência não publicada pela fonte",
 };
+
+const RESULTADOS: Record<ResultadoColeta, string> = {
+  sucesso: "Sucesso",
+  fonte_indisponivel: "Fonte indisponível",
+  erro_requisicao: "Erro na chamada à fonte",
+  resposta_invalida: "Resposta fora do contrato",
+};
+
+export function formatarResultado(resultado: ResultadoColeta): string {
+  return RESULTADOS[resultado];
+}
 
 /** AAAA-MM-DD vira DD/MM/AAAA e AAAA-MM vira MM/AAAA, sem `Date`, para não mudar o dia por fuso. */
 export function formatarData(texto: string): string {

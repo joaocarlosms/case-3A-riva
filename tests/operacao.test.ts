@@ -59,3 +59,18 @@ describe("alertas na visão da operação", () => {
     assert.equal(log.mock.callCount(), 1);
   });
 });
+
+describe("coletas na visão da operação", () => {
+  it("mostra as três coletas do case, da mais recente para a mais antiga", async (t) => {
+    await prepararCenario(t);
+    const marcacao = await html(consultarOperacaoDoDia2);
+    const linhas = marcacao.split("<tr").slice(1).map((linha) => texto(`<tr${linha.split("</tr>")[0]}`));
+
+    assert.deepEqual(linhas, [
+      "Data Série Resultado Novas Repetidas Conflitos Rejeitadas",
+      "11/06/2026 CDI Fonte indisponível 0 0 0 0",
+      "10/06/2026 IPCA Sucesso 1 0 0 0",
+      "10/06/2026 CDI Sucesso 1 1 0 0",
+    ]);
+  });
+});

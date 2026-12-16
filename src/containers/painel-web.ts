@@ -1,6 +1,7 @@
 import { FIM_DO_DIA_2 } from "../configs/cenario.ts";
 import type { SituacaoSerie } from "../domain/tipos.ts";
 import type { SituacaoOperacao } from "../services/consulta-operacao.ts";
+import { registrarNoLog } from "../services/registro.ts";
 import { criarPainelLocal, processarCenario, type Painel } from "./painel.ts";
 
 // O Next.js pode carregar a inicialização e a página em cópias separadas deste módulo.
@@ -8,10 +9,13 @@ import { criarPainelLocal, processarCenario, type Painel } from "./painel.ts";
 const servidor = globalThis as typeof globalThis & { painelDoCase?: Painel };
 
 /** Processa o cenário uma vez, quando o servidor inicia. Só a execução local precisa disso. */
-export async function prepararPainelWeb(criar: () => Promise<Painel> = criarPainelLocal): Promise<void> {
+export async function prepararPainelWeb(
+  criar: () => Promise<Painel> = () => criarPainelLocal(registrarNoLog),
+): Promise<void> {
   servidor.painelDoCase = undefined;
   const painel = await criar();
   await processarCenario(painel);
+  await painel.registrarAlertas(FIM_DO_DIA_2.esperadas);
   servidor.painelDoCase = painel;
 }
 

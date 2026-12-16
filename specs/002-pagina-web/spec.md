@@ -63,6 +63,7 @@ Se a consulta falhar ou não houver dado, a página diz isso claramente, em vez 
 - O dado está atrasado por outro motivo, como coleta não executada ou valores divergentes: a página mostra o motivo com o mesmo texto do terminal.
 - Várias pessoas abrem a página ao mesmo tempo, inclusive logo após o início: todas veem os mesmos dados, e nada é duplicado.
 - A consulta volta a funcionar depois de uma falha: recarregar a página mostra os dados, sem reiniciar o painel.
+- A preparação do cenário falha quando o painel inicia: a página mostra a consulta indisponível, e é preciso reiniciar o painel. Só se aplica à execução local.
 
 ## Requirements *(mandatory)*
 

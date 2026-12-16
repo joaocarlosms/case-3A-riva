@@ -25,7 +25,7 @@ As decisões 1 a 4 foram testadas em uma cópia descartável do projeto, com Nex
 
 - **Decision**: `SituacaoAtual` captura o erro da consulta, registra no log e mostra a mensagem. Uma falha na preparação é registrada e não interrompe o servidor; a página mostra a mesma mensagem.
 - **Rationale**: falha de consulta é esperada, e a pessoa não deve ver detalhes técnicos. Sem capturar a falha da preparação, o Next.js respondeu um erro 500 genérico no teste.
-- **Alternatives considered**: `error.tsx`, que precisa de JavaScript no navegador e serve para erros inesperados.
+- **Alternatives considered**: `error.tsx`, feito para erros inesperados. Esta falha é esperada, e tratá-la no servidor permite registrá-la no log e testá-la sem navegador.
 - **Limite**: se a falha for na preparação, é preciso reiniciar o servidor. Se for na consulta, basta recarregar.
 
 ## 5. Como testar componentes

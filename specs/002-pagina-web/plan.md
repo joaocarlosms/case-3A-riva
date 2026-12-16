@@ -76,7 +76,7 @@ scripts/saida-dia-2.ts            # muda: usa a mesma preparação do cenário
 tests/
 ├── apoio/tsx.ts                  # novo: permite importar componentes .tsx no node:test
 ├── pagina.test.ts                # novo: cenário, falha e série sem dados
-└── pagina/servidor.test.ts       # novo: página no servidor real, após o build
+└── servidor.e2e.ts              # novo: página no servidor real, após o build
 ```
 
 **Structure Decision**: segue as pastas da decisão 7. `src/components` passa a existir porque agora há interface.

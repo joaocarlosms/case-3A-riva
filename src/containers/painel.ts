@@ -3,6 +3,7 @@ import type { Expectativa, Fonte, Indicador, Repositorio } from "../domain/tipos
 import { coletar } from "../services/coletor.ts";
 import { consultarOperacao } from "../services/consulta-operacao.ts";
 import { consultar } from "../services/consulta.ts";
+import { executar } from "../services/execucao.ts";
 import { fonteExemplos } from "../services/fonte-exemplos.ts";
 import { eventoDeAlerta, type Registrar } from "../services/registro.ts";
 import { criarRepositorioPglite } from "../services/repositorio-pglite.ts";
@@ -17,6 +18,9 @@ export function montarPainel(fonte: Fonte, repositorio: Repositorio, registrar?:
   return {
     coletar: (indicador: Indicador, dataColeta: string) =>
       coletar(fonte, repositorio, indicador, dataColeta, registrar),
+    /** Coleta e avisa durante a janela, sem esperar o fim do dia. */
+    executar: (esperada: Expectativa, fimDaJanela = false) =>
+      executar(fonte, repositorio, esperada, fimDaJanela, registrar),
     consultar: (esperadas: Expectativa[]) => consultar(repositorio, esperadas),
     consultarOperacao: (esperadas: Expectativa[]) => consultarOperacao(repositorio, esperadas),
     /** Para o fim do dia: registra uma vez cada problema que exige ação. */

@@ -35,10 +35,10 @@ Nada a fazer: coletor, regras, banco e textos de alerta já existem.
 
 **Independent Test**: processar execuções seguidas com a fonte indisponível e conferir em qual delas o alerta aparece.
 
-- [ ] T001 [US1] Escrever tests/alertas-janela.test.ts, com dados criados por nós: uma, duas e três falhas; contagem que recomeça depois de uma resposta; alerta que continua aberto se a fonte responde sem o dado; uma série por vez; conflito e erro de contrato na hora; coleta não executada e referência não publicada sem alerta; confirmar que falha
-- [ ] T002 [US1] Implementar src/domain/alertas-janela.ts, com a contagem de falhas, o filtro "Alerta na janela" e a comparação pela identidade do alerta (data-model.md)
-- [ ] T003 [US1] Escrever tests/execucao.test.ts, com o banco em memória: o alerta é novo só na terceira falha, não se repete na quarta, no fim da janela nem se o motivo mudar para chamada recusada, é encerrado quando o dado chega e é substituído, sem ser encerrado, se ele chegar com valores divergentes; com registrador, cada alerta gera um evento, e sem ele nada é escrito; confirmar que falha
-- [ ] T004 [US1] Implementar src/services/execucao.ts, que retorna `ResultadoExecucao.coleta`, `ResultadoExecucao.situacao`, `ResultadoExecucao.falhasSeguidas`, `ResultadoExecucao.novos` e `ResultadoExecucao.encerrados` (data-model.md), e oferecê-la em src/containers/painel.ts
+- [X] T001 [US1] Escrever tests/alertas-janela.test.ts, com dados criados por nós: uma, duas e três falhas; contagem que recomeça depois de uma resposta; alerta que continua aberto se a fonte responde sem o dado; uma série por vez; conflito e erro de contrato na hora; coleta não executada e referência não publicada sem alerta; confirmar que falha
+- [X] T002 [US1] Implementar src/domain/alertas-janela.ts, com a contagem de falhas, o filtro "Alerta na janela" e a comparação pela identidade do alerta (data-model.md)
+- [X] T003 [US1] Escrever tests/execucao.test.ts, com o banco em memória: o alerta é novo só na terceira falha, não se repete na quarta, no fim da janela nem se o motivo mudar para chamada recusada, é encerrado quando o dado chega e é substituído, sem ser encerrado, se ele chegar com valores divergentes; com registrador, cada alerta gera um evento, e sem ele nada é escrito; confirmar que falha
+- [X] T004 [US1] Implementar src/services/execucao.ts, que retorna `ResultadoExecucao.coleta`, `ResultadoExecucao.situacao`, `ResultadoExecucao.falhasSeguidas`, `ResultadoExecucao.novos` e `ResultadoExecucao.encerrados` (data-model.md), e oferecê-la em src/containers/painel.ts
 
 **Checkpoint**: `npm run saida`, a visão da operação e os registros do servidor não mudaram.
 

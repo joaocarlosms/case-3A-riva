@@ -20,6 +20,7 @@
 
 - **Decision**: a ausência só é avaliada com a referência esperada do fim do dia. Uma falha durante o dia gera apenas o registro da coleta.
 - **Rationale**: a referência só passa a ser esperada quando a janela termina, regra que já existe. O cenário do case é o fim do dia 2.
+- **No GCP**: uma falha isolada continua só no registro, mas três execuções seguidas com falha alertam antes do fim da janela, como define o system design. O cenário local tem uma única falha, então essa regra não faz parte desta entrega.
 
 ## 4. Registro estruturado
 
@@ -31,7 +32,7 @@
 
 - **Decision**: registrar no fim da preparação do cenário, e não na consulta.
 - **Rationale**: registrar na visita repetiria o alerta a cada pessoa que abre a página (FR-009).
-- **No GCP**: conflito e erro de contrato serão registrados na própria coleta, porque alertam na hora, como define o system design. Só a falta da referência espera a última execução do dia. Localmente não há diferença, porque o cenário roda de uma vez.
+- **No GCP**: conflito e erro de contrato serão registrados na própria coleta, porque alertam na hora, como define o system design. A falta da referência alerta na terceira execução seguida com falha ou, se não houve alerta, na última execução do dia. Localmente não há diferença, porque o cenário roda de uma vez.
 
 ## 6. Copiar o texto
 

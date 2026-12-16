@@ -74,7 +74,7 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-14 | Verificação automatizada: a falha conserva o último CDI válido com aviso de atraso, e o IPCA segue vigente | P1 | Case | Existe um teste para isso, e `npm test` passa |
 | RF-15 | Página web com a mesma consulta e o aviso de dados fictícios | P3 | Extra | A página mostra os mesmos valores, referências e status da saída de terminal |
 | RF-16 | Publicação no GCP, com coleta a partir da fonte simulada | P3 | Extra | Em homologação, o job de coleta, iniciado manualmente, grava os dados da fonte simulada, e a consulta retorna a mesma saída do fim do dia 2. O agendador existe, mas fica pausado, porque as datas do cenário são fixas |
-| RF-17 | Alerta por e-mail à operação para falha persistente e conflito | P3 | Extra | Cada alerta, disparado de propósito em homologação, chega por e-mail |
+| RF-17 | Alerta por e-mail à operação para falha persistente (3 execuções seguidas com falha, ou fim da janela sem o dado) e conflito | P3 | Extra | Cada alerta, disparado de propósito em homologação, chega por e-mail |
 | RF-18 | Orientar a equipe comercial quando o dado estiver atrasado | P2 | Premissa | Junto do CDI atrasado aparece: "A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de referência." |
 | RF-19 | Verificação automatizada: quando a fonte volta, o CDI fica vigente e nada é duplicado | P2 | Premissa | Existe um teste para isso, com dados criados por nós e identificados como tal, e `npm test` passa |
 | RF-20 | Diagnóstico que processa os exemplos do anexo em um banco temporário e compara com o resultado conhecido | P3 | Extra | O comando informa se a versão processa os exemplos corretamente, sem alterar os dados gravados |

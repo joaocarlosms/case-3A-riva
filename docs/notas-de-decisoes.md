@@ -52,7 +52,7 @@ O status da série (vigente ou atrasado) é separado do resultado da coleta (suc
 ### 4. Agendador com retry
 
 - Curto: cerca de 3 tentativas com espera crescente (ex.: 2s, 10s, 30s) e timeout na chamada.
-- Longo: nova execução agendada (ex.: a cada 30 min) até o dado chegar ou a janela do dia acabar; depois disso, alerta.
+- Longo: nova execução agendada (ex.: a cada 30 min) até o dado chegar ou a janela do dia acabar. O alerta sai na terceira execução seguida com falha ou, se não houve alerta, no fim da janela.
 - Cada execução busca todas as referências esperadas que ainda faltam.
 - Calendário: dias úteis para o CDI e calendário de divulgação do IBGE para o IPCA.
 
@@ -148,6 +148,7 @@ Decidido: alertar a operação em falha persistente e conflito. O detalhamento e
 
 - Urgência definida pelo impacto: e-mail no fim da janela e chat da equipe se o dado ainda faltar antes do expediente.
 - Tentativa extra de manhã (proposta: 7h), para recuperar o dado antes do uso.
+- Falha persistente: alerta na terceira execução seguida com falha (cerca de 1 hora), sem esperar o fim da janela. Antes, uma queda longa só seria avisada no fim do dia. Conflito e erro de contrato alertam na hora, porque não se resolvem sozinhos. O limite de 3 é premissa nossa. Ainda não implementado: o cenário do case tem uma única falha.
 - Escopo: falha persistente e conflito por e-mail. Chat, aviso de normalização e alerta por ausência ficam como evolução.
 
 ### 11. Execução serverless com Cloud Run

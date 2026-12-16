@@ -15,57 +15,23 @@ A partir da raiz de uma cópia do repositório:
 
 ```bash
 npm ci
-npm run saida
+npm run dev
 ```
 
-O comando processa as respostas do anexo e mostra a situação no fim do dia 2:
+Abra http://localhost:3000. Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node.
 
-```text
-CDI (diário)
-  Valor:      0,040%
-  Referência: 10/06/2026
-  Status:     ATRASADO (fonte indisponível em 11/06/2026)
-  Orientação: A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de referência.
-
-IPCA (mensal)
-  Valor:      0,35%
-  Referência: 05/2026
-  Status:     VIGENTE
-```
-
-Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node.
-
-### Demonstração da falha persistente
-
-```bash
-npm run demonstracao
-```
-
-O cenário do case tem uma única falha. Este comando simula uma fonte fora do ar por várias execuções: o alerta sai na terceira falha seguida, não se repete e é encerrado quando o dado chega. Depois, mostra um valor divergente, que alerta na hora. Os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós. Nenhum alerta é enviado de verdade. A página `/demonstracao` mostra a mesma sequência, avança com as setas do teclado e simula a notificação que a operação receberia, com o log que a gerou.
-
-### Páginas web
-
-```bash
-npm run build
-npm start
-```
-
-| Endereço | Para quem | O que mostra |
+| Página | Para quem | O que mostra |
 |---|---|---|
-| http://localhost:3000 | Comercial | A mesma consulta do terminal e um texto pronto para o cliente |
-| http://localhost:3000/operacao | Operação | O que exige ação, com impacto e próximo passo, e as coletas feitas |
-| http://localhost:3000/demonstracao | Apresentação | Uma queda longa da fonte, passo a passo, com dados criados por nós |
-| http://localhost:3000/api/saude | Monitoramento | 200 se o painel consegue ler os dados, 503 se não |
+| [`/`](http://localhost:3000) | Comercial | O último valor confiável de cada série e um texto pronto para o cliente |
+| [`/operacao`](http://localhost:3000/operacao) | Operação | O que exige ação, com impacto e próximo passo, e as coletas feitas |
+| [`/demonstracao`](http://localhost:3000/demonstracao) | Apresentação | Uma queda longa da fonte, passo a passo. Avança com as setas do teclado |
 
-O servidor escreve no terminal uma linha JSON para cada coleta e cada alerta. O cenário é processado uma vez, quando o servidor inicia, e cada visita só lê os dados gravados. Para desenvolver, use `npm run dev`.
+As duas primeiras mostram o fim do dia 2 do case. Na do comercial, o CDI de 10/06/2026 aparece como **ATRASADO**, e o IPCA de 05/2026, como **VIGENTE**. Na demonstração, os horários, as falhas e os valores depois de 10/06/2026 foram criados por nós, e nenhum alerta é enviado de verdade.
 
 ## Verificações
 
 ```bash
 npm test
-npm run lint
-npm run typecheck
-npm run build && npm run test:pagina   # abre as páginas no servidor real
 ```
 
 As duas verificações pedidas no case:
@@ -74,6 +40,20 @@ As duas verificações pedidas no case:
 |---|---|
 | O registro repetido não duplica a observação | `tests/regras/coleta.test.ts` e `tests/servicos/repositorio.test.ts` |
 | A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario/cenario.test.ts` |
+
+## Comandos opcionais
+
+Para conferir algo específico, sem depender da interface:
+
+| Comando | O que faz |
+|---|---|
+| `npm run saida` | Mostra no terminal a situação no fim do dia 2 |
+| `npm run demonstracao` | Mostra no terminal a queda longa da fonte, com os alertas |
+| `npm run lint` e `npm run typecheck` | Conferem o estilo e os tipos do código |
+| `npm run build` e `npm start` | Geram e abrem a versão de produção |
+| `npm run test:pagina` | Testa as páginas no servidor real, depois do `npm run build` |
+
+Com o servidor aberto, `/api/saude` responde 200 se o painel consegue ler os dados e 503 se não consegue. O terminal mostra uma linha JSON para cada coleta e cada alerta.
 
 ## Onde encontrar
 

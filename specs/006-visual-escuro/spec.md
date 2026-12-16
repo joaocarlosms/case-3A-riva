@@ -70,11 +70,12 @@ Na demonstração, a pessoa vê a notificação chegar à operação e o registr
 
 **Acceptance Scenarios**:
 
-1. **Dado** o momento das 19:00 de 11/06, **Quando** ele é mostrado, **Então** há uma notificação identificada como simulada, com data, hora e o problema, acima do alerta aberto.
+1. **Dado** o momento das 19:00 de 11/06, **Quando** ele é mostrado, **Então** há um botão de notificação, com ícone de sino, data e hora, acima do alerta aberto.
 2. **Dado** o momento das 19:30, **Quando** ele é mostrado, **Então** o alerta continua aberto e não há notificação.
 3. **Dado** o momento de 12/06, **Quando** ele é mostrado, **Então** há uma notificação do valor divergente.
 4. **Dado** os demais momentos, **Quando** são mostrados, **Então** não há notificação.
-5. **Dado** uma notificação, **Quando** a pessoa pede para ver o registro, **Então** aparece a linha que o sistema escreveria para aquele alerta.
+5. **Dado** uma notificação fechada, **Quando** a pessoa aciona o botão, **Então** a mensagem se abre, com o problema e o aviso de envio simulado.
+6. **Dado** uma notificação aberta, **Quando** a pessoa pede para ver o registro, **Então** aparece a linha que o sistema escreveria para aquele alerta.
 
 ### Edge Cases
 
@@ -103,7 +104,7 @@ Todos são extras deste projeto.
 - **FR-011**: As três páginas DEVEM ser legíveis a partir de 360 px, utilizáveis por teclado e leitor de tela, e não depender só da cor.
 - **FR-012**: As fontes DEVEM ser as do próprio sistema da pessoa, sem carregar arquivos de terceiros.
 - **FR-013**: A entrega DEVE incluir verificações automatizadas das etiquetas, da contagem de falhas, dos resumos da linha do tempo, das notificações e do novo aviso.
-- **FR-014**: A demonstração DEVE mostrar uma notificação só nos momentos em que um alerta é novo, com o texto do próprio alerta, e identificá-la como simulada.
+- **FR-014**: A demonstração DEVE mostrar uma notificação só nos momentos em que um alerta é novo, em um botão com ícone de sino que abre e fecha a mensagem. A mensagem DEVE ter o texto do próprio alerta e ser identificada como simulada. O alerta aberto NÃO PODE depender desse botão para ser visto.
 - **FR-015**: Cada notificação DEVE permitir ver o registro estruturado do alerta, igual ao que o sistema escreveria. Ele aparece só na página e NÃO PODE ir para os registros do servidor.
 - **FR-016**: A visão da operação NÃO PODE mostrar notificação, porque nela nada foi enviado.
 
@@ -112,7 +113,7 @@ Todos são extras deste projeto.
 ### Measurable Outcomes
 
 - **SC-001**: As três páginas mostram os mesmos valores, situações, alertas e coletas de antes.
-- **SC-002**: Em 1366 × 768, os sete momentos da demonstração cabem na tela sem rolagem, com o registro do alerta fechado.
+- **SC-002**: Em 1366 × 768, os sete momentos da demonstração cabem na tela sem rolagem, com a notificação fechada.
 - **SC-003**: A pessoa percorre a demonstração com 6 toques na seta para a direita.
 - **SC-004**: A avaliação automática de acessibilidade não aponta erros nas três páginas, e o contraste medido atende ao FR-010.
 - **SC-005**: Não há rolagem horizontal da página em 360 px.

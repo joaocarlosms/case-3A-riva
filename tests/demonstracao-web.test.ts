@@ -172,6 +172,18 @@ describe("notificação simulada", () => {
     ]);
   });
 
+  it("é um botão com sino, começa fechada e não esconde o alerta aberto", async () => {
+    await iniciarDemonstracao();
+    const marcacao = await html("4");
+    assert.match(
+      marcacao,
+      /<details class="notificacao"><summary[^>]*><svg[^>]*aria-hidden="true".*?NOTIFICAÇÃO RECEBIDA.*?<\/summary>/,
+    );
+    const semNotificacao = texto(marcacao.replace(/<details class="notificacao">.*<\/details>/, ""));
+    assert.doesNotMatch(semNotificacao, /Envio simulado/);
+    assert.match(semNotificacao, /ALERTA ABERTO CDI de 11\/06\/2026 não foi recebido Impacto/);
+  });
+
   it("mostra o mesmo registro que o sistema escreve, sem escrevê-lo no servidor", async (t) => {
     await iniciarDemonstracao();
     const log = t.mock.method(console, "log", () => {});

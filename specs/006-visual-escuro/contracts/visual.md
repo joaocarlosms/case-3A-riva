@@ -27,7 +27,7 @@ Sem dados e consulta indisponível usam texto branco e linha cinza, sem cor de s
 Aparece acima do alerta aberto, só quando ele é novo:
 
 ```text
-NOTIFICAÇÃO RECEBIDA  11/06 19:00
+[sino] NOTIFICAÇÃO RECEBIDA  11/06 19:00  (botão: abre e fecha a mensagem; começa fechado)
 Envio simulado. O canal é configurável: e-mail, chat, Telegram, WhatsApp.
 [Indicadores] CDI de 11/06/2026 não foi recebido
 Ver o log que gerou o aviso        (abre a linha JSON do alerta)

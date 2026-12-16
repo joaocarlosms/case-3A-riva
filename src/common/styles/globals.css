@@ -98,7 +98,6 @@ h2 {
 /* Cartões: a borda e a etiqueta do canto usam a cor da situação. */
 .serie,
 .alerta,
-.notificacao,
 .sem-alerta,
 .indisponivel {
   --cor: var(--linha);
@@ -108,8 +107,7 @@ h2 {
 }
 
 .serie,
-.alerta,
-.notificacao {
+.alerta {
   padding-top: 0;
 }
 
@@ -137,10 +135,6 @@ h2 {
 
 .alerta {
   --cor: var(--alerta);
-}
-
-.notificacao {
-  --cor: var(--texto);
 }
 
 .series,
@@ -287,34 +281,75 @@ dd {
   line-height: 1.3;
 }
 
+/* A notificação é um botão que abre e fecha a mensagem. */
 .notificacao {
-  padding-bottom: 0.9rem;
+  background: var(--papel);
+  border: 1px solid var(--texto);
 }
 
-.notificacao > .etiqueta,
-.notificacao > .quando {
-  display: inline-block;
-  margin-right: 0.6rem;
+.notificacao > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  background: var(--texto);
+  color: var(--fundo);
+  list-style: none;
+  cursor: pointer;
 }
 
-.notificacao .envio {
-  margin-top: 0.4rem;
+.notificacao > summary::-webkit-details-marker {
+  display: none;
+}
+
+.notificacao > summary:hover {
+  background: var(--texto-suave);
+}
+
+/* Seta: para baixo quando fechada, para cima quando aberta. */
+.notificacao > summary::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: -0.3rem 0.2rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.notificacao[open] > summary::after {
+  margin-top: 0.3rem;
+  transform: rotate(225deg);
+}
+
+.notificacao .rotulo {
+  font: 700 0.875rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.mensagem {
+  padding: 0.75rem 1.25rem 0.9rem;
+}
+
+.mensagem .envio {
   color: var(--texto-suave);
   font-size: 0.95rem;
 }
 
-.notificacao .assunto {
+.mensagem .assunto {
+  margin: 0.2rem 0;
   font-weight: 600;
 }
 
-.notificacao summary {
+.log summary {
   width: fit-content;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.notificacao pre {
+.log pre {
   margin-top: 0.5rem;
   padding: 0.75rem;
   background: var(--fundo);

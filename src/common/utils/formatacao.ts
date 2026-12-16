@@ -1,4 +1,4 @@
-import type { Indicador, MotivoSituacao, Observacao, SituacaoSerie, StatusSerie } from "../../domain/tipos.ts";
+import type { Indicador, MotivoSituacao, Observacao, ResultadoColeta, SituacaoSerie, StatusSerie } from "../../domain/tipos.ts";
 
 const NOMES: Record<Indicador, string> = { cdi: "CDI (diário)", ipca: "IPCA (mensal)" };
 const CASAS_DECIMAIS: Record<Indicador, number> = { cdi: 3, ipca: 2 };
@@ -13,6 +13,17 @@ const TEXTOS_DO_MOTIVO: Record<MotivoSituacao, string> = {
   referencia_nao_publicada: "referência não publicada pela fonte",
 };
 
+const RESULTADOS: Record<ResultadoColeta, string> = {
+  sucesso: "Sucesso",
+  fonte_indisponivel: "Fonte indisponível",
+  erro_requisicao: "Erro na chamada à fonte",
+  resposta_invalida: "Resposta fora do contrato",
+};
+
+export function formatarResultado(resultado: ResultadoColeta): string {
+  return RESULTADOS[resultado];
+}
+
 /** AAAA-MM-DD vira DD/MM/AAAA e AAAA-MM vira MM/AAAA, sem `Date`, para não mudar o dia por fuso. */
 export function formatarData(texto: string): string {
   return texto.split("-").reverse().join("/");
@@ -21,6 +32,11 @@ export function formatarData(texto: string): string {
 /** Nome com a periodicidade, como "CDI (diário)". */
 export function nomeDaSerie(indicador: Indicador): string {
   return NOMES[indicador];
+}
+
+/** Só a sigla, como "CDI". */
+export function siglaDaSerie(indicador: Indicador): string {
+  return indicador.toUpperCase();
 }
 
 export function formatarStatus(status: StatusSerie): string {

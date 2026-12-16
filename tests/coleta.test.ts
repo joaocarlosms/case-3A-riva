@@ -53,6 +53,8 @@ describe("classificação do código HTTP", () => {
       resultado: "fonte_indisponivel",
       conflitos: [],
       rejeitados: 0,
+      novas: 0,
+      repetidas: 0,
     });
     assert.deepEqual(coleta.novas, []);
     assert.deepEqual(coleta.repetidas, []);
@@ -177,4 +179,22 @@ describe("US3: não exibir dado duvidoso", () => {
     const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos(cdiDia2.corpo));
     assert.equal(coleta.registro.resultado, "resposta_invalida");
   });
+});
+
+test("as quantidades da coleta somam os itens recebidos (dados criados por nós)", () => {
+  const item = (referencia: string, valor: unknown) => ({ referencia, valor, unidade: "%" });
+  const corpo = [
+    item("2026-06-08", 0.04), // nova
+    item("2026-06-08", 0.04), // repetida na mesma resposta
+    item(DIA_1, 0.04), // repetida: já gravada
+    item(DIA_1, 0.05), // conflito com a gravada
+    item("2026-06-09", "0.04"), // rejeitada
+  ];
+  const { registro } = processarColeta([CDI_DIA_1], "cdi", DIA_1, criadaPorNos(corpo));
+
+  assert.equal(registro.novas, 1);
+  assert.equal(registro.repetidas, 2);
+  assert.equal(registro.conflitos.length, 1);
+  assert.equal(registro.rejeitados, 1);
+  assert.equal(registro.novas + registro.repetidas + registro.conflitos.length + registro.rejeitados, corpo.length);
 });

@@ -30,6 +30,10 @@ export interface RegistroColeta {
   conflitos: Observacao[];
   /** Quantos itens da resposta foram descartados por fugir do contrato. */
   rejeitados: number;
+  /** Quantas observações a coleta separou para gravar. */
+  novas: number;
+  /** Quantos registros eram iguais a uma observação gravada ou a outro da mesma resposta. */
+  repetidas: number;
 }
 
 /** Referência que já deveria estar gravada e a data da coleta em que ela era prevista. */
@@ -57,6 +61,33 @@ export interface SituacaoSerie {
   motivo: MotivoSituacao | null;
 }
 
+/** Problema que exige ação da operação. Calculado na consulta; não é gravado. */
+export type Alerta = {
+  indicador: Indicador;
+  /** Situação da série no painel, para explicar o impacto. */
+  situacao: SituacaoSerie;
+} & (
+  | { tipo: "referencia_ausente"; referencia: string; motivo: MotivoSituacao }
+  | {
+      tipo: "conflito";
+      referencia: string;
+      /** A observação mantida, ou `null` se nenhum valor foi gravado. */
+      gravada: Observacao | null;
+      recebidas: Observacao[];
+    }
+  | { tipo: "erro_de_contrato"; referencia: null; coleta: RegistroColeta }
+);
+
+/** O que mudou depois de uma execução do coletor. */
+export interface ResultadoExecucao {
+  coleta: RegistroColeta;
+  situacao: SituacaoSerie;
+  /** Sequência atual de falhas da fonte; 0 se esta execução não falhou. */
+  falhasSeguidas: number;
+  novos: Alerta[];
+  encerrados: Alerta[];
+}
+
 export interface Fonte {
   buscar(indicador: Indicador, dataColeta: string): Promise<RespostaFonte>;
 }
@@ -65,6 +96,8 @@ export interface Repositorio {
   listarObservacoes(indicador: Indicador): Promise<Observacao[]>;
   /** A última executada, se houver mais de uma para a mesma data. */
   coletaMaisRecente(indicador: Indicador, dataColeta: string): Promise<RegistroColeta | null>;
+  /** Todas as coletas, da mais recente para a mais antiga. */
+  listarColetas(): Promise<RegistroColeta[]>;
   /** Grava o registro da coleta e as observações novas juntos, ou nenhum dos dois. */
   gravarColeta(registro: RegistroColeta, novas: Observacao[]): Promise<void>;
   encerrar(): Promise<void>;

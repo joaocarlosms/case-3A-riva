@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`) e página web (`specs/002-pagina-web`). Faltam o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente (`specs/004-demonstracao-falha-persistente`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -52,7 +52,7 @@ O status da série (vigente ou atrasado) é separado do resultado da coleta (suc
 ### 4. Agendador com retry
 
 - Curto: cerca de 3 tentativas com espera crescente (ex.: 2s, 10s, 30s) e timeout na chamada.
-- Longo: nova execução agendada (ex.: a cada 30 min) até o dado chegar ou a janela do dia acabar; depois disso, alerta.
+- Longo: nova execução agendada (ex.: a cada 30 min) até o dado chegar ou a janela do dia acabar. O alerta sai na terceira execução seguida com falha ou, se não houve alerta, no fim da janela.
 - Cada execução busca todas as referências esperadas que ainda faltam.
 - Calendário: dias úteis para o CDI e calendário de divulgação do IBGE para o IPCA.
 
@@ -148,6 +148,7 @@ Decidido: alertar a operação em falha persistente e conflito. O detalhamento e
 
 - Urgência definida pelo impacto: e-mail no fim da janela e chat da equipe se o dado ainda faltar antes do expediente.
 - Tentativa extra de manhã (proposta: 7h), para recuperar o dado antes do uso.
+- Falha persistente: alerta na terceira execução seguida com falha (cerca de 1 hora), sem esperar o fim da janela. Antes, uma queda longa só seria avisada no fim do dia. Conflito e erro de contrato alertam na hora, porque não se resolvem sozinhos. O limite de 3 é premissa nossa. Implementado e demonstrado com `npm run demonstracao`; o envio fica para o GCP.
 - Escopo: falha persistente e conflito por e-mail. Chat, aviso de normalização e alerta por ausência ficam como evolução.
 
 ### 11. Execução serverless com Cloud Run
@@ -242,6 +243,30 @@ Decidido: a página mostra a mesma consulta do terminal, com os mesmos textos, s
 Ficaram fora gráficos e histórico: o case tem uma observação válida por série.
 
 Verificado no Chrome: sem rolagem horizontal em 360 px, atraso legível em escala de cinza e Lighthouse com 100 em acessibilidade.
+
+### 17. Visões do comercial e da operação
+
+Decidido pelo autor: os mesmos dados atendem a dois públicos.
+
+- **Comercial: texto pronto para o cliente.** Leva a referência e a ressalva junto do valor. Não há notificação, porque a equipe comercial não pode resolver a falha.
+- **Operação: alertas com impacto e próxima ação, e a lista de coletas.** O alerta é calculado a partir dos dados gravados, como o status, e some quando o problema acaba.
+- **Registro em JSON de cada coleta e alerta.** O e-mail do GCP partirá dele. O comando de terminal não escreve registros, para não mudar a saída exigida.
+
+### 18. Código 200 e endereço de saúde
+
+A página responde 200 mesmo com a consulta falhando, porque o envio começa antes dela. O autor questionou, e testamos fazer a página esperar: com `cacheComponents`, o código continuou 200.
+
+Decidido: a página informa a pessoa, e `/api/saude` informa o monitoramento, com 200 ou 503. Uma série atrasada responde 200, porque o painel está funcionando. Isso separa falha da fonte de problema na versão ou no banco, como pede o plano de deploy.
+
+### 19. Falha persistente e demonstração
+
+O autor questionou esperar o fim do dia para avisar sobre uma fonte fora do ar. Decidido: alertar na terceira falha seguida e mostrar isso em um comando separado, porque o cenário do case tem uma única falha.
+
+- **As falhas são contadas no histórico de coletas,** sem um contador gravado que poderia divergir dele.
+- **O alerta não se repete** porque cada execução compara os problemas abertos antes e depois da coleta. A mesma comparação mostra quando ele foi encerrado.
+- **O alerta só se encerra quando o dado chega.** Uma resposta sem o dado, no meio da queda, não o encerra.
+- **Um alerta por dado que falta.** Se a fonte passa de 503 para 400, não há outro aviso; a visão da operação mostra o motivo atual. Se o dado chega com valores divergentes, o alerta de conflito substitui o de ausência.
+- **Só a fonte e o horário são simulados.** O agendador e as tentativas com espera curta ficam para o GCP, e a demonstração não os comprova.
 
 ## Alternativas descartadas
 

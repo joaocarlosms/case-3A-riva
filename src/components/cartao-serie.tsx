@@ -5,13 +5,17 @@ import {
   formatarValor,
   nomeDaSerie,
   orientacao,
+  siglaDaSerie,
 } from "../common/utils/formatacao.ts";
+import { textoParaCliente } from "../common/utils/texto-cliente.ts";
 import type { SituacaoSerie } from "../domain/tipos.ts";
+import { CopiarTexto } from "./copiar-texto.tsx";
 
 export function CartaoSerie({ situacao }: { situacao: SituacaoSerie }) {
   const { indicador, ultima, esperada, status, motivo } = situacao;
   const titulo = `serie-${indicador}`;
   const aviso = orientacao(situacao);
+  const texto = textoParaCliente(situacao);
 
   return (
     <section className="serie" aria-labelledby={titulo}>
@@ -40,6 +44,7 @@ export function CartaoSerie({ situacao }: { situacao: SituacaoSerie }) {
       {status === "vigente" && (
         <p className="explicacao">Este é o dado mais recente esperado até agora.</p>
       )}
+      {texto && <CopiarTexto texto={texto} rotulo={`Copiar texto do ${siglaDaSerie(indicador)}`} />}
     </section>
   );
 }

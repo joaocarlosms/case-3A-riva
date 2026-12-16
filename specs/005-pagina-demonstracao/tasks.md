@@ -67,7 +67,7 @@ description: "Tarefas da entrega: página de demonstração"
 - [X] T012 Verificar no Chrome: foco e rolagem ao trocar de momento, inclusive nos extremos, recarregar, botão voltar, 360 px, escala de cinza e Lighthouse
 - [X] T013 [P] Atualizar README.md com o endereço da página e o aviso sobre os dados
 - [X] T014 [P] Atualizar docs/system-design.md e docs/notas-de-decisoes.md com o que passou a existir
-- [ ] T015 Executar specs/005-pagina-demonstracao/quickstart.md em uma cópia limpa do repositório e registrar o tempo de início
+- [X] T015 Executar specs/005-pagina-demonstracao/quickstart.md em uma cópia limpa do repositório e registrar o tempo de início
 
 ---
 

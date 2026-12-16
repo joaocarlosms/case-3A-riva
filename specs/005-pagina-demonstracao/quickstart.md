@@ -17,5 +17,5 @@ Abra http://localhost:3000/demonstracao.
 | Abrir `/operacao` depois | 1 alerta e 3 coletas |
 | Ver o terminal do servidor | 3 registros de coleta e 1 de alerta |
 | Largura de 360 px e Lighthouse | Sem rolagem horizontal da página e sem erros de acessibilidade |
-| Comparar o tempo de início com o da entrega 004 | Diferença registrada na validação |
+| Comparar o tempo de início com o da entrega 004 | Cerca de 1 segundo a mais (2,5 s contra 1,6 s), com o mesmo pico de memória |
 | `npm test` e `npm run test:pagina` | Tudo passa |

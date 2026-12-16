@@ -13,7 +13,7 @@
 - **Decision**: uma vez, na inicialização do servidor, depois do cenário do case.
 - **Rationale**: abrir a página não pode causar coleta (princípio IV). O resultado é sempre o mesmo, então não há o que recalcular.
 - **Alternatives considered**: calcular no build, que deixaria os valores fixos no pacote sem passar pelo banco em execução; calcular na visita, que violaria o princípio.
-- **Custo**: o servidor leva um pouco mais para iniciar. O tempo será medido na validação.
+- **Custo**: o servidor leva um pouco mais para iniciar. Medido na validação: 2,5 s, contra 1,6 s antes, com o mesmo pico de memória (1,2 GB).
 
 ## 3. Separação dos dados do case
 

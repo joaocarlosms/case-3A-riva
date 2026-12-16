@@ -11,7 +11,8 @@ import { textoParaCliente } from "../common/utils/texto-cliente.ts";
 import type { SituacaoSerie } from "../domain/tipos.ts";
 import { CopiarTexto } from "./copiar-texto.tsx";
 
-export function CartaoSerie({ situacao }: { situacao: SituacaoSerie }) {
+/** Sem `copiavel`, o texto para o cliente aparece sem o botão. */
+export function CartaoSerie({ situacao, copiavel = true }: { situacao: SituacaoSerie; copiavel?: boolean }) {
   const { indicador, ultima, esperada, status, motivo } = situacao;
   const titulo = `serie-${indicador}`;
   const aviso = orientacao(situacao);
@@ -44,7 +45,13 @@ export function CartaoSerie({ situacao }: { situacao: SituacaoSerie }) {
       {status === "vigente" && (
         <p className="explicacao">Este é o dado mais recente esperado até agora.</p>
       )}
-      {texto && <CopiarTexto texto={texto} rotulo={`Copiar texto do ${siglaDaSerie(indicador)}`} />}
+      {texto && !copiavel && (
+        <div className="texto-cliente">
+          <h3>Texto para o cliente</h3>
+          <p>{texto}</p>
+        </div>
+      )}
+      {texto && copiavel && <CopiarTexto texto={texto} rotulo={`Copiar texto do ${siglaDaSerie(indicador)}`} />}
     </section>
   );
 }

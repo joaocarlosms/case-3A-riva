@@ -41,10 +41,10 @@ description: "Tarefas da entrega: página de demonstração"
 
 **Independent Test**: abrir cada momento e comparar com a tabela da especificação.
 
-- [ ] T005 [US1] Acrescentar a tests/demonstracao-web.test.ts os sete momentos na tela, o aviso antes dos valores, o texto para o cliente sem botão, o momento inválido e a falha da demonstração, que não afeta o cenário do case, e vice-versa; confirmar que falham
-- [ ] T006 [P] [US1] Acrescentar a src/common/utils/texto-demonstracao.ts o título e a frase de cada momento, conforme contracts/pagina.md
-- [ ] T007 [P] [US1] Permitir em src/components/cartao-serie.tsx o texto para o cliente sem o botão
-- [ ] T008 [US1] Implementar src/components/visao-demonstracao.tsx e src/app/demonstracao/page.tsx, preparar a demonstração em src/instrumentation.ts e incluir o link em src/components/navegacao.tsx
+- [X] T005 [US1] Acrescentar a tests/demonstracao-web.test.ts os sete momentos na tela, o aviso antes dos valores, o texto para o cliente sem botão, o momento inválido e a falha da demonstração, que não afeta o cenário do case, e vice-versa; confirmar que falham
+- [X] T006 [P] [US1] Acrescentar a src/common/utils/texto-demonstracao.ts o título e a frase de cada momento, conforme contracts/pagina.md
+- [X] T007 [P] [US1] Permitir em src/components/cartao-serie.tsx o texto para o cliente sem o botão
+- [X] T008 [US1] Implementar src/components/visao-demonstracao.tsx e src/app/demonstracao/page.tsx, preparar a demonstração em src/instrumentation.ts e incluir o link em src/components/navegacao.tsx
 
 **Checkpoint**: os sete momentos abrem pelo endereço.
 
@@ -56,8 +56,8 @@ description: "Tarefas da entrega: página de demonstração"
 
 **Independent Test**: percorrer os sete momentos só com o teclado e recarregar no meio.
 
-- [ ] T009 [US2] Acrescentar a tests/demonstracao-web.test.ts a linha do tempo: sete links, passo atual, anterior e próximo, e os dois extremos; confirmar que falha
-- [ ] T010 [US2] Implementar src/components/linha-do-tempo.tsx e incluí-la na página, com estilos em src/common/styles/globals.css
+- [X] T009 [US2] Acrescentar a tests/demonstracao-web.test.ts a linha do tempo: sete links, passo atual, anterior e próximo, e os dois extremos; confirmar que falha
+- [X] T010 [US2] Implementar src/components/linha-do-tempo.tsx e incluí-la na página, com estilos em src/common/styles/globals.css
 
 ---
 

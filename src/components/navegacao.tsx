@@ -3,6 +3,7 @@ import Link from "next/link";
 const VISOES = [
   { nome: "Comercial", endereco: "/" },
   { nome: "Operação", endereco: "/operacao" },
+  { nome: "Demonstração", endereco: "/demonstracao" },
 ] as const;
 
 export function Navegacao({ atual }: { atual: (typeof VISOES)[number]["nome"] }) {

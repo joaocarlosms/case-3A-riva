@@ -22,17 +22,40 @@ export function textoDaExecucao(hora: string, resultado: ResultadoExecucao): str
   const linhas = [
     `${formatarData(coleta.dataColeta)} ${hora} - ${formatarResultado(coleta.resultado)}`,
     linhaDoPainel(situacao),
-    ...encerrados.flatMap(linhaDoEncerramento),
+    ...encerrados.flatMap(textoDoEncerramento).map((linha) => `  ${linha}`),
     ...novos.flatMap(linhasDoAlerta),
   ];
   if (falhasSeguidas > 0 && novos.length === 0) {
-    linhas.push(
-      falhasSeguidas < LIMITE_DE_FALHAS
-        ? `  Falha ${falhasSeguidas} de ${LIMITE_DE_FALHAS}: só registra`
-        : "  Continua falhando: já avisado, não repete",
-    );
+    linhas.push(`  ${falhaSemAlertaNovo(falhasSeguidas)}`);
   }
   return linhas.join("\n");
+}
+
+/** Na página: o título do momento. */
+export function tituloDoMomento(hora: string | null, { coleta }: ResultadoExecucao): string {
+  if (hora === null) return "Início: resposta do anexo";
+  return `${formatarData(coleta.dataColeta)} ${hora}: ${formatarResultado(coleta.resultado).toLowerCase()}`;
+}
+
+/** Na página: o que a execução mudou. */
+export function fraseDoMomento(hora: string | null, resultado: ResultadoExecucao): string {
+  const { situacao, falhasSeguidas, novos, encerrados } = resultado;
+  if (hora === null) {
+    return `O ${siglaDaSerie(situacao.indicador)} de ${formatarReferencia(situacao.ultima)} está gravado.`;
+  }
+  if (novos.some((alerta) => alerta.tipo === "conflito")) return "Valor divergente: alerta na hora";
+  if (falhasSeguidas > 0) {
+    return novos.length > 0
+      ? `Falha ${falhasSeguidas} de ${LIMITE_DE_FALHAS}: alerta para a operação`
+      : falhaSemAlertaNovo(falhasSeguidas);
+  }
+  return encerrados.flatMap(textoDoEncerramento).join(" ");
+}
+
+function falhaSemAlertaNovo(falhas: number): string {
+  return falhas < LIMITE_DE_FALHAS
+    ? `Falha ${falhas} de ${LIMITE_DE_FALHAS}: só registra`
+    : "Continua falhando: já avisado, não repete";
 }
 
 function linhaDoPainel({ indicador, ultima, status }: SituacaoSerie): string {
@@ -40,9 +63,9 @@ function linhaDoPainel({ indicador, ultima, status }: SituacaoSerie): string {
   return `  Painel: ${siglaDaSerie(indicador)} ${valor}${formatarStatus(status)}`;
 }
 
-function linhaDoEncerramento(alerta: Alerta): string[] {
+function textoDoEncerramento(alerta: Alerta): string[] {
   if (alerta.tipo !== "referencia_ausente") return [];
-  return [`  Alerta encerrado: o ${siglaDaSerie(alerta.indicador)} de ${formatarData(alerta.referencia)} chegou`];
+  return [`Alerta encerrado: o ${siglaDaSerie(alerta.indicador)} de ${formatarData(alerta.referencia)} chegou`];
 }
 
 function linhasDoAlerta(alerta: Alerta): string[] {

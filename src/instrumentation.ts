@@ -4,4 +4,7 @@ export async function register(): Promise<void> {
 
   const { iniciarServidor } = await import("./containers/painel-web.ts");
   await iniciarServidor();
+
+  const { iniciarDemonstracao } = await import("./containers/demonstracao-web.ts");
+  await iniciarDemonstracao();
 }

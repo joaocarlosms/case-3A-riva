@@ -61,8 +61,8 @@ Nada a fazer: coletor, regras, banco e textos de alerta já existem.
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 
-- [ ] T009 [P] Atualizar README.md: o comando e o aviso de que os dados foram criados por nós
-- [ ] T010 [P] Atualizar docs/system-design.md e docs/notas-de-decisoes.md: a regra das três falhas existe no código e é demonstrada localmente; o envio continua para o GCP
+- [X] T009 [P] Atualizar README.md: o comando e o aviso de que os dados foram criados por nós
+- [X] T010 [P] Atualizar docs/system-design.md e docs/notas-de-decisoes.md: a regra das três falhas existe no código e é demonstrada localmente; o envio continua para o GCP
 - [ ] T011 Executar specs/004-demonstracao-falha-persistente/quickstart.md em uma cópia limpa do repositório
 
 ---

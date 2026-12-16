@@ -19,7 +19,7 @@ description: "Tarefas da entrega: página de demonstração"
 
 ## Phase 1: Setup
 
-- [ ] T001 Fazer tests/apoio/tsx.ts encontrar o `next/link` fora do Next.js, conforme research.md (item 7)
+- [X] T001 Fazer tests/apoio/tsx.ts encontrar o `next/link` fora do Next.js, conforme research.md (item 7)
 
 ---
 
@@ -27,9 +27,9 @@ description: "Tarefas da entrega: página de demonstração"
 
 **⚠️ Bloqueia as duas histórias.**
 
-- [ ] T002 Acrescentar a tests/execucao.test.ts os alertas abertos em cada execução, inclusive na quarta falha, e escrever em tests/demonstracao-web.test.ts que há sete momentos, calculados uma vez e iguais aos do comando; confirmar que falham
-- [ ] T003 Implementar `ResultadoExecucao.abertos` (data-model.md) em src/domain/tipos.ts e src/services/execucao.ts
-- [ ] T004 Separar os momentos do texto em src/containers/demonstracao.ts, com `Momento.hora` e `Momento.resultado` (data-model.md), e implementar src/containers/demonstracao-web.ts, que prepara e guarda os momentos com tratamento de erro próprio
+- [X] T002 Acrescentar a tests/execucao.test.ts os alertas abertos em cada execução, inclusive na quarta falha, e escrever em tests/demonstracao-web.test.ts que há sete momentos, calculados uma vez e iguais aos do comando; confirmar que falham
+- [X] T003 Implementar `ResultadoExecucao.abertos` (data-model.md) em src/domain/tipos.ts e src/services/execucao.ts
+- [X] T004 Separar os momentos do texto em src/containers/demonstracao.ts, com `Momento.hora` e `Momento.resultado` (data-model.md), e implementar src/containers/demonstracao-web.ts, que prepara e guarda os momentos com tratamento de erro próprio
 
 **Checkpoint**: `npm run -s demonstracao` imprime o mesmo texto de antes.
 

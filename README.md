@@ -38,6 +38,7 @@ As pastas de código entram no repositório junto com o primeiro arquivo de cada
 | Exemplos da API | `src/common/mocks` |
 | Verificações | `tests` |
 | Documentos | `docs` |
+| PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura

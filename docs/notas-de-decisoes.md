@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`). Faltam o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`), página web (`specs/002-pagina-web`), visões do comercial e da operação, com registro em JSON e endereço de saúde (`specs/003-visoes-comercial-operacao`), e demonstração da falha persistente, no terminal (`specs/004-demonstracao-falha-persistente`) e em uma página (`specs/005-pagina-demonstracao`), e visual escuro, com a notificação simulada (`specs/006-visual-escuro`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -284,6 +284,17 @@ Decidido pelo autor: levar a demonstração também para o painel, em `/demonstr
 Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de teste por núcleo, e até nove arquivos com banco podiam rodar juntos, quase 10 GB em uma máquina de 7,6 GB. A memória acabou, o sistema encerrou processos, e os testes falharam sem defeito no código.
 
 Decidido: no máximo 2 arquivos de teste por vez. O tempo quase não mudou (35 s), e sobraram 3,5 GB livres.
+
+### 22. Visual escuro
+
+Decidido pelo autor depois de ver um protótipo: as três páginas usam um visual escuro, inspirado em uma referência que ele escolheu.
+
+- **Cada cor tem um significado:** ciano é vigente, amarelo é atrasado e coral é alerta, sempre com o texto.
+- **Ficaram de fora** gráficos, partículas e botões da referência. O case tem uma observação válida por série, e eles exigiriam dados inventados ou não teriam função.
+- **A demonstração mostra a operação sendo avisada.** A notificação só aparece quando o alerta é novo e traz o log que a gerou. A decisão e o log são reais; só o envio é simulado. No GCP, o monitoramento transformará o log em mensagem. O canal (e-mail, chat, Telegram, WhatsApp) é configurável e pode mudar sem mexer no coletor; começamos pelo e-mail.
+- **A notificação é um botão com sino,** pedido do autor: a mensagem abre ao clicar, e fecha de novo ao trocar de momento. O alerta aberto continua sempre visível, porque diz o que fazer. Na visão da operação, o sino fica na barra do topo, com o problema já escrito. Antes não haveria notificação ali; mudamos porque o servidor registra mesmo esse alerta no cenário do case, e o sino mostra o que sairia dele.
+- **O aviso do topo mudou.** "Não use com clientes" contradizia o texto para o cliente.
+- **Sem biblioteca nem fonte baixada.** São três páginas, e uma folha de estilos basta.
 
 ## Alternativas descartadas
 

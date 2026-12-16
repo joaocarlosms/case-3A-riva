@@ -19,9 +19,9 @@ export function CartaoSerie({ situacao, copiavel = true }: { situacao: SituacaoS
   const texto = textoParaCliente(situacao);
 
   return (
-    <section className="serie" aria-labelledby={titulo}>
+    <section className={`serie serie-${status}`} aria-labelledby={titulo}>
       <h2 id={titulo}>{nomeDaSerie(indicador)}</h2>
-      <p className={`status status-${status}`}>
+      <p className="etiqueta">
         <span className="so-leitor">Status: </span>
         {formatarStatus(status)}
       </p>

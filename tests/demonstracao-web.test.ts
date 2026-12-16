@@ -5,6 +5,7 @@ import { lerMomento, VisaoDemonstracao } from "../src/components/visao-demonstra
 import { percorrerRoteiro } from "../src/containers/demonstracao.ts";
 import { consultarDemonstracao, iniciarDemonstracao } from "../src/containers/demonstracao-web.ts";
 import { consultarFimDoDia2, iniciarServidor } from "../src/containers/painel-web.ts";
+import { eventoDeAlerta } from "../src/services/registro.ts";
 
 describe("momentos da demonstração", () => {
   it("são sete, calculados uma vez, quando o servidor inicia", async () => {
@@ -91,8 +92,8 @@ describe("página de demonstração", () => {
 
 describe("linha do tempo", () => {
   const links = (marcacao: string) =>
-    [...marcacao.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map(([, atributos, rotulo]) => ({
-      rotulo,
+    [...marcacao.matchAll(/<a ([^>]*)>(.*?)<\/a>/g)].map(([, atributos, rotulo]) => ({
+      rotulo: texto(rotulo),
       destino: atributos.match(/momento=(\d)/)?.[1],
       atual: atributos.includes('aria-current="step"'),
       desativado: atributos.includes('aria-disabled="true"'),
@@ -102,16 +103,41 @@ describe("linha do tempo", () => {
     await iniciarDemonstracao();
     const momentos = links(await html("4")).slice(0, 7);
     assert.deepEqual(momentos.map((l) => l.rotulo), [
-      "Início",
-      "11/06 18:00",
-      "11/06 18:30",
-      "11/06 19:00",
-      "11/06 19:30",
-      "11/06 20:00",
-      "12/06 18:00",
+      "10/06 Resposta do anexo",
+      "11/06 18:00 Falha 1 de 3",
+      "11/06 18:30 Falha 2 de 3",
+      "11/06 19:00 Falha 3 de 3: alerta",
+      "11/06 19:30 Continua falhando",
+      "11/06 20:00 O CDI de 11/06 chegou",
+      "12/06 18:00 Valor divergente: alerta",
     ]);
     assert.deepEqual(momentos.map((l) => l.destino), ["1", "2", "3", "4", "5", "6", "7"]);
     assert.deepEqual(momentos.filter((l) => l.atual).map((l) => l.destino), ["4"]);
+  });
+
+  it("marca a situação de cada momento e o trecho com a fonte fora do ar", async () => {
+    await iniciarDemonstracao();
+    const marcacao = await html("1");
+    assert.deepEqual([...marcacao.matchAll(/<li class="([^"]*)"/g)].map(([, classe]) => classe), [
+      "marca-vigente",
+      "marca-atrasado fora-do-ar",
+      "marca-atrasado fora-do-ar",
+      "marca-alerta fora-do-ar",
+      "marca-atrasado fora-do-ar",
+      "marca-vigente",
+      "marca-alerta",
+    ]);
+    assert.match(marcacao, /Linha tracejada: fonte fora do ar\./);
+  });
+
+  it("conta as falhas seguidas em três marcas, escondidas do leitor de tela", async () => {
+    await iniciarDemonstracao();
+    const marcas = [];
+    for (let momento = 1; momento <= 7; momento++) {
+      const bloco = (await html(String(momento))).match(/<span class="tentativas[^>]*aria-hidden="true">(.*?)<\/span>/)?.[1] ?? "";
+      marcas.push([bloco.split("<i").length - 1, bloco.split("cheia").length - 1]);
+    }
+    assert.deepEqual(marcas, [[0, 0], [3, 1], [3, 2], [3, 3], [3, 3], [0, 0], [0, 0]]);
   });
 
   it("anterior e próximo continuam visíveis e ficam desativados nos extremos", async () => {
@@ -122,6 +148,51 @@ describe("linha do tempo", () => {
     assert.deepEqual(await passos("1"), ["Anterior 1 true", "Próximo 2 false"]);
     assert.deepEqual(await passos("4"), ["Anterior 3 false", "Próximo 5 false"]);
     assert.deepEqual(await passos("7"), ["Anterior 6 false", "Próximo 7 true"]);
+  });
+});
+
+describe("notificação simulada", () => {
+  it("aparece só quando o alerta é novo, acima do alerta aberto", async () => {
+    await iniciarDemonstracao();
+    const vistas = [];
+    for (let momento = 1; momento <= 7; momento++) {
+      const pagina = texto(await html(String(momento)));
+      const notificacao = pagina.match(/NOTIFICAÇÃO RECEBIDA (\S+ \S+) Envio simulado\..*?(\[Indicadores\] .*?) Ver o log.*ALERTA ABERTO/);
+      assert.equal(pagina.includes("NOTIFICAÇÃO"), notificacao !== null, pagina);
+      vistas.push(notificacao && [notificacao[1], notificacao[2]]);
+    }
+    assert.deepEqual(vistas, [
+      null,
+      null,
+      null,
+      ["11/06 19:00", "[Indicadores] CDI de 11/06/2026 não foi recebido"],
+      null,
+      null,
+      ["12/06 18:00", "[Indicadores] CDI de 11/06/2026 tem valores divergentes"],
+    ]);
+  });
+
+  it("é um botão com sino, começa fechada e não esconde o alerta aberto", async () => {
+    await iniciarDemonstracao();
+    const marcacao = await html("4");
+    assert.match(
+      marcacao,
+      /<details class="notificacao"><summary[^>]*><svg[^>]*aria-hidden="true".*?NOTIFICAÇÃO RECEBIDA.*?<\/summary>/,
+    );
+    const semNotificacao = texto(marcacao.replace(/<details class="notificacao">.*<\/details>/, ""));
+    assert.doesNotMatch(semNotificacao, /Envio simulado/);
+    assert.match(semNotificacao, /ALERTA ABERTO CDI de 11\/06\/2026 não foi recebido Impacto/);
+  });
+
+  it("mostra o mesmo registro que o sistema escreve, sem escrevê-lo no servidor", async (t) => {
+    await iniciarDemonstracao();
+    const log = t.mock.method(console, "log", () => {});
+    const marcacao = await html("4");
+    const registro = marcacao.match(/<pre>(.*?)<\/pre>/)?.[1].replaceAll("&quot;", '"');
+    const [alerta] = (await consultarDemonstracao())[3].resultado.novos;
+
+    assert.deepEqual(JSON.parse(registro ?? ""), eventoDeAlerta(alerta));
+    assert.equal(log.mock.callCount(), 0);
   });
 });
 

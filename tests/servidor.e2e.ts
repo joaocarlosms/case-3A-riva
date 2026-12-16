@@ -41,13 +41,13 @@ test("o servidor prepara o cenário uma vez, e 10 visitas a cada página não cr
   }
 
   const paginas = {
-    "/": ["Dados fictícios do case", "0,040%", "ATRASADO", "0,35%", "VIGENTE", "Copiar texto do CDI"],
-    "/operacao": ["Dados fictícios do case", "CDI de 11/06/2026 não foi recebido", "Fonte indisponível"],
+    "/": ["Dados fictícios do case, apenas para demonstração.", "0,040%", "ATRASADO", "0,35%", "VIGENTE", "Copiar texto do CDI"],
+    "/operacao": ["Dados fictícios do case, apenas para demonstração.", "Notificação: ", "Envio simulado", "CDI de 11/06/2026 não foi recebido", "Fonte indisponível"],
     "/demonstracao": ["criados por nós", "Início: resposta do anexo"],
     "/demonstracao?momento=2": ["Falha 1 de 3: só registra", "Nenhum problema exige ação agora."],
     "/demonstracao?momento=3": ["Falha 2 de 3: só registra"],
-    "/demonstracao?momento=4": ["Falha 3 de 3: alerta para a operação", "CDI de 11/06/2026 não foi recebido"],
-    "/demonstracao?momento=5": ["já avisado, não repete"],
+    "/demonstracao?momento=4": ["Falha 3 de 3: alerta para a operação", "NOTIFICAÇÃO RECEBIDA", "CDI de 11/06/2026 não foi recebido"],
+    "/demonstracao?momento=5": ["já avisado, não repete", "ALERTA ABERTO"],
     "/demonstracao?momento=6": ["0,041%", "Alerta encerrado"],
     "/demonstracao?momento=7": ["0,042%", "tem valores divergentes", "A fonte também reenviou o de 11/06/2026"],
   };

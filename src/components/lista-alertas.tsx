@@ -1,15 +1,25 @@
+import type { ReactNode } from "react";
 import { textoDoAlerta } from "../common/utils/texto-alerta.ts";
 import type { Alerta } from "../domain/tipos.ts";
 
-export function ListaAlertas({ alertas, titulo = "O que exige ação" }: { alertas: Alerta[]; titulo?: string }) {
+interface Props {
+  alertas: Alerta[];
+  titulo?: string;
+  /** Aparece entre o título e os alertas. */
+  children?: ReactNode;
+}
+
+export function ListaAlertas({ alertas, titulo = "O que exige ação", children }: Props) {
   return (
     <section className="bloco" aria-labelledby="alertas">
       <h2 id="alertas">{titulo}</h2>
-      {alertas.length === 0 && <p>Nenhum problema exige ação agora.</p>}
+      {children}
+      {alertas.length === 0 && <p className="sem-alerta">Nenhum problema exige ação agora.</p>}
       {alertas.map((alerta) => {
         const { problema, impacto, motivo, acao } = textoDoAlerta(alerta);
         return (
           <article key={problema} className="alerta">
+            <p className="etiqueta">ALERTA ABERTO</p>
             <h3>{problema}</h3>
             <dl>
               <div>

@@ -1,10 +1,11 @@
-import { formatarData } from "../common/utils/formatacao.ts";
-import { fraseDoMomento, tituloDoMomento } from "../common/utils/texto-demonstracao.ts";
+import { fraseDoMomento, quandoFoi, tituloDoMomento } from "../common/utils/texto-demonstracao.ts";
 import type { Momento } from "../containers/demonstracao.ts";
+import { LIMITE_DE_FALHAS } from "../domain/alertas-janela.ts";
 import { CartaoSerie } from "./cartao-serie.tsx";
 import { ConsultaIndisponivel } from "./consulta-indisponivel.tsx";
 import { LinhaDoTempo } from "./linha-do-tempo.tsx";
 import { ListaAlertas } from "./lista-alertas.tsx";
+import { NotificacaoSimulada } from "./notificacao-simulada.tsx";
 
 type MomentoNoEndereco = string | string[] | undefined;
 
@@ -40,10 +41,13 @@ export async function VisaoDemonstracao({ consultar, momento }: Props) {
   return (
     <>
       <Aviso />
-      <LinhaDoTempo rotulos={momentos.map(rotuloDoMomento)} atual={atual} />
+      <LinhaDoTempo momentos={momentos} atual={atual} />
       <div className="momento" role="status">
-        <h2>{tituloDoMomento(hora, resultado)}</h2>
-        <p>{fraseDoMomento(hora, resultado)}</p>
+        {resultado.falhasSeguidas > 0 && <MarcasDeFalha falhas={resultado.falhasSeguidas} />}
+        <div>
+          <h2>{tituloDoMomento(hora, resultado)}</h2>
+          <p>{fraseDoMomento(hora, resultado)}</p>
+        </div>
       </div>
       <div className="lado-a-lado">
         <div className="publico">
@@ -51,7 +55,14 @@ export async function VisaoDemonstracao({ consultar, momento }: Props) {
           <CartaoSerie situacao={resultado.situacao} copiavel={false} />
         </div>
         <div className="publico">
-          <ListaAlertas titulo="O que a operação vê" alertas={resultado.abertos} />
+          <ListaAlertas titulo="O que a operação vê" alertas={resultado.abertos}>
+            {resultado.novos.map((alerta) => (
+              <NotificacaoSimulada key={`${atual}-${alerta.tipo}`} alerta={alerta}>
+                <span className="rotulo">NOTIFICAÇÃO RECEBIDA</span>{" "}
+                <span className="quando">{quandoFoi(hora, resultado)}</span>
+              </NotificacaoSimulada>
+            ))}
+          </ListaAlertas>
         </div>
       </div>
     </>
@@ -67,8 +78,14 @@ function Aviso() {
   );
 }
 
-function rotuloDoMomento({ hora, resultado }: Momento): string {
-  if (hora === null) return "Início";
-  const diaEMes = formatarData(resultado.coleta.dataColeta).slice(0, 5);
-  return `${diaEMes} ${hora}`;
+/** O texto ao lado já diz a contagem, então o leitor de tela ignora as marcas. */
+function MarcasDeFalha({ falhas }: { falhas: number }) {
+  const noLimite = falhas >= LIMITE_DE_FALHAS;
+  return (
+    <span className={noLimite ? "tentativas no-limite" : "tentativas"} aria-hidden="true">
+      {Array.from({ length: LIMITE_DE_FALHAS }, (_, i) => (
+        <i key={i} className={i < falhas ? "cheia" : undefined} />
+      ))}
+    </span>
+  );
 }

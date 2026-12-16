@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NotificacoesNoTopo } from "../src/components/notificacoes-no-topo.tsx";
 import { VisaoOperacao } from "../src/components/visao-operacao.tsx";
 import { montarPainel } from "../src/containers/painel.ts";
 import { consultarOperacaoDoDia2, prepararPainelWeb } from "../src/containers/painel-web.ts";
@@ -30,6 +31,8 @@ describe("alertas na visão da operação", () => {
     const pagina = texto(marcacao);
 
     assert.equal(marcacao.split("<article").length - 1, 1);
+    assert.match(pagina, /ALERTA ABERTO CDI de 11\/06\/2026/);
+    assert.doesNotMatch(pagina, /NOTIFICAÇÃO|simulado/);
     for (const trecho of [
       "Situação no fim do dia 11/06/2026",
       "CDI de 11/06/2026 não foi recebido",
@@ -44,6 +47,7 @@ describe("alertas na visão da operação", () => {
   it("sem problemas, diz isso claramente (dados criados por nós)", async () => {
     const pagina = texto(await html(async () => ({ alertas: [], coletas: [] })));
     assert.match(pagina, /Nenhum problema exige ação agora\./);
+    assert.doesNotMatch(pagina, /ALERTA ABERTO/);
   });
 
   it("consulta com falha não vira 'nenhum problema'", async (t) => {
@@ -57,6 +61,31 @@ describe("alertas na visão da operação", () => {
     assert.match(pagina, /^Não foi possível consultar os dados agora\./);
     assert.doesNotMatch(pagina, /Nenhum problema|senha|Coletas/);
     assert.equal(log.mock.callCount(), 1);
+  });
+});
+
+describe("sino na barra do topo da operação", () => {
+  const topo = async (consultar: Consulta) => renderToStaticMarkup(await NotificacoesNoTopo({ consultar }));
+
+  it("mostra o problema no botão e o mesmo registro que o servidor escreveu", async (t) => {
+    const registros: unknown[] = [];
+    const repositorio = await criarRepositorioPglite();
+    t.after(() => repositorio.encerrar());
+    await prepararPainelWeb(async () => montarPainel(fonteExemplos, repositorio, (evento) => registros.push(evento)));
+
+    const marcacao = await topo(consultarOperacaoDoDia2);
+    const botao = marcacao.match(/<summary[^>]*><svg[^>]*aria-hidden="true".*?<\/summary>/)?.[0] ?? "";
+    assert.equal(texto(botao), "Notificação: CDI de 11/06/2026 não foi recebido");
+    assert.match(texto(marcacao), /Envio simulado\..*\[Indicadores\] CDI de 11\/06\/2026 não foi recebido/);
+    assert.equal(marcacao.split("<pre>").length - 1, 1);
+
+    const registro = marcacao.match(/<pre>(.*?)<\/pre>/)?.[1].replaceAll("&quot;", '"');
+    assert.deepEqual(JSON.parse(registro ?? ""), registros.at(-1));
+  });
+
+  it("não aparece sem alertas nem com a consulta indisponível", async () => {
+    assert.equal(await topo(async () => ({ alertas: [], coletas: [] })), "");
+    assert.equal(await topo(async () => Promise.reject(new Error("senha do banco recusada"))), "");
   });
 });
 

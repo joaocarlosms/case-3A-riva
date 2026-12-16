@@ -1,18 +1,22 @@
 :root {
-  color-scheme: light;
-  --fundo: #f3f5f4;
-  --papel: #ffffff;
-  --texto: #17221f;
-  --texto-suave: #50605b;
-  --linha: #d3dbd8;
-  --acao: #1f4d7a;
-  --vigente: #0b5a41;
-  --vigente-fundo: #dff1e9;
-  --atencao: #8a3500;
-  --atencao-fundo: #fdebdc;
+  color-scheme: dark;
+  --fundo: #101318;
+  --papel: #161a21;
+  --destaque: #222934;
+  --linha: #303845;
+  --texto: #eef2f6;
+  --texto-suave: #adb7c4;
+  /* Cada cor abaixo tem um só significado em todas as páginas. */
+  --vigente: #56d6df;
+  --atrasado: #f3bd5b;
+  --alerta: #ff8f70;
+  --mono: ui-monospace, "SF Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --lateral: clamp(1rem, 3vw, 2.5rem);
 }
 
-* {
+*,
+::before,
+::after {
   box-sizing: border-box;
 }
 
@@ -25,9 +29,8 @@ body {
 }
 
 main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  max-width: 80rem;
+  padding: 1.5rem var(--lateral) 2.5rem;
 }
 
 h1,
@@ -35,18 +38,63 @@ h2,
 h3,
 p,
 dl,
-dd {
+dd,
+pre {
   margin: 0;
 }
 
 h1 {
-  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 300;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--lateral);
+  border-bottom: 1px solid var(--linha);
+}
+
+.navegacao {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.navegacao a {
+  padding: 0.85rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.navegacao a:hover {
+  color: var(--texto);
+}
+
+.navegacao a[aria-current="page"] {
+  border-color: var(--texto);
+  color: var(--texto);
+  font-weight: 600;
 }
 
 .aviso {
-  margin: 0.5rem 0 2rem;
+  max-width: 48rem;
+  margin: 0.4rem 0 1.5rem;
   color: var(--texto-suave);
 }
 
@@ -55,186 +103,312 @@ h1 {
   font-weight: 600;
 }
 
-.series {
+/* Cartões: a borda e a etiqueta do canto usam a cor da situação. */
+.serie,
+.alerta,
+.sem-alerta,
+.indisponivel {
+  --cor: var(--linha);
+  padding: 1.25rem;
+  background: var(--papel);
+  border: 1px solid var(--cor);
+}
+
+.serie,
+.alerta {
+  padding-top: 0;
+}
+
+.etiqueta {
+  width: fit-content;
+  margin-left: -1.25rem;
+  padding: 0.2rem 0.8rem;
+  background: var(--cor);
+  color: var(--fundo);
+  font: 700 0.875rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.serie-vigente {
+  --cor: var(--vigente);
+}
+
+.serie-atrasado {
+  --cor: var(--atrasado);
+}
+
+.serie-sem_dados .etiqueta {
+  color: var(--texto);
+}
+
+.alerta {
+  --cor: var(--alerta);
+}
+
+.series,
+.lado-a-lado {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
   align-items: start;
 }
 
 .serie {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.5rem 1rem;
-  align-items: center;
-  padding: 1.25rem;
-  background: var(--papel);
-  border: 1px solid var(--linha);
-  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
-.serie dl,
-.serie .orientacao,
-.serie .explicacao,
-.serie .texto-cliente {
-  grid-column: 1 / -1;
+/* No documento, o nome da série vem antes da situação. */
+.serie .etiqueta {
+  order: -1;
 }
 
-h2 {
-  font-size: 1.125rem;
+.serie h2 {
+  margin-top: 0.7rem;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  font-weight: 400;
 }
 
-.status {
-  padding: 0.15rem 0.6rem;
-  border-radius: 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.status-vigente {
-  background: var(--vigente-fundo);
-  color: var(--vigente);
-}
-
-.status-atrasado,
-.status-sem_dados {
-  background: var(--atencao-fundo);
-  color: var(--atencao);
-}
-
-.serie dl > div {
+dl > div {
   display: grid;
   grid-template-columns: 6rem 1fr;
   gap: 0.5rem;
+  padding: 0.1rem 0;
 }
 
-.serie dt {
+dt {
   color: var(--texto-suave);
 }
 
-.serie dd {
+dd {
   font-variant-numeric: tabular-nums;
 }
 
 .serie .valor {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: clamp(2.5rem, 10vw, 3.25rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.4rem, 6.5vw, 5rem);
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.serie-vigente .valor {
+  color: var(--vigente);
 }
 
 .serie .valor-ausente {
-  font-size: 1.375rem;
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 400;
   letter-spacing: normal;
 }
 
-.orientacao {
-  margin-top: 0.5rem;
-  padding: 0.75rem;
-  background: var(--atencao-fundo);
-  border-radius: 0.25rem;
+.orientacao,
+.explicacao {
+  margin-top: 0.6rem;
 }
 
 .explicacao {
-  margin-top: 0.5rem;
   color: var(--texto-suave);
 }
 
 .texto-cliente {
-  margin-top: 0.5rem;
-  padding-top: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--linha);
 }
 
 .texto-cliente h3 {
+  color: var(--texto-suave);
   font-size: 1rem;
+  font-weight: 400;
+}
+
+.texto-cliente button,
+.passos a {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--texto);
+  background: var(--texto);
+  color: var(--fundo);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .texto-cliente button {
   margin: 0.75rem 0 0.5rem;
-  padding: 0.6rem 1rem;
-  border: 0;
-  border-radius: 0.25rem;
-  background: var(--acao);
-  color: var(--papel);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .texto-cliente button:hover {
-  background: var(--texto);
-}
-
-:focus-visible {
-  outline: 3px solid var(--acao);
-  outline-offset: 2px;
-}
-
-.navegacao {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.navegacao a {
-  padding: 0.5rem 0;
-  color: var(--acao);
-  text-decoration: none;
-}
-
-.navegacao a:hover {
-  text-decoration: underline;
-}
-
-.navegacao a[aria-current="page"] {
-  border-bottom: 3px solid currentColor;
-  color: var(--texto);
-  font-weight: 600;
+  background: var(--texto-suave);
 }
 
 .bloco {
   margin-top: 2rem;
 }
 
+.data-situacao + .bloco {
+  margin-top: 1.25rem;
+}
+
 .bloco h2 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
-.alerta {
-  padding: 1.25rem;
-  background: var(--atencao-fundo);
-  border-radius: 0.5rem;
-}
-
-.alerta + .alerta {
+.notificacao + .alerta,
+.alerta + .alerta,
+.notificacao + .notificacao {
   margin-top: 0.75rem;
 }
 
 .alerta h3 {
-  margin-bottom: 0.5rem;
-  color: var(--atencao);
-  font-size: 1.125rem;
-}
-
-.alerta dl > div {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 0.5rem;
+  margin: 0.7rem 0 0.4rem;
+  color: var(--alerta);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .alerta .acao {
   margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--linha);
   font-weight: 600;
+}
+
+.alerta .acao dt {
+  color: var(--texto);
+}
+
+.quando {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* A notificação é um botão que abre e fecha a mensagem. */
+.notificacao {
+  background: var(--papel);
+  border: 1px solid var(--texto);
+}
+
+.notificacao > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  background: var(--texto);
+  color: var(--fundo);
+  list-style: none;
+  cursor: pointer;
+}
+
+.notificacao > summary::-webkit-details-marker {
+  display: none;
+}
+
+.notificacao > summary:hover {
+  background: var(--texto-suave);
+}
+
+/* Seta: para baixo quando fechada, para cima quando aberta. */
+.notificacao > summary::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: -0.3rem 0.2rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.notificacao[open] > summary::after {
+  margin-top: 0.3rem;
+  transform: rotate(225deg);
+}
+
+.notificacao svg {
+  flex: none;
+}
+
+.notificacao .rotulo {
+  font: 700 0.875rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.mensagem {
+  padding: 0.75rem 1.25rem 0.9rem;
+}
+
+/* Na barra do topo, a mensagem abre por cima da página. */
+.notificacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+.notificacoes .notificacao {
+  position: relative;
+}
+
+.notificacoes .notificacao > summary {
+  flex-wrap: nowrap;
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+}
+
+.notificacoes .mensagem {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: -1px;
+  width: min(30rem, calc(100vw - 2 * var(--lateral)));
+  background: var(--papel);
+  border: 1px solid var(--texto);
+}
+
+@media (max-width: 45rem) {
+  .notificacoes,
+  .notificacoes .notificacao {
+    width: 100%;
+  }
+}
+
+.mensagem .envio {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.mensagem .assunto {
+  margin: 0.2rem 0;
+  font-weight: 600;
+}
+
+.log summary {
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.log pre {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: var(--fundo);
+  font: 0.875rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .rolagem {
   overflow-x: auto;
   background: var(--papel);
   border: 1px solid var(--linha);
-  border-radius: 0.5rem;
 }
 
 table {
@@ -252,7 +426,7 @@ td {
 
 th {
   color: var(--texto-suave);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* As quatro últimas colunas são quantidades. */
@@ -265,52 +439,114 @@ tbody tr {
   border-top: 1px solid var(--linha);
 }
 
+.demonstracao {
+  max-width: none;
+}
+
+.demonstracao .aviso {
+  margin-bottom: 0;
+}
+
+.linha-do-tempo {
+  margin: 1.25rem 0;
+}
+
 .linha-do-tempo ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
+  margin: 0.6rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.linha-do-tempo a {
-  display: inline-block;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--linha);
-  border-radius: 0.25rem;
-  background: var(--papel);
-  color: var(--acao);
+.linha-do-tempo li {
+  position: relative;
+}
+
+.marca-vigente {
+  --cor: var(--vigente);
+}
+
+.marca-atrasado {
+  --cor: var(--atrasado);
+}
+
+.marca-alerta {
+  --cor: var(--alerta);
+}
+
+.linha-do-tempo li a {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 2.2rem;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.4rem;
+  border: 1px solid transparent;
+  color: var(--texto-suave);
   text-decoration: none;
-  font-variant-numeric: tabular-nums;
 }
 
-.linha-do-tempo a:hover {
-  border-color: var(--acao);
+.linha-do-tempo li a:hover {
+  color: var(--texto);
 }
 
-.linha-do-tempo a[aria-current="step"] {
-  border-color: var(--texto);
-  background: var(--texto);
-  color: var(--papel);
+.linha-do-tempo li a[aria-current="step"] {
+  border-color: var(--linha);
+  background: var(--destaque);
+  color: var(--texto);
   font-weight: 600;
+}
+
+/* A marca do momento e a linha até o seguinte. */
+.linha-do-tempo li::before,
+.linha-do-tempo li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4.5rem;
+  pointer-events: none;
+}
+
+.linha-do-tempo li::before {
+  top: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--cor);
+}
+
+.linha-do-tempo .marca-alerta::before {
+  background: var(--cor);
+}
+
+.linha-do-tempo li:not(:last-child)::after {
+  z-index: 1;
+  top: calc(50% + 0.4rem);
+  height: calc(100% - 0.8rem);
+  margin-left: calc(0.4rem - 1px);
+  border-left: 2px solid var(--vigente);
+}
+
+.linha-do-tempo .fora-do-ar:not(:last-child)::after {
+  border-left: 2px dashed var(--atrasado);
+}
+
+.legenda {
+  margin-top: 0.6rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
 }
 
 .passos {
-  display: flex;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
 }
 
-.linha-do-tempo .passos a {
-  min-width: 7rem;
-  border-color: var(--acao);
-  background: var(--acao);
-  color: var(--papel);
-  font-weight: 600;
-  text-align: center;
+.passos a[rel="prev"] {
+  background: transparent;
+  color: var(--texto);
 }
 
-.linha-do-tempo .passos a[aria-disabled="true"] {
+.passos a[aria-disabled="true"] {
   border-color: var(--linha);
   background: transparent;
   color: var(--texto-suave);
@@ -318,29 +554,84 @@ tbody tr {
 }
 
 .momento {
-  margin: 2rem 0 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 3.5rem;
+  margin: 1rem 0;
 }
 
-.lado-a-lado {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem;
-  align-items: start;
+.momento h2 {
+  color: var(--texto-suave);
+  font: 500 1rem/1.4 var(--mono);
+}
+
+.momento p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.tentativas {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.tentativas i {
+  width: 0.7rem;
+  height: 2.6rem;
+  border: 1px solid var(--texto-suave);
+}
+
+.tentativas .cheia {
+  border-color: var(--atrasado);
+  background: var(--atrasado);
+}
+
+.no-limite .cheia {
+  border-color: var(--alerta);
+  background: var(--alerta);
 }
 
 .publico > h2 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .publico .bloco {
   margin-top: 0;
 }
 
-.indisponivel {
-  padding: 1.25rem;
-  background: var(--papel);
-  border: 1px solid var(--linha);
-  border-radius: 0.5rem;
+/* Em telas largas, a linha do tempo fica à direita. No documento, vem depois do aviso. */
+@media (min-width: 60rem) {
+  .demonstracao {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 2rem;
+    padding: 0 0 0 var(--lateral);
+  }
+
+  .demonstracao > * {
+    grid-column: 1;
+  }
+
+  .demonstracao > h1 {
+    margin-top: 1rem;
+  }
+
+  .demonstracao > .linha-do-tempo {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    min-height: calc(100vh - 3.5rem);
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border-left: 1px solid var(--linha);
+  }
+
+  .demonstracao > .lado-a-lado {
+    padding-bottom: 1rem;
+  }
 }
 
 .indisponivel strong {

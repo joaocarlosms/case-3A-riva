@@ -19,8 +19,8 @@ description: "Tarefas da entrega: último valor confiável"
 
 ## Phase 1: Setup
 
-- [ ] T001 Instalar `@electric-sql/pglite` na versão exata 0.6.3 e criar o script `saida` (`node scripts/saida-dia-2.ts`) em package.json
-- [ ] T002 [P] Habilitar `allowImportingTsExtensions` em tsconfig.json, conforme research.md (item 6)
+- [X] T001 Instalar `@electric-sql/pglite` na versão exata 0.6.3 e criar o script `saida` (`node scripts/saida-dia-2.ts`) em package.json
+- [X] T002 [P] Habilitar `allowImportingTsExtensions` em tsconfig.json, conforme research.md (item 6)
 
 ---
 
@@ -28,9 +28,9 @@ description: "Tarefas da entrega: último valor confiável"
 
 **⚠️ Bloqueia todas as histórias.**
 
-- [ ] T003 [P] Criar as três respostas do anexo em src/common/mocks/cdi-2026-06-10.json, src/common/mocks/ipca-2026-06-10.json e src/common/mocks/cdi-2026-06-11.json, conforme contracts/api-fonte.md
-- [ ] T004 [P] Definir em src/domain/tipos.ts as entidades de data-model.md, inclusive os valores de `Coleta.resultado` e de `Situação da série.status` (data-model.md), e as interfaces `Fonte` (buscar uma resposta) e `Repositorio` (listar observações, buscar a coleta mais recente de uma série em uma data, gravar uma coleta com suas observações novas)
-- [ ] T005 Definir em src/configs/cenario.ts as coletas do dia 1 e do dia 2 e as referências esperadas no fim do dia 2, usando os tipos de T004
+- [X] T003 [P] Criar as três respostas do anexo em src/common/mocks/cdi-2026-06-10.json, src/common/mocks/ipca-2026-06-10.json e src/common/mocks/cdi-2026-06-11.json, conforme contracts/api-fonte.md
+- [X] T004 [P] Definir em src/domain/tipos.ts as entidades de data-model.md, inclusive os valores de `Coleta.resultado` e de `Situação da série.status` (data-model.md), e as interfaces `Fonte` (buscar uma resposta) e `Repositorio` (listar observações, buscar a coleta mais recente de uma série em uma data, gravar uma coleta com suas observações novas)
+- [X] T005 Definir em src/configs/cenario.ts as coletas do dia 1 e do dia 2 e as referências esperadas no fim do dia 2, usando os tipos de T004
 - [ ] T006 Escrever tests/validacao.test.ts e implementar src/domain/validacao.ts com as regras de `Observação.indicador`, `Observação.referencia`, `Observação.valor` e `Observação.unidade` (data-model.md)
 
 **Checkpoint**: contrato da fonte, tipos e validação prontos.

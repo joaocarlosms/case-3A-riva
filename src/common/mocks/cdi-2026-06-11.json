@@ -1,0 +1,7 @@
+{
+  "statusHttp": 503,
+  "corpo": {
+    "codigo": "FONTE_INDISPONIVEL",
+    "mensagem": "Tente novamente mais tarde."
+  }
+}

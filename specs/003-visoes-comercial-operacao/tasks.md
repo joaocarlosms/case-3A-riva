@@ -96,7 +96,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 - [X] T020 Verificar no Chrome as duas páginas: 360 px sem rolagem horizontal da página, tabela alcançável pelo teclado, escala de cinza e Lighthouse sem erros de acessibilidade
 - [X] T021 [P] Atualizar README.md: as duas visões, o registro e o endereço de saúde
 - [X] T022 [P] Atualizar docs/notas-de-decisoes.md e docs/system-design.md com o que passou a existir
-- [ ] T023 Executar specs/003-visoes-comercial-operacao/quickstart.md em uma cópia limpa do repositório
+- [X] T023 Executar specs/003-visoes-comercial-operacao/quickstart.md em uma cópia limpa do repositório
 
 ---
 

@@ -19,8 +19,8 @@
 ## 3. Quando a falha vira alerta
 
 - **Decision**: a ausência só é avaliada com a referência esperada do fim do dia. Uma falha durante o dia gera apenas o registro da coleta.
-- **Rationale**: a referência só passa a ser esperada quando a janela termina, regra que já existe. O cenário do case é o fim do dia 2.
-- **No GCP**: uma falha isolada continua só no registro, mas três execuções seguidas com falha alertam antes do fim da janela, como define o system design. O cenário local tem uma única falha, então essa regra não faz parte desta entrega.
+- **Rationale**: o cenário do case é consultado no fim do dia 2, quando a janela já terminou.
+- **No GCP**: uma falha isolada continua só no registro, mas três execuções seguidas com falha alertam antes do fim da janela, como define o system design. O cenário local tem uma única falha, então essa regra ficou para a [entrega 004](../004-demonstracao-falha-persistente/spec.md).
 
 ## 4. Registro estruturado
 

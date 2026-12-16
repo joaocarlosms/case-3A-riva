@@ -258,6 +258,15 @@ A página responde 200 mesmo com a consulta falhando, porque o envio começa ant
 
 Decidido: a página informa a pessoa, e `/api/saude` informa o monitoramento, com 200 ou 503. Uma série atrasada responde 200, porque o painel está funcionando. Isso separa falha da fonte de problema na versão ou no banco, como pede o plano de deploy.
 
+### 19. Falha persistente e demonstração
+
+O autor questionou esperar o fim do dia para avisar sobre uma fonte fora do ar. Decidido: alertar na terceira falha seguida e mostrar isso em um comando separado, porque o cenário do case tem uma única falha.
+
+- **As falhas são contadas no histórico de coletas,** sem um contador gravado que poderia divergir dele.
+- **O alerta não se repete** porque cada execução compara os problemas abertos antes e depois da coleta. A mesma comparação mostra quando ele foi encerrado.
+- **O alerta só se encerra quando o dado chega.** Uma resposta sem o dado, no meio da queda, não o encerra.
+- **Só a fonte e o horário são simulados.** O agendador e as tentativas com espera curta ficam para o GCP, e a demonstração não os comprova.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

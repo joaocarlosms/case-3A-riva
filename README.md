@@ -88,6 +88,7 @@ As duas verificações pedidas no case:
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 | Proposta de infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
 | Plano de deploy | [`docs/plano-de-deploy.md`](docs/plano-de-deploy.md) |
+| Registro de uso de IA | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
 
 ## Estrutura
 

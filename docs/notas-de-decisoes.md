@@ -285,6 +285,16 @@ Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de test
 
 Decidido: no máximo 2 arquivos de teste por vez. O tempo quase não mudou (35 s), e sobraram 3,5 GB livres.
 
+### 22. Visual escuro
+
+Decidido pelo autor depois de ver um protótipo: as três páginas usam um visual escuro, inspirado em uma referência que ele escolheu.
+
+- **Cada cor tem um significado:** ciano é vigente, amarelo é atrasado e coral é alerta, sempre com o texto.
+- **Ficaram de fora** gráficos, partículas e botões da referência. O case tem uma observação válida por série, e eles exigiriam dados inventados ou não teriam função.
+- **A demonstração mostra a operação sendo avisada.** A notificação só aparece quando o alerta é novo e traz o log que a gerou. A decisão e o log são reais; só o envio é simulado. No GCP, o monitoramento transformará o log em e-mail, então o canal pode mudar sem mexer no coletor.
+- **O aviso do topo mudou.** "Não use com clientes" contradizia o texto para o cliente.
+- **Sem biblioteca nem fonte baixada.** São três páginas, e uma folha de estilos basta.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

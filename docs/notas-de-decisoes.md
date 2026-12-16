@@ -313,6 +313,8 @@ Decidido pelo autor depois de ver um protótipo: as três páginas usam um visua
 
 ## Deploy: falha da fonte ou problema na versão?
 
+O plano completo está em [plano-de-deploy.md](plano-de-deploy.md). A checagem principal não depende da fonte: a versão publicada processa os exemplos do anexo e compara com o resultado conhecido.
+
 - 503 aponta para a fonte. Timeout pode ser da fonte ou da rede da nova versão: chamar a fonte do mesmo ambiente, fora da aplicação, ajuda a separar.
 - 400 ou erro de validação logo após o deploy sugere problema na versão publicada.
 
@@ -333,4 +335,4 @@ Outro episódio possível:
 ## Em aberto
 
 - Custo: confirmar na calculadora o IP público do Cloud SQL e os preços de São Paulo.
-- Sequência de deploy em homologação e critério de rollback.
+- Registro de uso de IA: escolher o episódio e escrever o documento.

@@ -277,10 +277,11 @@ Decidido pelo autor: levar a demonstração também para o painel, em `/demonstr
 - **O momento fica no endereço.** Recarregar durante a apresentação mantém o ponto. Testamos no Chrome: a troca não pisca nem perde o foco.
 - **Os momentos são calculados quando o servidor inicia.** Abrir a página não faz coleta, e uma falha ali não afeta o resto do painel.
 - **O comando de terminal continua,** como alternativa.
+- **Textos do conflito refeitos.** O autor não entendeu o último momento, que mistura o dado de 12/06 com o valor revisado de 11/06. Agora os textos dizem a que data cada valor pertence, também na visão da operação e nos registros.
 
 ### 21. Memória dos testes
 
-Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de teste por núcleo, e nove bancos ao mesmo tempo esgotaram os 7,6 GB da máquina do autor: o sistema encerrou processos, e os testes falharam sem defeito no código.
+Cada banco embutido chega a 1,1 GB ao abrir. O Node.js rodava um arquivo de teste por núcleo, e até nove arquivos com banco podiam rodar juntos, quase 10 GB em uma máquina de 7,6 GB. A memória acabou, o sistema encerrou processos, e os testes falharam sem defeito no código.
 
 Decidido: no máximo 2 arquivos de teste por vez. O tempo quase não mudou (35 s), e sobraram 3,5 GB livres.
 

@@ -41,13 +41,16 @@ export function textoDoAlerta(alerta: Alerta): TextoAlerta {
         acao: ACAO_PARA_AUSENCIA[alerta.motivo],
       };
     case "conflito": {
-      const recebidos = `recebido ${alerta.recebidas.map(valorExato).join(" e ")}`;
+      const recebidos = alerta.recebidas.map(valorExato).join(" e ");
+      const data = formatarData(alerta.referencia);
       return {
-        problema: `${sigla} de ${formatarData(alerta.referencia)} tem valores divergentes`,
+        problema: `${sigla} de ${data} tem valores divergentes`,
         impacto: alerta.gravada
-          ? `O valor gravado foi mantido: ${valorExato(alerta.gravada)}.`
+          ? `O painel mantém ${valorExato(alerta.gravada)} para ${data} até alguém conferir.`
           : "Nenhum valor dessa referência foi gravado.",
-        motivo: alerta.gravada ? `gravado ${valorExato(alerta.gravada)}; ${recebidos}` : recebidos,
+        motivo: alerta.gravada
+          ? `a fonte enviou ${valorExato(alerta.gravada)} e depois ${recebidos} para a mesma referência`
+          : `recebido ${recebidos}`,
         acao: CONFERIR_VALOR,
       };
     }

@@ -33,7 +33,7 @@ O que o comercial vê              O que a operação vê
 | 4 | 11/06/2026 19:00: fonte indisponível | Falha 3 de 3: alerta para a operação |
 | 5 | 11/06/2026 19:30: fonte indisponível | Continua falhando: já avisado, não repete |
 | 6 | 11/06/2026 20:00: sucesso | Alerta encerrado: o CDI de 11/06/2026 chegou |
-| 7 | 12/06/2026 18:00: sucesso | Valor divergente: alerta na hora |
+| 7 | 12/06/2026 18:00: sucesso | O CDI de 12/06/2026 chegou. A fonte também reenviou o de 11/06/2026 com outro valor: alerta na hora |
 
 ## Regras
 

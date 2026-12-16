@@ -32,7 +32,7 @@ O autor apresenta a queda da fonte à banca. Em cada momento, a página mostra l
    | 11/06 19:00 | Falha 3 de 3: alerta para a operação | CDI 0,040%, 10/06/2026, atrasado | CDI de 11/06/2026 não foi recebido |
    | 11/06 19:30 | Continua falhando: já avisado, não repete | CDI 0,040%, 10/06/2026, atrasado | O mesmo alerta, ainda aberto |
    | 11/06 20:00 | Alerta encerrado: o CDI de 11/06/2026 chegou | CDI 0,041%, 11/06/2026, vigente | Nenhum problema exige ação |
-   | 12/06 18:00 | Valor divergente: alerta na hora | CDI 0,042%, 12/06/2026, vigente | CDI de 11/06/2026 tem valores divergentes; gravado 0,041% mantido |
+   | 12/06 18:00 | O CDI de 12/06/2026 chegou. A fonte também reenviou o de 11/06/2026 com outro valor: alerta na hora | CDI 0,042%, 12/06/2026, vigente | CDI de 11/06/2026 tem valores divergentes; gravado 0,041% mantido |
 
 2. **Dado** que há um alerta aberto, **Quando** o momento é mostrado, **Então** o alerta traz impacto, motivo e ação, com os mesmos textos da visão da operação.
 3. **Dado** que a página é aberta, **Quando** ela aparece, **Então** o aviso de que os dados foram criados por nós vem antes de qualquer valor.

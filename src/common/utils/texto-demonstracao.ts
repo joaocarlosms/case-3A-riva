@@ -43,7 +43,14 @@ export function fraseDoMomento(hora: string | null, resultado: ResultadoExecucao
   if (hora === null) {
     return `O ${siglaDaSerie(situacao.indicador)} de ${formatarReferencia(situacao.ultima)} está gravado.`;
   }
-  if (novos.some((alerta) => alerta.tipo === "conflito")) return "Valor divergente: alerta na hora";
+  const conflito = novos.find((alerta) => alerta.tipo === "conflito");
+  if (conflito) {
+    const sigla = siglaDaSerie(situacao.indicador);
+    return (
+      `O ${sigla} de ${formatarReferencia(situacao.ultima)} chegou. ` +
+      `A fonte também reenviou o de ${formatarData(conflito.referencia)} com outro valor: alerta na hora`
+    );
+  }
   if (falhasSeguidas > 0) {
     return novos.length > 0
       ? `Falha ${falhasSeguidas} de ${LIMITE_DE_FALHAS}: alerta para a operação`

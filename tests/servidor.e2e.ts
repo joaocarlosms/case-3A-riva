@@ -49,7 +49,7 @@ test("o servidor prepara o cenário uma vez, e 10 visitas a cada página não cr
     "/demonstracao?momento=4": ["Falha 3 de 3: alerta para a operação", "CDI de 11/06/2026 não foi recebido"],
     "/demonstracao?momento=5": ["já avisado, não repete"],
     "/demonstracao?momento=6": ["0,041%", "Alerta encerrado"],
-    "/demonstracao?momento=7": ["0,042%", "tem valores divergentes"],
+    "/demonstracao?momento=7": ["0,042%", "tem valores divergentes", "A fonte também reenviou o de 11/06/2026"],
   };
   for (let visita = 1; visita <= 10; visita++) {
     for (const [endereco, campos] of Object.entries(paginas)) {

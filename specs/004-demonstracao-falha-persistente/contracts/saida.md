@@ -34,8 +34,8 @@ Ponto de partida, com a resposta do anexo
 12/06/2026 18:00 - Sucesso
   Painel: CDI 0,042%, referência 12/06/2026, VIGENTE
   ALERTA: CDI de 11/06/2026 tem valores divergentes
-    Impacto: O valor gravado foi mantido: 0,041%.
-    Motivo: gravado 0,041%; recebido 0,045%
+    Impacto: O painel mantém 0,041% para 11/06/2026 até alguém conferir.
+    Motivo: a fonte enviou 0,041% e depois 0,045% para a mesma referência
     Ação: Conferir na publicação oficial qual valor está correto.
 ```
 

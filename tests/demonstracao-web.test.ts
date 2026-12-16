@@ -49,7 +49,7 @@ const TELAS = [
   ["11/06/2026 19:00: fonte indisponível", "Falha 3 de 3: alerta para a operação", "ATRASADO", "0,040%", "10/06/2026", AUSENTE],
   ["11/06/2026 19:30: fonte indisponível", "Continua falhando: já avisado, não repete", "ATRASADO", "0,040%", "10/06/2026", AUSENTE],
   ["11/06/2026 20:00: sucesso", "Alerta encerrado: o CDI de 11/06/2026 chegou", "VIGENTE", "0,041%", "11/06/2026", SEM_ALERTA],
-  ["12/06/2026 18:00: sucesso", "Valor divergente: alerta na hora", "VIGENTE", "0,042%", "12/06/2026", "CDI de 11/06/2026 tem valores divergentes"],
+  ["12/06/2026 18:00: sucesso", "O CDI de 12/06/2026 chegou. A fonte também reenviou o de 11/06/2026 com outro valor: alerta na hora", "VIGENTE", "0,042%", "12/06/2026", "CDI de 11/06/2026 tem valores divergentes"],
 ];
 
 describe("página de demonstração", () => {

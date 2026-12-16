@@ -26,12 +26,12 @@ O autor apresenta a queda da fonte à banca. Em cada momento, a página mostra l
 
    | Momento | O que aconteceu | O comercial vê | A operação vê |
    |---|---|---|---|
-   | Início | Resposta do anexo | CDI 0,040%, 10/06/2026, vigente | Nenhum problema exige ação |
+   | Início | O CDI de 10/06/2026 está gravado | CDI 0,040%, 10/06/2026, vigente | Nenhum problema exige ação |
    | 11/06 18:00 | Falha 1 de 3: só registra | CDI 0,040%, 10/06/2026, atrasado | Nenhum problema exige ação |
    | 11/06 18:30 | Falha 2 de 3: só registra | CDI 0,040%, 10/06/2026, atrasado | Nenhum problema exige ação |
    | 11/06 19:00 | Falha 3 de 3: alerta para a operação | CDI 0,040%, 10/06/2026, atrasado | CDI de 11/06/2026 não foi recebido |
    | 11/06 19:30 | Continua falhando: já avisado, não repete | CDI 0,040%, 10/06/2026, atrasado | O mesmo alerta, ainda aberto |
-   | 11/06 20:00 | O CDI chegou: alerta encerrado | CDI 0,041%, 11/06/2026, vigente | Nenhum problema exige ação |
+   | 11/06 20:00 | Alerta encerrado: o CDI de 11/06/2026 chegou | CDI 0,041%, 11/06/2026, vigente | Nenhum problema exige ação |
    | 12/06 18:00 | Valor divergente: alerta na hora | CDI 0,042%, 12/06/2026, vigente | CDI de 11/06/2026 tem valores divergentes; gravado 0,041% mantido |
 
 2. **Dado** que há um alerta aberto, **Quando** o momento é mostrado, **Então** o alerta traz impacto, motivo e ação, com os mesmos textos da visão da operação.
@@ -51,7 +51,7 @@ O autor avança, volta ou vai direto a um momento, sem esperar e sem perder o po
 
 1. **Dado** um momento intermediário, **Quando** a pessoa avança ou volta, **Então** vê o momento seguinte ou o anterior.
 2. **Dado** qualquer momento, **Quando** a pessoa escolhe outro na linha do tempo, **Então** vai direto a ele.
-3. **Dado** o primeiro ou o último momento, **Quando** ele é mostrado, **Então** não há opção de voltar ou de avançar, respectivamente.
+3. **Dado** o primeiro ou o último momento, **Quando** ele é mostrado, **Então** a opção de voltar ou de avançar, respectivamente, aparece desativada, e quem usa o teclado não perde o ponto em que estava.
 4. **Dado** um momento aberto, **Quando** a página é recarregada ou o endereço é compartilhado, **Então** o mesmo momento aparece.
 
 ### Edge Cases

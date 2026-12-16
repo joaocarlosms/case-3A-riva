@@ -38,7 +38,7 @@ O que o comercial vê              O que a operação vê
 ## Regras
 
 - O momento aberto tem `aria-current="step"` e não é indicado só pela cor.
-- No primeiro momento não há "Anterior"; no último, não há "Próximo".
+- "Anterior" e "Próximo" estão sempre visíveis. No primeiro e no último momento, o que não se aplica aparece desativado, com `aria-disabled`, e leva ao próprio momento. Assim, o foco do teclado não se perde.
 - O título do momento é anunciado por leitor de tela quando muda.
 - Em telas estreitas, a visão da operação fica abaixo da do comercial, e a linha do tempo quebra em mais linhas.
 - Falha na preparação: a mesma mensagem de consulta indisponível das outras páginas, com o aviso mantido.

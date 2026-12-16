@@ -52,10 +52,10 @@ export function processarColeta(
       }
     } else if (daReferencia.every((recebida) => mesmoValor(recebida, daReferencia[0]))) {
       coleta.novas.push(daReferencia[0]);
-      coleta.repetidas.push(...daReferencia.slice(1));
+      for (const repetida of daReferencia.slice(1)) coleta.repetidas.push(repetida);
     } else {
       // Referência nova com valores diferentes: não há como saber o certo, então nenhum é gravado.
-      coleta.registro.conflitos.push(...daReferencia);
+      for (const recebida of daReferencia) coleta.registro.conflitos.push(recebida);
     }
   }
   return coleta;

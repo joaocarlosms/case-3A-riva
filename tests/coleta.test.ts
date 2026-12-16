@@ -133,6 +133,17 @@ describe("US3: não exibir dado duvidoso", () => {
     }
   });
 
+  test("resposta muito grande não interrompe a coleta", () => {
+    for (const divergente of [0.04, 0.05]) {
+      const corpo = Array.from({ length: 200_000 }, () => ({ referencia: DIA_1, valor: 0.04, unidade: "%" }));
+      corpo[0].valor = divergente;
+      const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos(corpo));
+
+      assert.equal(coleta.registro.resultado, "sucesso");
+      assert.equal(coleta.novas.length, divergente === 0.04 ? 1 : 0);
+    }
+  });
+
   test("corpo 200 que não é uma lista é resposta inválida", () => {
     const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos(cdiDia2.corpo));
     assert.equal(coleta.registro.resultado, "resposta_invalida");

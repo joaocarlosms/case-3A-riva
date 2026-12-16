@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
-import { montarPainel } from "../src/containers/painel.ts";
-import type { Expectativa, RespostaFonte } from "../src/domain/tipos.ts";
-import type { Evento } from "../src/services/registro.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
+import { montarPainel } from "../../src/containers/painel.ts";
+import type { Expectativa, RespostaFonte } from "../../src/domain/tipos.ts";
+import type { Evento } from "../../src/services/registro.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 // Todos os dados deste arquivo foram criados por nós.
 const CDI: Expectativa = { indicador: "cdi", referencia: "2026-06-11", dataColeta: "2026-06-11" };

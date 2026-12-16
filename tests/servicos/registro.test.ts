@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it, type TestContext } from "node:test";
-import { montarPainel } from "../src/containers/painel.ts";
-import { consultarFimDoDia2, consultarOperacaoDoDia2, prepararPainelWeb } from "../src/containers/painel-web.ts";
-import type { Fonte } from "../src/domain/tipos.ts";
-import { fonteExemplos } from "../src/services/fonte-exemplos.ts";
-import { registrarNoLog, type Evento } from "../src/services/registro.ts";
-import { criarRepositorioPglite } from "../src/services/repositorio-pglite.ts";
+import { montarPainel } from "../../src/containers/painel.ts";
+import { consultarFimDoDia2, consultarOperacaoDoDia2, prepararPainelWeb } from "../../src/containers/painel-web.ts";
+import type { Fonte } from "../../src/domain/tipos.ts";
+import { fonteExemplos } from "../../src/services/fonte-exemplos.ts";
+import { registrarNoLog, type Evento } from "../../src/services/registro.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 const contrato = readFileSync(
-  new URL("../specs/003-visoes-comercial-operacao/contracts/registro.md", import.meta.url),
+  new URL("../../specs/003-visoes-comercial-operacao/contracts/registro.md", import.meta.url),
   "utf8",
 );
 const [COLETA_DO_CONTRATO, ALERTA_DO_CONTRATO] = [...contrato.matchAll(/```json\n(.*)\n```/g)].map((m) => m[1]);

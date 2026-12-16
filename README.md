@@ -72,8 +72,8 @@ As duas verificações pedidas no case:
 
 | Verificação | Onde |
 |---|---|
-| O registro repetido não duplica a observação | `tests/coleta.test.ts` e `tests/repositorio.test.ts` |
-| A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario.test.ts` |
+| O registro repetido não duplica a observação | `tests/regras/coleta.test.ts` e `tests/servicos/repositorio.test.ts` |
+| A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario/cenario.test.ts` |
 
 ## Onde encontrar
 
@@ -106,7 +106,7 @@ Baseada em [Arquitetando uma aplicação Next.js](https://vinniciusgomes.medium.
 | `src/domain` | Regras de negócio, sem dependência do Next.js ou do banco |
 | `src/services` | Acesso à API da fonte e ao banco |
 | `scripts` | Comandos de terminal |
-| `tests` | Verificações automatizadas |
+| `tests` | Verificações, por funcionalidade: `regras`, `cenario`, `servicos`, `paginas` e `textos` |
 | `specs` | Especificação, plano e tarefas de cada entrega |
 | `docs` | Decisões e documentos da entrega |
 

@@ -52,7 +52,7 @@ O **diagnóstico** não depende da fonte: a versão publicada processa os exempl
 | Falha | Qualquer resultado | Problema na **versão**: voltar |
 | Passa | Falha | Chamar a fonte com a versão anterior. Se ela também falhar, é a **fonte**: não voltar. Se só a nova falhar, é a **versão**: voltar |
 
-Hoje, `npm run saida` e `tests/cenario.test.ts` já fazem isso localmente. Falta o comando para a versão publicada.
+Hoje, `npm run saida` e `tests/cenario/cenario.test.ts` já fazem isso localmente. Falta o comando para a versão publicada.
 
 ## Quando voltar
 

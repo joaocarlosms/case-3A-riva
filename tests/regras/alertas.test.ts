@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { textoDoAlerta } from "../src/common/utils/texto-alerta.ts";
-import { alertasAbertos } from "../src/domain/alertas.ts";
-import type { MotivoSituacao, Observacao, RegistroColeta, SituacaoSerie } from "../src/domain/tipos.ts";
+import { textoDoAlerta } from "../../src/common/utils/texto-alerta.ts";
+import { alertasAbertos } from "../../src/domain/alertas.ts";
+import type { MotivoSituacao, Observacao, RegistroColeta, SituacaoSerie } from "../../src/domain/tipos.ts";
 
 const CDI_10: Observacao = { indicador: "cdi", referencia: "2026-06-10", valor: 0.04, unidade: "%" };
 const CDI_ESPERADO = { indicador: "cdi", referencia: "2026-06-11", dataColeta: "2026-06-11" } as const;

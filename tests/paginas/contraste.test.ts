@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-const css = readFileSync(new URL("../src/common/styles/globals.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("../../src/common/styles/globals.css", import.meta.url), "utf8");
 const [raiz, ...resto] = css.split("}");
 const cores = Object.fromEntries([...raiz.matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map(([, nome, valor]) => [nome, valor]));
 

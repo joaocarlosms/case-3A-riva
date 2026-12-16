@@ -25,7 +25,7 @@ Nada a fazer: sem dependência ou configuração nova.
 
 ## Phase 2: Foundational
 
-- [X] T001 Escrever tests/contraste.test.ts, que lê as cores de src/common/styles/globals.css e confere os valores de contracts/visual.md e o FR-010; confirmar que falha
+- [X] T001 Escrever tests/paginas/contraste.test.ts, que lê as cores de src/common/styles/globals.css e confere os valores de contracts/visual.md e o FR-010; confirmar que falha
 - [X] T002 Trocar as cores e os estilos gerais em src/common/styles/globals.css: página, navegação, foco, botões e tabela
 
 ---
@@ -36,7 +36,7 @@ Nada a fazer: sem dependência ou configuração nova.
 
 **Independent Test**: abrir as visões do comercial e da operação em 1366 × 768.
 
-- [X] T003 [US1] Acrescentar a tests/operacao.test.ts a etiqueta "ALERTA ABERTO", ausente quando não há alerta, e a tests/servidor.e2e.ts o novo aviso nas duas visões; confirmar que falham
+- [X] T003 [US1] Acrescentar a tests/paginas/operacao.test.ts a etiqueta "ALERTA ABERTO", ausente quando não há alerta, e a tests/paginas/servidor.e2e.ts o novo aviso nas duas visões; confirmar que falham
 - [X] T004 [US1] Alterar src/components/lista-alertas.tsx e os estilos de cartão de série, alerta, série sem dados e consulta indisponível em src/common/styles/globals.css, conforme contracts/visual.md
 - [X] T005 [US1] Trocar o aviso e tirar a navegação de dentro do conteúdo em src/app/page.tsx, src/app/operacao/page.tsx e src/app/demonstracao/page.tsx
 
@@ -50,7 +50,7 @@ Nada a fazer: sem dependência ou configuração nova.
 
 **Independent Test**: percorrer os sete momentos em 1366 × 768.
 
-- [X] T006 [US2] Alterar tests/demonstracao-web.test.ts: resumos, marca de cada momento, trecho tracejado e três marcas de falha, conforme contracts/visual.md; confirmar que falha
+- [X] T006 [US2] Alterar tests/paginas/demonstracao-web.test.ts: resumos, marca de cada momento, trecho tracejado e três marcas de falha, conforme contracts/visual.md; confirmar que falha
 - [X] T007 [US2] Acrescentar o resumo curto a src/common/utils/texto-demonstracao.ts e alterar src/components/linha-do-tempo.tsx e src/components/visao-demonstracao.tsx
 - [X] T008 [US2] Montar as duas colunas em src/common/styles/globals.css, com o aviso antes da linha do tempo em telas estreitas
 
@@ -62,7 +62,7 @@ Nada a fazer: sem dependência ou configuração nova.
 
 **Independent Test**: percorrer os sete momentos e encontrar duas notificações.
 
-- [X] T009 [US4] Acrescentar a tests/demonstracao-web.test.ts os momentos com e sem notificação, o texto "Envio simulado" e o registro igual ao do sistema, e a tests/operacao.test.ts que a visão da operação não tem notificação; confirmar que o primeiro falha
+- [X] T009 [US4] Acrescentar a tests/paginas/demonstracao-web.test.ts os momentos com e sem notificação, o texto "Envio simulado" e o registro igual ao do sistema, e a tests/paginas/operacao.test.ts que a visão da operação não tem notificação; confirmar que o primeiro falha
 - [X] T010 [US4] Implementar src/components/notificacao-simulada.tsx e incluí-la em src/components/visao-demonstracao.tsx, com estilos em src/common/styles/globals.css
 
 ---
@@ -83,8 +83,8 @@ Nada a fazer: sem dependência ou configuração nova.
 - [X] T013 Verificar no Chrome as três páginas: 1366 × 768, 360 px, escala de cinza, série sem dados, consulta indisponível, pedidos de rede e Lighthouse
 - [X] T014 [P] Atualizar README.md e docs/system-design.md com a notificação simulada
 - [X] T015 Executar specs/006-visual-escuro/quickstart.md em uma cópia limpa do repositório
-- [X] T016 [US4] Trocar a notificação por um botão com ícone de sino em src/components/notificacao-simulada.tsx, com teste em tests/demonstracao-web.test.ts (pedido do autor depois de ver a tela)
-- [X] T017 [US4] Mostrar o sino com a mensagem na barra do topo da visão da operação: src/components/notificacoes-no-topo.tsx, src/components/navegacao.tsx e src/app/operacao/page.tsx, com testes em tests/operacao.test.ts e tests/servidor.e2e.ts (pedido do autor)
+- [X] T016 [US4] Trocar a notificação por um botão com ícone de sino em src/components/notificacao-simulada.tsx, com teste em tests/paginas/demonstracao-web.test.ts (pedido do autor depois de ver a tela)
+- [X] T017 [US4] Mostrar o sino com a mensagem na barra do topo da visão da operação: src/components/notificacoes-no-topo.tsx, src/components/navegacao.tsx e src/app/operacao/page.tsx, com testes em tests/paginas/operacao.test.ts e tests/paginas/servidor.e2e.ts (pedido do autor)
 
 ---
 

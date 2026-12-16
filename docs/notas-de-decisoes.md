@@ -1,7 +1,7 @@
 # Notas de decisões (rascunho)
 
 Anotações das discussões sobre o case, para servir de base à documentação final.
-Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`). Faltam a página web, o diagnóstico e a publicação no GCP.
+Implementado até agora: regras de negócio, banco local e saída no terminal (`specs/001-ultimo-valor-confiavel`) e página web (`specs/002-pagina-web`). Faltam o diagnóstico e a publicação no GCP.
 
 ## Regras de negócio
 
@@ -228,6 +228,19 @@ Decidido pelo autor na revisão do código. Com 9 registros certos e 1 errado, a
 Motivo: um erro isolado não deve deixar a equipe sem dados bons, e a regra fica igual à dos conflitos, que bloqueiam só a própria referência.
 
 Custo: se a fonte mudar o contrato só em parte dos itens, continuamos usando o restante. O registro dos rejeitados serve para alguém perceber.
+
+### 16. Página web
+
+Decidido: a página mostra a mesma consulta do terminal, com os mesmos textos, sem rota de API e sem dependência nova.
+
+- **O cenário é processado quando o servidor inicia.** Se fosse na primeira visita, abrir a página causaria uma coleta. No GCP, a coleta será um job separado, e a página lerá o Cloud SQL.
+- **Na falha, nenhum valor aparece.** A pessoa vê uma mensagem, e o detalhe fica no log. Se a falha for na consulta, basta recarregar; se for na inicialização, é preciso reiniciar o servidor.
+- **O código HTTP não indica essa falha.** A página responde 200 mesmo com a consulta indisponível, porque o início dela já foi enviado. O monitoramento no GCP deve usar o log ou uma checagem do conteúdo.
+- **O status é sempre escrito.** A cor só reforça.
+
+Ficaram fora gráficos e histórico: o case tem uma observação válida por série.
+
+Verificado no Chrome: sem rolagem horizontal em 360 px, atraso legível em escala de cinza e Lighthouse com 100 em acessibilidade.
 
 ## Alternativas descartadas
 

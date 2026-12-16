@@ -2,7 +2,7 @@
 
 Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiável de cada série e avisa quando ele está atrasado. Os dados são fictícios, do enunciado do case.
 
-Em construção: a lógica e a saída no terminal estão prontas. Faltam a página web e a publicação no GCP.
+Em construção: a lógica, a saída no terminal e a página web estão prontas. Falta a publicação no GCP.
 
 ## Pré-requisitos
 
@@ -33,7 +33,16 @@ IPCA (mensal)
   Status:     VIGENTE
 ```
 
-Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node. `npm run dev` abre a página web, que ainda é provisória.
+Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node.
+
+### Página web
+
+```bash
+npm run build
+npm start
+```
+
+Abra http://localhost:3000. A página mostra a mesma consulta do terminal. O cenário é processado uma vez, quando o servidor inicia, e cada visita só lê os dados gravados. Para desenvolver, use `npm run dev`.
 
 ## Verificações
 
@@ -41,6 +50,7 @@ Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro d
 npm test
 npm run lint
 npm run typecheck
+npm run build && npm run test:pagina   # abre a página no servidor real
 ```
 
 As duas verificações pedidas no case:
@@ -59,7 +69,7 @@ As duas verificações pedidas no case:
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md) e [`specs/002-pagina-web`](specs/002-pagina-web/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura
@@ -72,6 +82,7 @@ Baseada em [Arquitetando uma aplicação Next.js](https://vinniciusgomes.medium.
 | `src/common/mocks` | Respostas de exemplo da API |
 | `src/common/styles` | Estilos globais |
 | `src/common/utils` | Funções reutilizáveis, como formatação |
+| `src/components` | Componentes da página |
 | `src/configs` | Configurações globais |
 | `src/containers` | Injeção de dependências: liga os serviços às regras |
 | `src/domain` | Regras de negócio, sem dependência do Next.js ou do banco |

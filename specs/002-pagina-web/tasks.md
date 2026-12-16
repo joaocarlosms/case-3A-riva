@@ -77,8 +77,8 @@ description: "Tarefas da entrega: página web do painel"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T016 [P] Atualizar README.md: como abrir a página, `npm run test:pagina`, `src/components` na estrutura e retirada de "provisória"
-- [ ] T017 [P] Atualizar docs/notas-de-decisoes.md com as decisões da página
+- [X] T016 [P] Atualizar README.md: como abrir a página, `npm run test:pagina`, `src/components` na estrutura e retirada de "provisória"
+- [X] T017 [P] Atualizar docs/notas-de-decisoes.md com as decisões da página
 - [ ] T018 Executar specs/002-pagina-web/quickstart.md em uma cópia limpa do repositório
 
 ---

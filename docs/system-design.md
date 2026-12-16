@@ -64,7 +64,8 @@ O status compara a última referência gravada com a esperada, e não a idade do
 |---|---|
 | 503, 429 ou timeout | Tenta de novo |
 | 400 ou 404 | Não repete e alerta: a chamada pode estar errada |
-| 200 fora do contrato | Não grava e alerta |
+| 200 com itens fora do contrato | Grava os válidos, descarta os demais e alerta |
+| 200 sem nenhum item válido | Não grava e alerta |
 
 O intervalo de 30 minutos é uma premissa: como o dado é diário, tentar com mais frequência só aumentaria as chamadas a uma fonte que já está com problema.
 
@@ -92,7 +93,7 @@ A urgência depende do risco de alguém falar com um cliente usando um dado atra
 | A janela do dia terminou sem a referência esperada | E-mail | Verifica a fonte; ainda há uma tentativa antes do expediente |
 | A referência continua faltando após a tentativa da manhã | Chat da equipe, com o responsável marcado | Contata a fonte e avisa a equipe comercial |
 | Conflito: a fonte enviou valores diferentes para a mesma referência | Chat da equipe, na hora | Confere na publicação oficial e decide qual valor vale |
-| 400, 404 ou resposta 200 fora do contrato | Chat da equipe, na hora | Verifica a última versão publicada e se o contrato da fonte mudou |
+| 400, 404 ou resposta 200 com itens fora do contrato | Chat da equipe, na hora | Verifica a última versão publicada e se o contrato da fonte mudou |
 | O coletor terminou com erro | Chat da equipe, na hora | Consulta os logs da execução |
 | A referência que faltava chegou | Mesmo canal do alerta | Nada: o problema está encerrado |
 

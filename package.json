@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "saida": "node scripts/saida-dia-2.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -25,5 +27,6 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "type": "module"
 }

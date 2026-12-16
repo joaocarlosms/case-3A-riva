@@ -1,6 +1,8 @@
 # Painel de indicadores
 
-Painel de CDI e IPCA para uma equipe comercial. Em construção: por enquanto há apenas o setup e a estrutura do projeto.
+Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiável de cada série e avisa quando ele está atrasado. Os dados são fictícios, do enunciado do case.
+
+Em construção: a lógica e a saída no terminal estão prontas. Faltam a página web e a publicação no GCP.
 
 ## Pré-requisitos
 
@@ -13,10 +15,25 @@ A partir da raiz de uma cópia do repositório:
 
 ```bash
 npm ci
-npm run dev
+npm run saida
 ```
 
-O painel abre em http://localhost:3000.
+O comando processa as respostas do anexo e mostra a situação no fim do dia 2:
+
+```text
+CDI (diário)
+  Valor:      0,040%
+  Referência: 10/06/2026
+  Status:     ATRASADO (fonte indisponível em 11/06/2026)
+  Orientação: A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de referência.
+
+IPCA (mensal)
+  Valor:      0,35%
+  Referência: 05/2026
+  Status:     VIGENTE
+```
+
+Não precisa de Docker nem de conta em nuvem: o banco roda em memória, dentro do Node. `npm run dev` abre a página web, que ainda é provisória.
 
 ## Verificações
 
@@ -26,11 +43,14 @@ npm run lint
 npm run typecheck
 ```
 
-Ainda não há testes escritos.
+As duas verificações pedidas no case:
+
+| Verificação | Onde |
+|---|---|
+| O registro repetido não duplica a observação | `tests/coleta.test.ts` e `tests/repositorio.test.ts` |
+| A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario.test.ts` |
 
 ## Onde encontrar
-
-As pastas de código entram no repositório junto com o primeiro arquivo de cada uma, então algumas ainda não existem.
 
 | O quê | Onde |
 |---|---|
@@ -39,6 +59,7 @@ As pastas de código entram no repositório junto com o primeiro arquivo de cada
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e critérios de aceite | [`docs/prd.md`](docs/prd.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 
 ## Estrutura
@@ -51,11 +72,15 @@ Baseada em [Arquitetando uma aplicação Next.js](https://vinniciusgomes.medium.
 | `src/common/mocks` | Respostas de exemplo da API |
 | `src/common/styles` | Estilos globais |
 | `src/common/utils` | Funções reutilizáveis, como formatação |
-| `src/components` | Componentes de interface |
 | `src/configs` | Configurações globais |
 | `src/containers` | Injeção de dependências: liga os serviços às regras |
 | `src/domain` | Regras de negócio, sem dependência do Next.js ou do banco |
 | `src/services` | Acesso à API da fonte e ao banco |
 | `scripts` | Comandos de terminal |
 | `tests` | Verificações automatizadas |
+| `specs` | Especificação, plano e tarefas de cada entrega |
 | `docs` | Decisões e documentos da entrega |
+
+## Como o projeto é desenvolvido
+
+Cada entrega segue o [Spec Kit](https://github.com/github/spec-kit): especificação, plano, tarefas, análise, implementação e convergência. Os princípios do projeto estão em [`.specify/memory/constitution.md`](.specify/memory/constitution.md).

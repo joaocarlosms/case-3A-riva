@@ -65,7 +65,7 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-07 | Definir a referência esperada de cada série no momento da consulta | P2 | Premissa | No fim do dia 2, a esperada é 11/06/2026 para o CDI e 05/2026 para o IPCA. Regras no [system design](system-design.md#quando-cada-série-é-atualizada) |
 | RF-08 | Informar o motivo do atraso junto do status | P2 | Premissa | O CDI no fim do dia 2 aparece como atrasado por fonte indisponível em 11/06/2026 |
 | RF-09 | Mostrar a periodicidade de cada série (CDI diário, IPCA mensal) | P2 | Premissa | A saída identifica as séries como "CDI (diário)" e "IPCA (mensal)" |
-| RF-10 | Validar cada observação: formato da referência por série, valor numérico e unidade `%` | P2 | Premissa | Uma observação fora do formato não é gravada e a coleta fica registrada como erro de contrato |
+| RF-10 | Validar cada observação: formato da referência por série, valor numérico e unidade `%` | P2 | Premissa | Uma observação fora do formato não é gravada, as válidas da mesma resposta são, e a coleta registra quantas foram rejeitadas |
 | RF-11 | Em conflito (referência já gravada com valor ou unidade diferente), manter o valor gravado, registrar o conflito e gerar o evento de alerta | P2 | Premissa | Após receber outro valor para o CDI de 10/06, a saída continua mostrando 0,040% e há um conflito registrado |
 | RF-12 | Se uma resposta trouxer dois valores diferentes para uma referência nova, não gravar nenhum e gerar o evento de alerta | P2 | Premissa | Nenhuma observação é criada para essa referência e o caso fica registrado |
 | RF-13 | Verificação automatizada: o registro repetido não duplica a observação | P1 | Case | Existe um teste para isso, e `npm test` passa |
@@ -116,7 +116,7 @@ A entrega está pronta quando:
 - O "fim do dia 2" é uma consulta feita em 11/06/2026, depois do horário em que o CDI do dia já deveria ter sido publicado.
 - Uma observação é identificada por série e referência. A data da coleta não faz parte dessa identidade.
 - Os casos de conflito não aparecem no case. O tratamento (manter o valor gravado e alertar) é nosso.
-- Um item fora do contrato invalida a resposta inteira, e nada dela é gravado.
+- Um item fora do contrato é descartado sem impedir o uso dos válidos da mesma resposta.
 - A única unidade aceita é `%`, a única que aparece no contrato.
 - A operação existe como segundo usuário. O case cita apenas a equipe comercial.
 

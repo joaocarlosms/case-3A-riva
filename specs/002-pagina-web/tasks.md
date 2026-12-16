@@ -19,7 +19,7 @@ description: "Tarefas da entrega: página web do painel"
 
 ## Phase 1: Setup
 
-- [ ] T001 Criar tests/apoio/tsx.ts, que converte `.tsx` com o TypeScript já instalado, e carregá-lo com `--import` no script `test` de package.json, conforme research.md (item 5); os 54 testes atuais continuam passando
+- [X] T001 Criar tests/apoio/tsx.ts, que converte `.tsx` com o TypeScript já instalado, e carregá-lo com `--import` no script `test` de package.json, conforme research.md (item 5); os 54 testes atuais continuam passando
 
 ---
 
@@ -27,8 +27,8 @@ description: "Tarefas da entrega: página web do painel"
 
 **⚠️ Bloqueia todas as histórias.** A saída de terminal não pode mudar.
 
-- [ ] T002 [P] Mover o processamento de `COLETAS` de scripts/saida-dia-2.ts para uma função em src/containers/painel.ts, usada pelo script; tests/cenario.test.ts continua passando sem alteração
-- [ ] T003 [P] Exportar de src/common/utils/formatacao.ts o nome da série e o texto do status, sem mudar `formatarPainel`, com verificação em tests/formatacao.test.ts
+- [X] T002 [P] Mover o processamento de `COLETAS` de scripts/saida-dia-2.ts para uma função em src/containers/painel.ts, usada pelo script; tests/cenario.test.ts continua passando sem alteração
+- [X] T003 [P] Exportar de src/common/utils/formatacao.ts o nome da série e o texto do status, sem mudar `formatarPainel`, com verificação em tests/formatacao.test.ts
 
 **Checkpoint**: `npm run saida` imprime o mesmo texto de antes.
 

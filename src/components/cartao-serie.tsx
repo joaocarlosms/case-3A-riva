@@ -37,6 +37,9 @@ export function CartaoSerie({ situacao }: { situacao: SituacaoSerie }) {
         )}
       </dl>
       {aviso && <p className="orientacao">{aviso}</p>}
+      {status === "vigente" && (
+        <p className="explicacao">Este é o dado mais recente esperado até agora.</p>
+      )}
     </section>
   );
 }

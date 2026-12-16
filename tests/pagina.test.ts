@@ -58,6 +58,8 @@ describe("página com o cenário do fim do dia 2", () => {
       assert.ok(ipca.includes(campo), `IPCA sem "${campo}": ${ipca}`);
     }
     assert.doesNotMatch(ipca, /Motivo|não chegou/);
+    assert.match(ipca, /Este é o dado mais recente esperado até agora\./);
+    assert.doesNotMatch(cdi, /mais recente esperado/);
   });
 
   it("10 visitas não chamam a fonte de novo nem alteram as observações", async (t) => {

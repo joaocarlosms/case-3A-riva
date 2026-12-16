@@ -13,7 +13,7 @@ const CDI_ESPERADO: Expectativa = { indicador: "cdi", referencia: "2026-06-11", 
 const IPCA_ESPERADO: Expectativa = { indicador: "ipca", referencia: "2026-05", dataColeta: "2026-06-10" };
 
 function coleta(esperada: Expectativa, resultado: RegistroColeta["resultado"], conflitos: Observacao[] = []): RegistroColeta {
-  return { indicador: esperada.indicador, dataColeta: esperada.dataColeta, resultado, conflitos };
+  return { indicador: esperada.indicador, dataColeta: esperada.dataColeta, resultado, conflitos, rejeitados: 0 };
 }
 
 describe("situacaoDaSerie", () => {
@@ -110,5 +110,13 @@ describe("situacaoDaSerie", () => {
     const situacao = situacaoDaSerie(CDI_ESPERADO, [CDI_10_06], coleta(CDI_ESPERADO, "sucesso", conflitos));
 
     assert.equal(situacao.motivo, "referencia_nao_publicada");
+  });
+
+  it("sem a esperada e com itens rejeitados: resposta fora do contrato (dado criado por nós)", () => {
+    const comRejeitados = { ...coleta(CDI_ESPERADO, "sucesso"), rejeitados: 1 };
+    const situacao = situacaoDaSerie(CDI_ESPERADO, [CDI_10_06], comRejeitados);
+
+    assert.equal(situacao.status, "atrasado");
+    assert.equal(situacao.motivo, "resposta_invalida");
   });
 });

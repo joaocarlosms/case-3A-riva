@@ -7,7 +7,7 @@ import type { Observacao, RegistroColeta } from "../src/domain/tipos.ts";
 const cdiDia10: Observacao = { indicador: "cdi", referencia: "2026-06-10", valor: 0.04, unidade: "%" };
 
 function coleta(dataColeta: string, conflitos: Observacao[] = []): RegistroColeta {
-  return { indicador: "cdi", dataColeta, resultado: "sucesso", conflitos };
+  return { indicador: "cdi", dataColeta, resultado: "sucesso", conflitos, rejeitados: 0 };
 }
 
 test("gravar a mesma observação duas vezes mantém uma linha, com o valor como número", async (t) => {
@@ -62,7 +62,7 @@ test("se uma parte da gravação falha, nada fica gravado", async (t) => {
   assert.equal(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), null);
 });
 
-test("os conflitos voltam iguais aos gravados", async (t) => {
+test("os conflitos e os rejeitados voltam iguais aos gravados", async (t) => {
   const repositorio = await criarRepositorioPglite();
   t.after(() => repositorio.encerrar());
 
@@ -72,8 +72,9 @@ test("os conflitos voltam iguais aos gravados", async (t) => {
     { ...cdiDia10, referencia: "2026-06-11", valor: 0.05 },
   ];
 
-  await repositorio.gravarColeta(coleta("2026-06-11", conflitos), []);
+  const registro = { ...coleta("2026-06-11", conflitos), rejeitados: 3 };
+  await repositorio.gravarColeta(registro, []);
 
-  assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), coleta("2026-06-11", conflitos));
+  assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), registro);
   assert.deepEqual(await repositorio.listarObservacoes("cdi"), []);
 });

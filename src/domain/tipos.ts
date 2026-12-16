@@ -28,6 +28,8 @@ export interface RegistroColeta {
   resultado: ResultadoColeta;
   /** Observações recebidas que divergem e não foram gravadas. */
   conflitos: Observacao[];
+  /** Quantos itens da resposta foram descartados por fugir do contrato. */
+  rejeitados: number;
 }
 
 /** Referência que já deveria estar gravada e a data da coleta em que ela era prevista. */

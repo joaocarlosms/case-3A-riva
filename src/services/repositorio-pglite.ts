@@ -17,6 +17,7 @@ const TABELAS = `
     data_coleta text NOT NULL,
     resultado text NOT NULL,
     conflitos jsonb NOT NULL,
+    rejeitados integer NOT NULL,
     executada_em timestamptz NOT NULL DEFAULT now()
   );
 `;
@@ -41,7 +42,7 @@ export async function criarRepositorioPglite(): Promise<Repositorio> {
 
     async coletaMaisRecente(indicador, dataColeta) {
       const { rows } = await banco.query<RegistroColeta>(
-        `SELECT indicador, data_coleta AS "dataColeta", resultado, conflitos
+        `SELECT indicador, data_coleta AS "dataColeta", resultado, conflitos, rejeitados
            FROM coletas
           WHERE indicador = $1 AND data_coleta = $2
           ORDER BY id DESC
@@ -54,9 +55,15 @@ export async function criarRepositorioPglite(): Promise<Repositorio> {
     async gravarColeta(registro, novas) {
       await banco.transaction(async (transacao) => {
         await transacao.query(
-          `INSERT INTO coletas (indicador, data_coleta, resultado, conflitos)
-           VALUES ($1, $2, $3, $4)`,
-          [registro.indicador, registro.dataColeta, registro.resultado, JSON.stringify(registro.conflitos)],
+          `INSERT INTO coletas (indicador, data_coleta, resultado, conflitos, rejeitados)
+           VALUES ($1, $2, $3, $4, $5)`,
+          [
+            registro.indicador,
+            registro.dataColeta,
+            registro.resultado,
+            JSON.stringify(registro.conflitos),
+            registro.rejeitados,
+          ],
         );
         for (const observacao of novas) {
           // Uma observação já gravada nunca é alterada.

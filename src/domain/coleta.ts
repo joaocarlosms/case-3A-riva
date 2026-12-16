@@ -22,24 +22,27 @@ export function processarColeta(
   dataColeta: string,
   resposta: RespostaFonte,
 ): ColetaProcessada {
-  const encerrar = (resultado: ResultadoColeta): ColetaProcessada => ({
-    registro: { indicador, dataColeta, resultado, conflitos: [] },
+  const resultadoVazio = (resultado: ResultadoColeta): ColetaProcessada => ({
+    registro: { indicador, dataColeta, resultado, conflitos: [], rejeitados: 0 },
     novas: [],
     repetidas: [],
   });
 
-  if (resposta.statusHttp !== 200) return encerrar(classificarErro(resposta.statusHttp));
-  if (!Array.isArray(resposta.corpo)) return encerrar("resposta_invalida");
+  if (resposta.statusHttp !== 200) return resultadoVazio(classificarErro(resposta.statusHttp));
+  if (!Array.isArray(resposta.corpo)) return resultadoVazio("resposta_invalida");
 
   const recebidas: Observacao[] = [];
   for (const item of resposta.corpo) {
     const observacao = validarObservacao(indicador, dataColeta, item);
-    // Um item fora do contrato invalida a resposta inteira.
-    if (!observacao) return encerrar("resposta_invalida");
-    recebidas.push(observacao);
+    if (observacao) recebidas.push(observacao);
   }
 
-  const coleta = encerrar("sucesso");
+  // Os itens fora do contrato são descartados e contados; os válidos são aproveitados.
+  const rejeitados = resposta.corpo.length - recebidas.length;
+  const nenhumValido = rejeitados > 0 && recebidas.length === 0;
+  const coleta = resultadoVazio(nenhumValido ? "resposta_invalida" : "sucesso");
+  coleta.registro.rejeitados = rejeitados;
+
   for (const [referencia, daReferencia] of Map.groupBy(recebidas, (o) => o.referencia)) {
     const gravada = gravadas.find(
       (o) => o.indicador === indicador && o.referencia === referencia,

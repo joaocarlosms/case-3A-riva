@@ -52,6 +52,7 @@ describe("classificação do código HTTP", () => {
       dataColeta: DIA_2,
       resultado: "fonte_indisponivel",
       conflitos: [],
+      rejeitados: 0,
     });
     assert.deepEqual(coleta.novas, []);
     assert.deepEqual(coleta.repetidas, []);
@@ -113,24 +114,52 @@ describe("US3: não exibir dado duvidoso", () => {
     assert.equal(coleta.registro.conflitos.length, 2);
   });
 
-  test("um item fora do contrato invalida a resposta inteira", () => {
-    const valido = { referencia: DIA_1, valor: 0.04, unidade: "%" };
-    const invalidos = [
-      { referencia: "2026-06", valor: 0.04, unidade: "%" },
-      { referencia: "2026-02-30", valor: 0.04, unidade: "%" },
-      { referencia: DIA_2, valor: 0.04, unidade: "%" }, // posterior à coleta
-      { referencia: DIA_1, valor: "0.04", unidade: "%" },
-      { referencia: DIA_1, valor: 0.04, unidade: "bps" },
-    ];
+  // Todos fora do contrato, por motivos diferentes.
+  const INVALIDOS = [
+    { referencia: "2026-06", valor: 0.04, unidade: "%" },
+    { referencia: "2026-02-30", valor: 0.04, unidade: "%" },
+    { referencia: DIA_2, valor: 0.04, unidade: "%" }, // posterior à coleta
+    { referencia: DIA_1, valor: "0.04", unidade: "%" },
+    { referencia: DIA_1, valor: 0.04, unidade: "bps" },
+  ];
 
-    for (const invalido of invalidos) {
-      const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos([valido, invalido]));
+  test("9 itens válidos e 1 com unidade errada: os 9 são aproveitados e 1 é rejeitado", () => {
+    const validos = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((dia) => ({
+      referencia: `2026-06-0${dia}`,
+      valor: 0.04,
+      unidade: "%",
+    }));
+    const corpo = [...validos, { referencia: DIA_1, valor: 0.04, unidade: "bps" }];
+    const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos(corpo));
 
-      assert.equal(coleta.registro.resultado, "resposta_invalida", JSON.stringify(invalido));
-      assert.deepEqual(coleta.novas, []);
-      assert.deepEqual(coleta.repetidas, []);
-      assert.deepEqual(coleta.registro.conflitos, []);
+    assert.equal(coleta.registro.resultado, "sucesso");
+    assert.equal(coleta.registro.rejeitados, 1);
+    assert.deepEqual(coleta.novas, validos.map((item) => ({ indicador: "cdi", ...item })));
+  });
+
+  test("cada tipo de item inválido é descartado sem afetar o válido", () => {
+    for (const invalido of INVALIDOS) {
+      const valido = { referencia: DIA_1, valor: 0.04, unidade: "%" };
+      const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos([invalido, valido]));
+
+      assert.deepEqual(coleta.novas, [CDI_DIA_1], JSON.stringify(invalido));
+      assert.equal(coleta.registro.rejeitados, 1);
     }
+  });
+
+  test("sem nenhum item válido, a resposta é inválida e nada é gravado", () => {
+    const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos(INVALIDOS));
+
+    assert.equal(coleta.registro.resultado, "resposta_invalida");
+    assert.equal(coleta.registro.rejeitados, INVALIDOS.length);
+    assert.deepEqual(coleta.novas, []);
+  });
+
+  test("lista vazia é sucesso sem observações", () => {
+    const coleta = processarColeta([], "cdi", DIA_1, criadaPorNos([]));
+
+    assert.equal(coleta.registro.resultado, "sucesso");
+    assert.deepEqual(coleta.novas, []);
   });
 
   test("resposta muito grande não interrompe a coleta", () => {

@@ -40,5 +40,7 @@ function motivoDoAtraso(esperada: Expectativa, coleta: RegistroColeta | null): M
   if (coleta.resultado !== "sucesso") return coleta.resultado;
   // Conflito em outra referência não explica a falta da esperada.
   if (coleta.conflitos.some((o) => o.referencia === esperada.referencia)) return "conflito_de_valores";
+  // A esperada pode estar entre os itens descartados.
+  if (coleta.rejeitados > 0) return "resposta_invalida";
   return "referencia_nao_publicada";
 }

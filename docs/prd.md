@@ -85,6 +85,7 @@ Prioridade: **P1** é necessário para cumprir o case. **P2** é premissa nossa 
 | RF-24 | Endereço de saúde do painel, para o monitoramento e o deploy | P3 | Extra | Responde 200 se os dados gravados podem ser lidos, mesmo com série atrasada, e 503 se não podem |
 | RF-25 | Alertar a falha persistente na terceira execução seguida com falha, com demonstração em um comando separado | P3 | Extra | O comando mostra 6 execuções simuladas e 2 alertas, um de falha persistente e um de conflito, com os dados identificados como criados por nós |
 | RF-26 | Página de demonstração, separada das visões do case, que percorre a falha persistente e mostra o que o comercial e a operação veem em cada momento | P3 | Extra | Os 7 momentos seguem o roteiro do comando de terminal, com os dados identificados como criados por nós, e as visões do case não mudam |
+| RF-27 | Visual escuro nas três páginas, com etiqueta de situação, valor em destaque e linha do tempo vertical na demonstração | P3 | Extra | Mesmos valores, alertas e coletas de antes; sem erros de acessibilidade; os sete momentos cabem em 1366 × 768 |
 
 ## Requisitos não funcionais
 

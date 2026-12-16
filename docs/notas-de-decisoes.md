@@ -146,6 +146,33 @@ Proposto, a confirmar:
 
 Decidido: alertar a operação em falha persistente e conflito. O detalhamento está em `system-design.md`. No GCP, a proposta é log estruturado do coletor, Cloud Monitoring e e-mail.
 
+- Urgência definida pelo impacto: e-mail no fim da janela e chat da equipe se o dado ainda faltar antes do expediente.
+- Tentativa extra de manhã (proposta: 7h), para recuperar o dado antes do uso.
+- Escopo: falha persistente e conflito por e-mail. Chat, aviso de normalização e alerta por ausência ficam como evolução.
+
+### 11. Execução serverless com Cloud Run
+
+Proposta: painel no Cloud Run (serviço) e coletor no Cloud Run Jobs, iniciado pelo Cloud Scheduler. O Cloud SQL não é serverless: fica ligado e cobra mesmo parado.
+
+Comparação com uma aplicação única em Next.js, em um servidor sempre ligado, com o cron no mesmo processo:
+
+| | Só Next.js, sempre ligado | Serverless |
+|---|---|---|
+| Simplicidade | Melhor: uma peça só | Mais peças: serviço, job, agendador e permissões |
+| Primeiro acesso | Sempre rápido | Pode demorar após um tempo sem uso |
+| Custo de execução | Fixo, mesmo sem uso | Perto de zero com pouco uso (confirmar na calculadora) |
+| Manutenção | Sistema, atualizações e reinícios por nossa conta | Por conta do provedor |
+| Falha isolada | Um erro no coletor pode derrubar o painel | Coletor e painel falham separados |
+| Mais de uma cópia | O cron roda repetido | O agendador inicia o job, fora do painel |
+| Rollback | Processo próprio | Por revisão do Cloud Run |
+| Dependência do provedor | Menor | Maior no agendador, nas permissões e nos alertas |
+
+Motivo: o uso é esporádico, e separar coletor e painel evita que um problema na coleta afete a consulta.
+
+Quando reconsiderar: tráfego constante, necessidade de resposta sempre imediata ou equipe que já mantém servidores próprios.
+
+Cloud Run functions (equivalente ao Lambda) foi descartado: o Next.js é uma aplicação completa, e usar contêineres nos dois mantém um único processo de deploy.
+
 ## Alternativas descartadas
 
 | Alternativa | Por que não agora | Quando reconsiderar |

@@ -56,8 +56,9 @@ O status compara a última referência gravada com a esperada, e não a idade do
 
 1. **Na mesma execução:** até 3 tentativas com espera crescente, para instabilidades rápidas.
 2. **Nas execuções seguintes:** o agendador inicia o coletor a cada 30 minutos dentro da janela do dia. Se não falta nada, ele encerra sem chamar a fonte.
-3. **Fim da janela:** se a referência não chegou, a última execução do dia gera um alerta.
-4. **Quando a fonte volta:** o coletor busca todas as referências que faltam, não só a do dia.
+3. **Fim da janela:** se a referência não chegou, a última execução do dia gera um alerta por e-mail.
+4. **Na manhã seguinte:** uma tentativa extra antes do expediente (por exemplo, às 7h). Se a fonte voltou durante a noite, o painel já abre atualizado; se não, o alerta sobe de urgência.
+5. **Quando a fonte volta:** o coletor busca todas as referências que faltam, não só a do dia.
 
 | Resposta | Ação |
 |---|---|
@@ -72,34 +73,62 @@ O intervalo de 30 minutos é uma premissa: como o dado é diário, tentar com ma
 São dois públicos, com necessidades diferentes:
 
 - **Equipe comercial:** vê o aviso no painel, com a referência e o motivo do atraso. Não recebe alerta.
-- **Operação:** recebe um e-mail quando alguém precisa agir.
+- **Operação:** recebe um alerta quando alguém precisa agir.
 
-| Alerta | Quando dispara | O que a operação faz |
+### Regras para o alerta não ser ignorado
+
+1. **Só alerta o que exige ação.** Um 503 isolado fica apenas registrado, porque a próxima tentativa costuma resolver.
+2. **Um aviso por problema,** e não um a cada tentativa.
+3. **Cada alerta tem um responsável definido.**
+4. **A mensagem traz o impacto e o próximo passo,** com link para os logs.
+5. **A normalização também é avisada,** para ninguém investigar o que já foi resolvido.
+
+### Quando e por onde avisar
+
+A urgência depende do risco de alguém falar com um cliente usando um dado atrasado ou incorreto.
+
+| Situação | Canal | O que a operação faz |
 |---|---|---|
-| Falha persistente | A janela do dia terminou e a referência esperada não chegou | Verifica a situação da fonte; a coleta é retomada sozinha na próxima janela |
-| Conflito | A fonte enviou outro valor para uma referência já gravada, ou dois valores para a mesma referência | Confere na publicação oficial e decide qual valor vale |
-| Chamada ou contrato | 400, 404 ou resposta 200 fora do contrato | Verifica a última versão publicada e se o contrato da fonte mudou |
-| Coletor com erro | A execução terminou sem concluir o trabalho | Consulta os logs da execução |
+| A janela do dia terminou sem a referência esperada | E-mail | Verifica a fonte; ainda há uma tentativa antes do expediente |
+| A referência continua faltando após a tentativa da manhã | Chat da equipe, com o responsável marcado | Contata a fonte e avisa a equipe comercial |
+| Conflito: a fonte enviou valores diferentes para a mesma referência | Chat da equipe, na hora | Confere na publicação oficial e decide qual valor vale |
+| 400, 404 ou resposta 200 fora do contrato | Chat da equipe, na hora | Verifica a última versão publicada e se o contrato da fonte mudou |
+| O coletor terminou com erro | Chat da equipe, na hora | Consulta os logs da execução |
+| A referência que faltava chegou | Mesmo canal do alerta | Nada: o problema está encerrado |
 
-Um 503 isolado **não** gera alerta, só registro: a próxima tentativa costuma resolver, e avisos demais fazem a equipe ignorar os importantes.
+O chat é o que a equipe já usa no dia a dia. Um canal novo seria mais um lugar para ninguém olhar.
 
-**Como funciona:** o coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento limita a repetição, para que o mesmo problema não gere um e-mail a cada 30 minutos.
-
-Exemplo de falha persistente:
+Exemplo de alerta na manhã seguinte:
 
 ```text
-[Indicadores] CDI de 11/06/2026 não foi recebido
+[Indicadores] CDI de 11/06/2026 ainda não foi recebido
+Impacto: o painel mostra 0,040%, ref. 10/06/2026, como atrasado
 Motivo: fonte indisponível (503)
-Painel: mostra 0,040%, ref. 10/06/2026, como atrasado
-Ação: verificar a fonte. A próxima janela tenta de novo.
+Ação: contatar a fonte e avisar a equipe comercial
+Responsável: plantão de dados
+Logs: <link>
 ```
 
-**Como um conflito é resolvido:** o valor gravado continua no painel até alguém decidir. Se o novo for o correto, a correção é manual e fica registrada com o valor anterior, o motivo e o responsável.
+### Como é enviado
 
-**Limites conhecidos:**
+O coletor escreve um log estruturado com o tipo do evento, e o serviço de monitoramento transforma esse log em e-mail ou mensagem no chat. Assim, o coletor não precisa saber quem recebe nem por qual canal. O monitoramento também limita a repetição.
+
+Cada alerta é disparado de propósito em homologação antes de ir para produção, porque um alerta nunca testado não é confiável.
+
+### Como um conflito é resolvido
+
+O valor gravado continua no painel até alguém decidir. Se o novo for o correto, a correção é manual e fica registrada com o valor anterior, o motivo e o responsável.
+
+### Escopo
+
+| Neste projeto | Documentado como evolução |
+|---|---|
+| Falha persistente e conflito, por e-mail, quando houver ambiente no GCP | Chat, aviso de normalização e alerta por ausência de execução |
+
+### Limites conhecidos
 
 - O coletor só busca o que falta, então uma revisão só é percebida se a fonte reenviar uma referência já gravada.
-- Se o agendador parar, nenhuma execução existe para gerar alerta. O painel ainda mostra o atraso, com o motivo "coleta não executada".
+- Se o agendador parar, nenhuma execução existe para gerar alerta. O painel ainda mostra o atraso, com o motivo "coleta não executada". A evolução é alertar pela ausência de uma execução concluída, considerando fins de semana e feriados.
 
 ## O cenário do case
 

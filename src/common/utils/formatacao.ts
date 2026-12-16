@@ -1,8 +1,8 @@
-import type { Indicador, MotivoSituacao, Observacao, SituacaoSerie } from "../../domain/tipos.ts";
+import type { Indicador, MotivoSituacao, Observacao, SituacaoSerie, StatusSerie } from "../../domain/tipos.ts";
 
 const NOMES: Record<Indicador, string> = { cdi: "CDI (diário)", ipca: "IPCA (mensal)" };
 const CASAS_DECIMAIS: Record<Indicador, number> = { cdi: 3, ipca: 2 };
-const STATUS = { vigente: "VIGENTE", atrasado: "ATRASADO", sem_dados: "SEM DADOS" };
+const STATUS: Record<StatusSerie, string> = { vigente: "VIGENTE", atrasado: "ATRASADO", sem_dados: "SEM DADOS" };
 
 const TEXTOS_DO_MOTIVO: Record<MotivoSituacao, string> = {
   fonte_indisponivel: "fonte indisponível em {data}",
@@ -16,6 +16,15 @@ const TEXTOS_DO_MOTIVO: Record<MotivoSituacao, string> = {
 /** AAAA-MM-DD vira DD/MM/AAAA e AAAA-MM vira MM/AAAA, sem `Date`, para não mudar o dia por fuso. */
 export function formatarData(texto: string): string {
   return texto.split("-").reverse().join("/");
+}
+
+/** Nome com a periodicidade, como "CDI (diário)". */
+export function nomeDaSerie(indicador: Indicador): string {
+  return NOMES[indicador];
+}
+
+export function formatarStatus(status: StatusSerie): string {
+  return STATUS[status];
 }
 
 export function formatarValor(ultima: Observacao | null): string {
@@ -50,11 +59,11 @@ export function formatarPainel(data: string, situacoes: SituacaoSerie[]): string
 }
 
 function formatarSerie(situacao: SituacaoSerie): string {
-  let status = STATUS[situacao.status];
+  let status = formatarStatus(situacao.status);
   if (situacao.motivo) status += ` (${formatarMotivo(situacao.motivo, situacao.esperada.dataColeta)})`;
 
   const linhas = [
-    NOMES[situacao.indicador],
+    nomeDaSerie(situacao.indicador),
     `  Valor:      ${formatarValor(situacao.ultima)}`,
     `  Referência: ${formatarReferencia(situacao.ultima)}`,
     `  Status:     ${status}`,

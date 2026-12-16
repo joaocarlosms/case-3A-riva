@@ -7,7 +7,9 @@ import {
   formatarMotivo,
   formatarPainel,
   formatarReferencia,
+  formatarStatus,
   formatarValor,
+  nomeDaSerie,
   orientacao,
 } from "../src/common/utils/formatacao.ts";
 import { FIM_DO_DIA_2 } from "../src/configs/cenario.ts";
@@ -94,4 +96,13 @@ describe("formatacao", () => {
 
     assert.equal(serie, SEM_DADOS_CONTRATO);
   });
+});
+
+it("nome da série e status têm o mesmo texto no terminal e na página", () => {
+  assert.equal(nomeDaSerie("cdi"), "CDI (diário)");
+  assert.equal(nomeDaSerie("ipca"), "IPCA (mensal)");
+  assert.deepEqual(
+    (["vigente", "atrasado", "sem_dados"] as const).map(formatarStatus),
+    ["VIGENTE", "ATRASADO", "SEM DADOS"],
+  );
 });

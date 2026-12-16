@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test \"tests/**/*.test.ts\"",
+    "test": "node --import ./tests/apoio/tsx.ts --test \"tests/**/*.test.ts\"",
+    "test:pagina": "node --test tests/servidor.e2e.ts",
     "typecheck": "tsc --noEmit",
     "saida": "node scripts/saida-dia-2.ts"
   },

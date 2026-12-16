@@ -34,6 +34,7 @@ Chave única: `(indicador, referencia)`. `dataColeta` fica no registro da coleta
 | Chave existe, valor ou unidade diferente | Mantém o atual e registra o conflito |
 
 Motivo: cobre a repetição na mesma resposta e permite repetir qualquer coleta sem duplicar.
+Se a mesma resposta trouxer dois valores para uma referência nova, nenhum é gravado.
 O conflito de valores não é coberto pelo enunciado; esse tratamento é uma premissa nossa.
 
 ### 2. Painel lê apenas do banco
@@ -128,6 +129,22 @@ Ainda não implementada, exceto o CI do código. As validações rodam antes do 
 - O Terraform cuida da infraestrutura (Cloud Run, Scheduler, Cloud SQL, permissões); a publicação de cada versão do painel é um passo separado.
 - `validate` confere se a configuração é coerente, não se ela funciona no GCP.
 - Um `plan` pode passar e ainda propor apagar um recurso, por isso a leitura humana antes da produção.
+
+### 9. Publicação real no GCP
+
+Decidido: além da execução local, publicar em um ambiente validado no GCP. É um extra; o case exige só a execução local.
+
+Proposto, a confirmar:
+
+- Banco local com PGlite (Postgres embutido, sem Docker) e Cloud SQL no GCP, para usar o mesmo SQL nos dois. Substitui a proposta de SQLite.
+- Fonte simulada publicada como um serviço pequeno, com as respostas do anexo, porque a API do case não existe.
+- Datas do cenário fixas (10 e 11/06/2026), com aviso de dados fictícios na tela.
+- Um projeto no GCP e uma instância de banco, com bases separadas para homologação e produção, para reduzir custo.
+- GitHub Actions acessa o GCP por Workload Identity Federation, sem chave salva no repositório.
+
+### 10. Alertas
+
+Decidido: alertar a operação em falha persistente e conflito. O detalhamento está em `system-design.md`. No GCP, a proposta é log estruturado do coletor, Cloud Monitoring e e-mail.
 
 ## Alternativas descartadas
 

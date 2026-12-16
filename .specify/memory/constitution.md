@@ -1,50 +1,60 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Painel de Indicadores Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. O dado confiável vem primeiro
+Uma falha da fonte NUNCA apaga nem altera o último valor válido. Todo valor exibido DEVE vir com
+unidade, referência e status. Um dado inválido ou em conflito NÃO PODE ser corrigido nem gravado em
+silêncio.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Motivo**: a equipe comercial usa esses números com clientes. Um valor errado é pior do que um
+valor atrasado e identificado como tal.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. O enunciado é a fonte da verdade
+Todo requisito DEVE indicar a origem: case, premissa nossa ou extra. Em caso de divergência, vale o
+enunciado. Dados criados por nós DEVEM ser identificados e nunca misturados aos exemplos do anexo.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Motivo**: quem avalia precisa separar o que foi pedido do que foi escolha do projeto.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Regras isoladas e testadas
+As regras de negócio NÃO PODEM depender do Next.js, do banco, da rede nem do relógio da máquina: a
+data chega como parâmetro. Cada regra DEVE entrar no repositório junto com o teste que a verifica.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Motivo**: o cenário do case tem datas fixas, e a mesma regra roda localmente e na nuvem.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Coleta e consulta separadas
+A consulta DEVE ler apenas dados gravados e NUNCA chamar a fonte. Repetir qualquer coleta NÃO PODE
+duplicar observações.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Motivo**: a falha da coleta não pode derrubar o painel, e a retomada precisa ser segura.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Proporcionalidade
+Cada dependência, pasta ou serviço novo DEVE resolver um problema presente no PRD. O que for
+descartado fica registrado com o motivo. O autor DEVE conseguir explicar cada escolha.
+
+**Motivo**: são duas séries e uma equipe interna, e o case pede uma organização proporcional.
+
+## Restrições do projeto
+
+- TypeScript com Next.js 16 e Node.js 24.
+- A execução local DEVE funcionar em uma cópia nova do repositório apenas com Node.js e npm, sem
+  credenciais de nuvem.
+- Segredos e endereços de e-mail NÃO PODEM entrar no repositório.
+- Os extras do PRD (P3) só começam com P1 e P2 concluídos.
+
+## Fluxo de trabalho e validação
+
+1. Cada entrega passa por especificação, plano, tarefas, implementação e convergência.
+2. O autor revisa o resultado de cada etapa antes da seguinte.
+3. O trabalho sai da `develop` em uma branch curta e volta por PR.
+4. Lint, tipos, testes e build DEVEM passar antes do merge.
+5. Uma tarefa só é concluída quando o critério de aceite correspondente foi verificado.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Esta constituição prevalece sobre as demais práticas do projeto, mas não sobre o enunciado do case.
+Mudanças são feitas por PR, com o motivo na descrição. A versão segue o padrão semântico: MAJOR para
+remover ou redefinir um princípio, MINOR para acrescentar, PATCH para ajustes de texto. Todo plano
+DEVE verificar a conformidade com os princípios e justificar qualquer exceção.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16

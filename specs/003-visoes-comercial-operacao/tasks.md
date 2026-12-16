@@ -55,9 +55,9 @@ Nada a fazer: sem dependência, configuração ou script novo.
 
 **Independent Test**: abrir `/operacao` no fim do dia 2 e encontrar só o alerta do CDI de 11/06/2026.
 
-- [ ] T007 [US2] Escrever tests/alertas.test.ts com os tipos, os motivos e as regras de não repetição de research.md (item 2), inclusive o alerta que some quando a referência chega; confirmar que falha
-- [ ] T008 [US2] Definir `Alerta` em src/domain/tipos.ts e implementar src/domain/alertas.ts, com `Alerta.tipo`, `Alerta.indicador`, `Alerta.referencia`, `Alerta.situacao`, `Alerta.gravada`, `Alerta.recebidas` e `Alerta.coleta` (data-model.md)
-- [ ] T009 [US2] Implementar src/common/utils/texto-alerta.ts com problema, impacto, motivo e ação, conforme data-model.md e contracts/paginas.md, com os textos verificados em tests/alertas.test.ts
+- [X] T007 [US2] Escrever tests/alertas.test.ts com os tipos, os motivos e as regras de não repetição de research.md (item 2), inclusive o alerta que some quando a referência chega; confirmar que falha
+- [X] T008 [US2] Definir `Alerta` em src/domain/tipos.ts e implementar src/domain/alertas.ts, com `Alerta.tipo`, `Alerta.indicador`, `Alerta.referencia`, `Alerta.situacao`, `Alerta.gravada`, `Alerta.recebidas` e `Alerta.coleta` (data-model.md)
+- [X] T009 [US2] Implementar src/common/utils/texto-alerta.ts com problema, impacto, motivo e ação, conforme data-model.md e contracts/paginas.md, com os textos verificados em tests/alertas.test.ts
 - [ ] T010 [US2] Escrever tests/operacao.test.ts para os alertas: cenário, nenhum problema e consulta com falha, que não pode dizer "nenhum problema"; confirmar que falha
 - [ ] T011 [US2] Implementar src/services/consulta-operacao.ts, a consulta em src/containers/painel-web.ts, src/components/lista-alertas.tsx e src/components/visao-operacao.tsx
 - [ ] T012 [US2] Implementar src/components/navegacao.tsx e src/app/operacao/page.tsx, e incluir a navegação em src/app/page.tsx

@@ -19,6 +19,7 @@ Para cada coleta com lista válida: `novas + repetidas + conflitos + rejeitados`
 | `indicador` | Série |
 | `referencia` | A que falta ou está em conflito; vazia em `erro_de_contrato` |
 | `situacao` | Situação da série, usada no impacto e no motivo |
+| `motivo` | O da situação da série, só em `referencia_ausente` |
 | `gravada` | Observação mantida, só em `conflito`; vazia se nenhuma foi gravada |
 | `recebidas` | Observações divergentes, sem repetição, só em `conflito` |
 | `coleta` | Coleta de origem, só em `erro_de_contrato` |

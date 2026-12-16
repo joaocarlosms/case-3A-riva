@@ -61,6 +61,23 @@ export interface SituacaoSerie {
   motivo: MotivoSituacao | null;
 }
 
+/** Problema que exige ação da operação. Calculado na consulta; não é gravado. */
+export type Alerta = {
+  indicador: Indicador;
+  /** Situação da série no painel, para explicar o impacto. */
+  situacao: SituacaoSerie;
+} & (
+  | { tipo: "referencia_ausente"; referencia: string; motivo: MotivoSituacao }
+  | {
+      tipo: "conflito";
+      referencia: string;
+      /** A observação mantida, ou `null` se nenhum valor foi gravado. */
+      gravada: Observacao | null;
+      recebidas: Observacao[];
+    }
+  | { tipo: "erro_de_contrato"; referencia: null; coleta: RegistroColeta }
+);
+
 export interface Fonte {
   buscar(indicador: Indicador, dataColeta: string): Promise<RespostaFonte>;
 }

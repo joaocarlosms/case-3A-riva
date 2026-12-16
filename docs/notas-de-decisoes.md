@@ -237,6 +237,7 @@ Decidido: a página mostra a mesma consulta do terminal, com os mesmos textos, s
 - **Na falha, nenhum valor aparece.** A pessoa vê uma mensagem, e o detalhe fica no log. Se a falha for na consulta, basta recarregar; se for na inicialização, é preciso reiniciar o servidor.
 - **O código HTTP não indica essa falha.** A página responde 200 mesmo com a consulta indisponível, porque o início dela já foi enviado. O monitoramento no GCP deve usar o log ou uma checagem do conteúdo.
 - **O status é sempre escrito.** A cor só reforça.
+- **"Vigente" foi mantido e explicado.** É o termo do enunciado, mas o autor notou que não é intuitivo. A página acrescenta: "Este é o dado mais recente esperado até agora." "Em dia" se afastaria do texto do case, e "atualizado" poderia parecer que o dado chegou hoje. O terminal não mudou.
 
 Ficaram fora gráficos e histórico: o case tem uma observação válida por série.
 

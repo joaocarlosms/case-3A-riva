@@ -23,7 +23,7 @@ Antes de falar com um cliente, uma pessoa da equipe comercial abre a página e v
 **Acceptance Scenarios**:
 
 1. **Dado** o cenário do fim do dia 2, **Quando** a página é aberta, **Então** o CDI (diário) aparece com 0,040%, referência 10/06/2026, atrasado por fonte indisponível em 11/06/2026, e com a orientação: "A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de referência."
-2. **Dado** o mesmo cenário, **Quando** a página é aberta, **Então** o IPCA (mensal) aparece com 0,35%, referência 05/2026, vigente e sem orientação.
+2. **Dado** o mesmo cenário, **Quando** a página é aberta, **Então** o IPCA (mensal) aparece com 0,35%, referência 05/2026, vigente, com a explicação: "Este é o dado mais recente esperado até agora."
 3. **Dado** o mesmo cenário, **Quando** a página é aberta, **Então** aparecem o aviso de dados fictícios do case e a data da situação, 11/06/2026.
 4. **Dado** que a página está aberta, **Quando** ela é recarregada, **Então** mostra os mesmos dados e nenhuma nova coleta é feita.
 
@@ -71,6 +71,7 @@ Se a consulta falhar ou não houver dado, a página diz isso claramente, em vez 
 
 - **FR-001**: A página DEVE mostrar, para cada série, nome, periodicidade, último valor válido, unidade, referência e status. (RF-15, extra)
 - **FR-002**: Valores, referências, status, motivos e orientações DEVEM ser iguais aos da saída de terminal. (RF-15, extra)
+- **FR-010**: Uma série vigente DEVE trazer, só na página, a explicação "Este é o dado mais recente esperado até agora." (premissa)
 - **FR-003**: A página DEVE mostrar o aviso de que os dados são fictícios e a data da situação. (RF-15, extra)
 - **FR-004**: Abrir ou recarregar a página DEVE apenas consultar os dados gravados, sem chamar a fonte nem gravar. (RNF-02, premissa)
 - **FR-005**: O status DEVE ser identificado por texto, e não apenas por cor. (premissa)

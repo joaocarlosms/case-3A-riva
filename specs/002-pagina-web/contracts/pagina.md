@@ -18,6 +18,7 @@ A atualização de 11/06/2026 não chegou. Ao usar este valor, informe a data de
 IPCA (mensal)                             VIGENTE
 0,35%
 Referência  05/2026
+Este é o dado mais recente esperado até agora.
 ```
 
 ## Série sem dados

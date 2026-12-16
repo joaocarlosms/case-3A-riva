@@ -10,6 +10,7 @@ Nenhuma entidade, tabela ou campo novo. A página recebe `SituacaoSerie[]`, defi
 | Status | `SituacaoSerie.status` | a do terminal |
 | Motivo | `SituacaoSerie.motivo` | `formatarMotivo` |
 | Orientação | `SituacaoSerie` | `orientacao` |
+| Explicação do vigente | `SituacaoSerie.status` | texto fixo, só na página |
 | Data da situação | `FIM_DO_DIA_2.data` | `formatarData` |
 
 ## Estados da página

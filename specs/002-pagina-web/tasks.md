@@ -83,6 +83,15 @@ description: "Tarefas da entrega: página web do painel"
 
 ---
 
+## Phase 7: Explicação do status vigente
+
+**Goal**: deixar claro para a equipe comercial o que "vigente" significa (FR-010, US1/AC2). Pedido do autor na revisão.
+
+- [ ] T019 [US1] Acrescentar a explicação esperada em tests/pagina.test.ts, só para a série vigente, e confirmar que falha
+- [ ] T020 [US1] Mostrar a explicação em src/components/cartao-serie.tsx, com estilo em src/common/styles/globals.css, sem mudar a saída de terminal
+
+---
+
 ## Dependencies & Execution Order
 
 - Phase 1 → Phase 2 → US1 → US2 e US3 → Polish

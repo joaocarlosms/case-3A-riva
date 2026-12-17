@@ -1,6 +1,37 @@
 # Uso de IA
 
-A IA (Claude Code, e Codex na revisão de segurança) participou das regras, dos documentos e do código. O autor aprovou cada etapa antes da próxima.
+A IA participou das regras, dos documentos e do código. O Claude Code foi a ferramenta principal, e o Codex fez a revisão de segurança. O desenvolvimento seguiu o SDD (desenvolvimento guiado por especificação), com o [Spec Kit](https://github.com/github/spec-kit).
+
+## Como o trabalho foi conduzido
+
+Cada uma das seis entregas, em [`specs`](../specs), passou pelas mesmas etapas. O autor aprovou a especificação, o plano e as tarefas antes do código.
+
+| Etapa | O que define |
+|---|---|
+| Especificação | O que fazer e como saber que está certo |
+| Plano | Como fazer |
+| Tarefas | Passos pequenos, com os testes antes do código |
+| Análise | Contradições e lacunas entre os três documentos |
+| Implementação | Código e testes |
+| Convergência | Se o código cumpre o que foi especificado |
+
+## Vários agentes na mesma entrega
+
+Na primeira entrega, as regras eram independentes entre si. Um agente **orquestrador** definiu os tipos e as interfaces, e três agentes trabalharam em paralelo, cada um com arquivos que só ele alterava:
+
+| Agente | Tarefa |
+|---|---|
+| Orquestrador | Preparar a base, revisar, integrar, validar e registrar os commits |
+| A | Validação e identificação de repetidos e conflitos |
+| B | Banco de dados |
+| C | Status de cada série e texto da saída |
+| Codex, só leitura | Revisão de segurança do resultado |
+
+- **Por que funcionou:** as interfaces foram definidas antes, e ninguém editava o mesmo arquivo. Nenhum dos três fazia commit.
+- **O que a revisão encontrou:** uma resposta com 200 mil registros interrompia a coleta. O erro foi corrigido e ganhou um teste.
+- **Quando não dividir:** nas outras cinco entregas, as tarefas eram poucas ou mexiam nos mesmos arquivos. O orquestrador implementou sozinho, porque integrar custaria mais do que o tempo ganho.
+
+A divisão está em [`specs/001-ultimo-valor-confiavel/tasks.md`](../specs/001-ultimo-valor-confiavel/tasks.md), na seção "Execução com agentes".
 
 ## Episódio principal: o alerta que chegava tarde
 

@@ -4,7 +4,9 @@ import { percorrerRoteiro, type Momento } from "./demonstracao.ts";
 const servidor = globalThis as typeof globalThis & { momentosDaDemonstracao?: Momento[] };
 
 /** Roda uma vez, quando o servidor inicia. Uma falha aqui só afeta a página de demonstração. */
-export async function iniciarDemonstracao(percorrer = percorrerRoteiro): Promise<void> {
+export async function iniciarDemonstracao(
+  percorrer: () => Promise<Momento[]> = percorrerRoteiro,
+): Promise<void> {
   servidor.momentosDaDemonstracao = undefined;
   try {
     servidor.momentosDaDemonstracao = await percorrer();

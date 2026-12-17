@@ -1,8 +1,8 @@
 import { AVISO, textoDaExecucao, textoDoInicio } from "../common/utils/texto-demonstracao.ts";
 import { PASSOS, PONTO_DE_PARTIDA } from "../configs/demonstracao.ts";
-import type { Fonte, RespostaFonte, ResultadoExecucao } from "../domain/tipos.ts";
+import type { Fonte, Repositorio, RespostaFonte, ResultadoExecucao } from "../domain/tipos.ts";
 import { fonteExemplos } from "../services/fonte-exemplos.ts";
-import { criarRepositorioPglite } from "../services/repositorio-pglite.ts";
+import { criarRepositorioMemoria } from "../services/repositorio-memoria.ts";
 import { montarPainel } from "./painel.ts";
 
 export interface Momento {
@@ -11,12 +11,14 @@ export interface Momento {
   resultado: ResultadoExecucao;
 }
 
-/** Coletor, regras e banco são os do painel. Só a fonte e os horários são simulados. */
-export async function percorrerRoteiro(): Promise<Momento[]> {
+/** Coletor e regras são os do painel. A fonte, os horários e o armazenamento são simulados. */
+export async function percorrerRoteiro(
+  repositorio: Repositorio = criarRepositorioMemoria(),
+): Promise<Momento[]> {
   const { indicador, dataColeta } = PONTO_DE_PARTIDA;
   const respostaDoAnexo = await fonteExemplos.buscar(indicador, dataColeta);
   const fonte = fonteDoRoteiro([respostaDoAnexo, ...PASSOS.map((passo) => passo.resposta)]);
-  const painel = montarPainel(fonte, await criarRepositorioPglite());
+  const painel = montarPainel(fonte, repositorio);
 
   try {
     const momentos: Momento[] = [{ hora: null, resultado: await painel.executar(PONTO_DE_PARTIDA) }];

@@ -1,0 +1,64 @@
+name: Liberar versão
+
+# Serve para liberar a candidata e para voltar a uma versão anterior, sem montar outra imagem.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Vazio libera a candidata. Para voltar, informe o commit da versão anterior."
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publicacao
+
+jobs:
+  liberar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMMIT: ${{ inputs.commit }}
+      OPCOES: --project ${{ vars.GCP_PROJETO }} --region us-central1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_NUMERO }}/locations/global/workloadIdentityPools/github/providers/case-3a-riva
+          service_account: github-actions@${{ vars.GCP_PROJETO }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Escolher a versão
+        run: |
+          if [ -z "$COMMIT" ]; then
+            versao=$(gcloud run services describe painel $OPCOES --format json |
+              jq --raw-output '.status.traffic[] | select(.tag == "candidata") | .revisionName')
+          else
+            [[ "$COMMIT" =~ ^[0-9a-f]{7,40}$ ]] || { echo "Commit inválido"; exit 1; }
+            # A mais recente daquele commit, se ele foi publicado mais de uma vez.
+            versao=$(gcloud run revisions list --service painel $OPCOES --sort-by "~metadata.creationTimestamp" --format "value(metadata.name)" |
+              grep --max-count 1 "^painel-v${COMMIT::7}-" || true)
+          fi
+          [ -n "$versao" ] || { echo "Versão não encontrada"; exit 1; }
+          echo "VERSAO=$versao" >> "$GITHUB_ENV"
+
+      - name: Conferir antes de liberar
+        run: |
+          gcloud run services update-traffic painel $OPCOES --update-tags "conferencia=$VERSAO" --quiet
+          endereco=$(gcloud run services describe painel $OPCOES --format json |
+            jq --raw-output '.status.traffic[] | select(.tag == "conferencia") | .url')
+          node scripts/verificar-painel.ts "$endereco"
+
+      - name: Direcionar os acessos
+        run: gcloud run services update-traffic painel $OPCOES --to-revisions "$VERSAO=100" --quiet
+
+      - name: Conferir o link
+        run: |
+          endereco=$(gcloud run services describe painel $OPCOES --format "value(status.url)")
+          node scripts/verificar-painel.ts "$endereco"
+          echo "No ar: $VERSAO em $endereco" >> "$GITHUB_STEP_SUMMARY"

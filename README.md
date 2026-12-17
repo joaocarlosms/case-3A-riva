@@ -2,7 +2,9 @@
 
 Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiável de cada série e avisa quando ele está atrasado. Os dados são fictícios, do enunciado do case.
 
-A solução roda localmente, como o case pede. Como extra, também lê de um banco no Cloud SQL. O painel e o coletor ainda não foram publicados no GCP.
+**Painel publicado:** https://painel-jmvxzdfa2a-uc.a.run.app. Se estiver parado, leva alguns segundos para abrir.
+
+A solução roda localmente, como o case pede. Como extra, o painel está no Cloud Run e lê de um banco no Cloud SQL. O coletor ainda não foi publicado: os dados da nuvem foram gravados uma vez.
 
 ## Pré-requisitos
 
@@ -66,6 +68,16 @@ Opcional, e exige uma instância própria no GCP. Sem essa configuração, o pai
 
 A saída no terminal, a demonstração e os testes continuam em memória. `npm run test:banco` confere as permissões e as coletas simultâneas em um Postgres local.
 
+### Publicar no Cloud Run
+
+Opcional. O Docker é usado só aqui, pelo GitHub Actions.
+
+1. `GCP_PROJETO=id-do-projeto bash scripts/preparar-gcp.sh` prepara o GCP, uma vez.
+2. O merge na `develop` publica uma versão candidata, que não recebe acessos.
+3. A ação **Liberar versão**, no GitHub, coloca a candidata no link ou volta para um commit anterior.
+
+Detalhes no [plano de deploy](docs/plano-de-deploy.md).
+
 ## Onde encontrar
 
 | O quê | Onde |
@@ -75,9 +87,9 @@ A saída no terminal, a demonstração e os testes continuam em memória. `npm r
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e situação de cada um | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md), [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md) e [`specs/007-cloud-sql`](specs/007-cloud-sql/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md), [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md), [`specs/007-cloud-sql`](specs/007-cloud-sql/spec.md) e [`specs/008-cloud-run`](specs/008-cloud-run/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
-| Proposta de infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
+| Infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
 | Plano de deploy | [`docs/plano-de-deploy.md`](docs/plano-de-deploy.md) |
 | Registro de uso de IA | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
 

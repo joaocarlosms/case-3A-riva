@@ -1,6 +1,11 @@
-# Proposta de infraestrutura
+# Infraestrutura
 
-**Provedor:** Google Cloud, que a empresa já utiliza. É uma proposta, e a execução local não depende dela. **Já existe** o banco de homologação no Cloud SQL, com os dados fictícios do case. O restante está planejado.
+**Provedor:** Google Cloud, que a empresa já utiliza. A execução local não depende dela.
+
+| Situação | Partes |
+|---|---|
+| **No ar, em homologação** | [Painel](https://painel-jmvxzdfa2a-uc.a.run.app) no Cloud Run, banco no Cloud SQL, senha do painel no Secret Manager e publicação pelo GitHub Actions |
+| **Planejado** | Coletor, agendador, envio do alerta e produção |
 
 ![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
@@ -11,6 +16,7 @@
 | Painel | Cloud Run | Desliga sem uso e guarda as versões anteriores |
 | Coleta | Cloud Run Jobs e Cloud Scheduler | Liga, coleta e desliga, sem afetar o painel |
 | Dados | Cloud SQL (Postgres) | Mesmo SQL da execução local |
+| Imagens | Artifact Registry | Guarda a imagem aprovada, identificada pelo commit |
 | Senhas | Secret Manager | Nada de senha no repositório |
 | Logs e alertas | Cloud Logging e Monitoring | Transformam o log em aviso |
 
@@ -23,10 +29,10 @@ Homologação e produção têm painel, coletor, senhas e **banco próprios**. O
 | Painel | Só ler o banco |
 | Coletor | Ler e incluir; não altera nem apaga observações |
 | Agendador | Só iniciar o coletor |
-| GitHub Actions | Publicar versões, com credencial temporária |
+| GitHub Actions | Publicar versões, com credencial temporária, só a partir da `develop` e da `main` |
 | Operação | Ver logs e iniciar o coletor |
 
-O coletor não tem endereço público, e o banco não aceita conexão direta da internet. O painel seria aberto só porque os dados são fictícios; em uso real, exigiria login da empresa.
+O coletor não tem endereço público, e o banco não aceita conexão direta da internet. O painel é aberto só porque os dados são fictícios; em uso real, exigiria login da empresa.
 
 ## Configurações
 
@@ -57,12 +63,12 @@ A mesma imagem roda em todos os ambientes. Endereços ficam em variáveis do Clo
 | Cloud Run, senhas, imagens e logs | 0, na faixa gratuita |
 
 - **Banco atual:** foi criado com disco de 20 GB, que não pode ser reduzido. Isso soma perto de US$ 2 por mês.
-- **Controle:** aviso de orçamento em US$ 15 e limite de 2 instâncias do painel.
+- **Controle:** o painel tem limite de 2 instâncias e 512 MB. Falta criar o aviso de orçamento, em US$ 15.
 - **Limite:** essa máquina não tem garantia de disponibilidade. Em uso real, o primeiro gasto a mais seria o banco.
 - **A confirmar na calculadora:** IP público do banco, que pode aumentar o total, e preços de São Paulo. A conta usa os valores padrão das páginas, que entendemos ser os de Iowa.
 
 Preços de 16/12/2026, sem impostos: [Cloud SQL](https://cloud.google.com/sql/pricing), [Cloud Run](https://cloud.google.com/run/pricing), [Scheduler](https://cloud.google.com/scheduler/pricing), [Logging](https://cloud.google.com/products/observability/pricing), [Secret Manager](https://cloud.google.com/secret-manager/pricing) e [Artifact Registry](https://cloud.google.com/artifact-registry/pricing).
 
-## O que falta para publicar
+## O que falta
 
-Chamada HTTP à fonte com novas tentativas, comandos do coletor e do diagnóstico, imagem do contêiner e uma fonte simulada. A página de demonstração continuaria só local, porque usa um banco em memória pesado.
+Para a coleta rodar sozinha na nuvem: chamada HTTP à fonte com novas tentativas, comando do coletor, uma fonte simulada e o agendador. Depois, o envio do alerta.

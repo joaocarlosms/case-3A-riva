@@ -1,6 +1,15 @@
 # Plano de deploy em homologação
 
-A versão nova é publicada **sem receber acessos**, verificada e só depois liberada. A anterior fica pronta para voltar. É um plano: só o banco de homologação já existe; o painel e o coletor ainda não foram publicados.
+A versão nova é publicada **sem receber acessos**, verificada e só depois liberada. A anterior fica pronta para voltar.
+
+**O painel já segue este plano**, pelo GitHub Actions. O que trata do coletor, da fonte e do agendador continua planejado.
+
+| Etapa | Como acontece no painel |
+|---|---|
+| Publicar | O merge na `develop` testa, monta a imagem, confere com os exemplos do case e publica a candidata, sem acessos |
+| Verificar | `scripts/verificar-painel.ts` confere valores, referências, status e alerta pelo endereço |
+| Liberar | Ação **Liberar versão**, iniciada pelo autor: confere antes e depois |
+| Voltar | A mesma ação, com o commit da versão anterior |
 
 ## 1. Preparar
 
@@ -52,7 +61,7 @@ O **diagnóstico** não depende da fonte: a versão publicada processa os exempl
 | Falha | Qualquer resultado | Problema na **versão**: voltar |
 | Passa | Falha | Chamar a fonte com a versão anterior. Se ela também falhar, é a **fonte**: não voltar. Se só a nova falhar, é a **versão**: voltar |
 
-Hoje, `npm run saida` e `tests/cenario/cenario.test.ts` já fazem isso localmente. Falta o comando para a versão publicada.
+Para o painel, isso já existe: antes de publicar, o GitHub Actions roda a imagem sem a nuvem e sem a fonte, e compara com o resultado conhecido. Falta o equivalente para o coletor.
 
 ## Quando voltar
 

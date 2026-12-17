@@ -37,6 +37,24 @@ export function tituloDoMomento(hora: string | null, { coleta }: ResultadoExecuc
   return `${formatarData(coleta.dataColeta)} ${hora}: ${formatarResultado(coleta.resultado).toLowerCase()}`;
 }
 
+/** Na linha do tempo: dia e hora do momento. */
+export function quandoFoi(hora: string | null, { coleta }: ResultadoExecucao): string {
+  const dia = diaEMes(coleta.dataColeta);
+  return hora === null ? dia : `${dia} ${hora}`;
+}
+
+/** Na linha do tempo: o momento em poucas palavras. */
+export function resumoDoMomento(hora: string | null, resultado: ResultadoExecucao): string {
+  const { coleta, situacao, falhasSeguidas, novos } = resultado;
+  if (hora === null) return "Resposta do anexo";
+  if (novos.some((alerta) => alerta.tipo === "conflito")) return "Valor divergente: alerta";
+  if (falhasSeguidas > 0) {
+    if (novos.length === 0 && falhasSeguidas >= LIMITE_DE_FALHAS) return "Continua falhando";
+    return `Falha ${falhasSeguidas} de ${LIMITE_DE_FALHAS}${novos.length > 0 ? ": alerta" : ""}`;
+  }
+  return `O ${siglaDaSerie(situacao.indicador)} de ${diaEMes(coleta.dataColeta)} chegou`;
+}
+
 /** Na página: o que a execução mudou. */
 export function fraseDoMomento(hora: string | null, resultado: ResultadoExecucao): string {
   const { situacao, falhasSeguidas, novos, encerrados } = resultado;
@@ -57,6 +75,10 @@ export function fraseDoMomento(hora: string | null, resultado: ResultadoExecucao
       : falhaSemAlertaNovo(falhasSeguidas);
   }
   return encerrados.flatMap(textoDoEncerramento).join(" ");
+}
+
+function diaEMes(data: string): string {
+  return formatarData(data).slice(0, 5);
 }
 
 function falhaSemAlertaNovo(falhas: number): string {

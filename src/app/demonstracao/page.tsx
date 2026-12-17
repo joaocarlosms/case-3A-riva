@@ -16,13 +16,15 @@ interface Props {
 
 export default function PaginaDemonstracao({ searchParams }: Props) {
   return (
-    <main>
+    <>
       <Navegacao atual="Demonstração" />
-      <h1>Demonstração: a fonte fica fora do ar</h1>
-      <Suspense fallback={<p>Consultando os dados...</p>}>
-        <Demonstracao searchParams={searchParams} />
-      </Suspense>
-    </main>
+      <main className="demonstracao">
+        <h1>Demonstração: a fonte fica fora do ar</h1>
+        <Suspense fallback={<p>Consultando os dados...</p>}>
+          <Demonstracao searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

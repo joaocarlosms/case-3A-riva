@@ -6,14 +6,16 @@ import { consultarFimDoDia2 } from "../containers/painel-web.ts";
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Navegacao atual="Comercial" />
-      <h1>Painel de indicadores</h1>
-      <p className="aviso">Dados fictícios do case. Não use com clientes.</p>
-      <Suspense fallback={<p>Consultando os dados...</p>}>
-        <Series />
-      </Suspense>
-    </main>
+      <main>
+        <h1>Painel de indicadores</h1>
+        <p className="aviso">Dados fictícios do case, apenas para demonstração.</p>
+        <Suspense fallback={<p>Consultando os dados...</p>}>
+          <Series />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

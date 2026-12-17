@@ -96,9 +96,9 @@ A demonstração repete isso seis vezes. O servidor web continua processando o c
 
 | O quê | Como |
 |---|---|
-| Contagem, interrupção, uma série por vez e alerta na hora (FR-001, FR-002, FR-004) | `tests/alertas-janela.test.ts` |
-| Um alerta por problema, inclusive no fim da janela, e encerramento (FR-003, FR-005) | `tests/execucao.test.ts` |
-| Saída completa igual ao contrato, 10 vezes (FR-006 a FR-008, SC-001, SC-002, SC-004) | `tests/demonstracao.test.ts` |
+| Contagem, interrupção, uma série por vez e alerta na hora (FR-001, FR-002, FR-004) | `tests/regras/alertas-janela.test.ts` |
+| Um alerta por problema, inclusive no fim da janela, e encerramento (FR-003, FR-005) | `tests/cenario/execucao.test.ts` |
+| Saída completa igual ao contrato, 10 vezes (FR-006 a FR-008, SC-001, SC-002, SC-004) | `tests/cenario/demonstracao.test.ts` |
 | Saída do case, páginas e registros iguais (FR-009, SC-005) | Testes atuais, sem alteração, e `npm run test:pagina` |
 | Tempo e cópia limpa (SC-003) | Conforme [quickstart.md](./quickstart.md) |
 

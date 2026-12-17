@@ -28,8 +28,8 @@ npm test
 
 | Verificação | Arquivo |
 |---|---|
-| O registro repetido não duplica a observação | `tests/coleta.test.ts` e `tests/repositorio.test.ts` |
-| A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario.test.ts` |
+| O registro repetido não duplica a observação | `tests/regras/coleta.test.ts` e `tests/servicos/repositorio.test.ts` |
+| A falha conserva o último CDI com atraso, e o IPCA segue vigente | `tests/cenario/cenario.test.ts` |
 
 ## 3. Qualidade
 

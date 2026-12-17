@@ -1,0 +1,70 @@
+# Plano de deploy em homologação
+
+A versão nova é publicada **sem receber acessos**, verificada e só depois liberada. A anterior fica pronta para voltar. É um plano: nada foi publicado ainda.
+
+## 1. Preparar
+
+- [ ] CI aprovado: lint, tipos, testes e build
+- [ ] Imagem gerada uma vez e identificada pelo commit
+- [ ] Versões atuais do painel e do coletor anotadas
+- [ ] Configurações e senhas criadas; backup do banco feito
+- [ ] Mudanças no banco só acrescentam, para a versão anterior continuar funcionando
+- [ ] Agendador pausado
+
+## 2. Publicar
+
+Nesta ordem: banco, coletor e painel.
+
+```bash
+gcloud run jobs update coletor --image IMAGEM_DO_COMMIT
+gcloud run deploy painel --image IMAGEM_DO_COMMIT --no-traffic --tag candidata
+```
+
+## 3. Verificar
+
+A fonte de homologação devolve as respostas do anexo, então o resultado certo é conhecido:
+
+| Verificação | Resultado esperado |
+|---|---|
+| Diagnóstico da versão | Processa os exemplos corretamente |
+| `/api/saude` | 200 |
+| Coletas de 10/06 e 11/06 | Duas com sucesso e uma com "fonte indisponível" |
+| Repetir a coleta de 10/06 | Nenhuma observação nova |
+| Visão do comercial | CDI 0,040%, 10/06, **atrasado**; IPCA 0,35%, 05/2026, **vigente** |
+| Visão da operação e canal de alerta | Alerta do CDI de 11/06 |
+
+O 503 de 11/06 é **esperado**: mostra que o painel se comporta bem quando a fonte falha.
+
+## 4. Liberar
+
+```bash
+gcloud run services update-traffic painel --to-tags candidata=100
+```
+
+Repetir a checagem de saúde e a da visão do comercial, e acompanhar os logs por 30 minutos.
+
+## Foi a fonte ou a versão?
+
+O **diagnóstico** não depende da fonte: a versão publicada processa os exemplos do anexo em um banco temporário e compara com o resultado conhecido.
+
+| Diagnóstico | Coleta | Conclusão |
+|---|---|---|
+| Falha | Qualquer resultado | Problema na **versão**: voltar |
+| Passa | Falha | Chamar a fonte com a versão anterior. Se ela também falhar, é a **fonte**: não voltar. Se só a nova falhar, é a **versão**: voltar |
+
+Hoje, `npm run saida` e `tests/cenario/cenario.test.ts` já fazem isso localmente. Falta o comando para a versão publicada.
+
+## Quando voltar
+
+| Voltar | Não voltar |
+|---|---|
+| Valor, referência ou status errado | Fonte com 503 e diagnóstico aprovado |
+| Diagnóstico falha ou `/api/saude` responde 503 após publicar | CDI atrasado por falha da fonte |
+| Observação duplicada ou alterada | As duas versões falham igual |
+
+```bash
+gcloud run services update-traffic painel --to-revisions REVISAO_ANTERIOR=100
+gcloud run jobs update coletor --image IMAGEM_ANTERIOR
+```
+
+**Voltar não desfaz o banco.** Um valor errado já gravado é corrigido à mão, com registro do motivo. Uma coluna sem uso só é removida em uma publicação seguinte.

@@ -37,11 +37,11 @@ A equipe comercial consulta CDI e IPCA antes de falar com clientes. A fonte pode
 | RF-13 | Teste: o registro repetido não duplica a observação | P1 | Case | Pronto |
 | RF-14 | Teste: a falha conserva o CDI como atrasado, e o IPCA segue vigente | P1 | Case | Pronto |
 | RF-15 | Página web com a mesma consulta do terminal | P3 | Extra | Pronto |
-| RF-16 | Publicação no GCP, com fonte simulada | P3 | Extra | Em parte: só o banco |
+| RF-16 | Publicação no GCP, com fonte simulada | P3 | Extra | Em parte: painel e banco no ar; faltam o coletor e a fonte simulada |
 | RF-17 | Envio do alerta à operação | P3 | Extra | Planejado |
 | RF-18 | Orientar o comercial quando o dado estiver atrasado | P2 | Premissa | Pronto |
 | RF-19 | Teste: quando a fonte volta, o CDI fica vigente sem duplicar | P2 | Premissa | Pronto |
-| RF-20 | Diagnóstico que compara a versão com o resultado conhecido | P3 | Extra | Planejado |
+| RF-20 | Diagnóstico que compara a versão com o resultado conhecido | P3 | Extra | Em parte: pronto para o painel, falta o coletor |
 | RF-21 | Texto pronto para o cliente, com botão de copiar | P3 | Extra | Pronto |
 | RF-22 | Visão da operação, com alertas e coletas | P3 | Extra | Pronto |
 | RF-23 | Registro em JSON de cada coleta e alerta | P3 | Extra | Pronto |

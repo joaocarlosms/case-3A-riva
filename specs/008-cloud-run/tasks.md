@@ -72,8 +72,8 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 **Independent Test**: janela anônima, em outra rede.
 
 - [X] T011 [US1] Validar em cópia nova, sem configuração: testes, lint, tipos, build, `test:pagina` e saídas iguais
-- [ ] T012 [US1] Com o autor: criar as duas variáveis no GitHub, integrar o PR na `develop` e conferir a candidata
-- [ ] T013 [US1] Com o autor: levar a `develop` para a `main`, liberar a candidata e conferir o link em uma janela anônima
+- [X] T012 [US1] Com o autor: criar as duas variáveis no GitHub, integrar o PR na `develop` e conferir a candidata
+- [X] T013 [US1] Com o autor: levar a `develop` para a `main`, liberar a candidata e conferir o link em uma janela anônima
 - [ ] T014 [US3] Com o autor: publicar uma segunda versão, liberar, voltar para a primeira em menos de 2 minutos e liberar a segunda de novo
 - [ ] T015 [US3] Publicar a imagem já aprovada com o nome do banco errado, sem acessos, confirmar que a liberação a recusa e restaurar a configuração, que a próxima versão herdaria
 

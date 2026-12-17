@@ -4,8 +4,8 @@
 
 | Situação | Partes |
 |---|---|
-| **No ar, em homologação** | [Painel](https://painel-jmvxzdfa2a-uc.a.run.app) no Cloud Run, banco no Cloud SQL, senha do painel no Secret Manager e publicação pelo GitHub Actions |
-| **Planejado** | Coletor, agendador, envio do alerta e produção |
+| **No ar, em homologação** | [Painel](https://painel-jmvxzdfa2a-uc.a.run.app) no Cloud Run, banco no Cloud SQL, coletor, agendador, fonte simulada, senhas no Secret Manager e publicação pelo GitHub Actions |
+| **Planejado** | Envio do alerta, fonte real e produção |
 
 ![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
@@ -51,6 +51,12 @@ A mesma imagem roda em todos os ambientes. Endereços ficam em variáveis do Clo
 
 `/api/saude` testa se o painel lê o banco. Um dado atrasado responde 200, porque o painel está funcionando.
 
+## Coleta agendada
+
+Às 19:00, em dias úteis, o agendador inicia o coletor. Ele chama a fonte por HTTP, com limite de 10 segundos e até 3 tentativas, só para falha de rede, 429 ou 5xx.
+
+Em homologação, cada execução **repete as três coletas do case**, porque a fonte simulada só tem esses dias. O resultado do painel não muda, e nenhuma observação é duplicada. Em 3 execuções de teste, as coletas passaram de 3 para 12, e as observações continuaram 2.
+
 ## Custo inicial
 
 **Cerca de US$ 10 por mês.** O banco é quase todo o gasto, porque cobra mesmo parado.
@@ -71,4 +77,4 @@ Preços de 16/12/2026, sem impostos: [Cloud SQL](https://cloud.google.com/sql/pr
 
 ## O que falta
 
-Para a coleta rodar sozinha na nuvem: chamada HTTP à fonte com novas tentativas, comando do coletor, uma fonte simulada e o agendador. Depois, o envio do alerta.
+Reduzir os papéis da conta do GitHub Actions, hoje mais amplos do que a publicação exige; enviar o alerta à operação; coletar a data do dia em uma fonte real, com calendário de dias úteis; e criar a produção.

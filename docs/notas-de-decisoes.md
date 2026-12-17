@@ -11,7 +11,7 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 5 | Next.js com TypeScript | É o que a empresa usa, segundo informação recebida |
 | 6 | Google Cloud | A empresa já utiliza |
 | 7 | Pastas baseadas em um [artigo sobre Next.js](https://vinniciusgomes.medium.com/arquitetando-uma-aplica%C3%A7%C3%A3o-next-js-4e30f45d69ac), com `domain/` acrescentada | As regras são testadas sem o Next.js |
-| 8 | `develop` para homologação e `main` para produção, com PR e CI | Histórico em etapas e validação antes do merge |
+| 8 | `develop` publica em homologação e `main` guarda a versão aprovada, com PR e CI | Histórico em etapas e validação antes do merge |
 | 9 | PGlite no local e Cloud SQL na nuvem, com as mesmas consultas | Os dois são Postgres, e o local só precisa do Node.js |
 | 10 | Alertar só o que exige ação, uma vez por problema | Alerta demais acaba ignorado |
 | 11 | Cloud Run em vez de servidor sempre ligado | A coleta é curta, e coletor e painel falham separados |
@@ -31,7 +31,7 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 25 | Demonstração em listas na memória, sem o PGlite | O pico cai de 1,1 GB para 82 MB, com os mesmos sete momentos |
 | 26 | A imagem conferida no GitHub Actions é a mesma que vai ao ar | Nada é montado de novo depois da aprovação |
 | 27 | Versão nova entra sem acessos, e o autor libera | Uma versão com erro não chega a quem usa, e voltar é a mesma ação |
-| 28 | GitHub acessa o GCP com credencial temporária | Não há chave para guardar nem para vazar |
+| 28 | GitHub acessa o GCP com credencial temporária | Nenhuma chave fica guardada no GitHub |
 | 29 | A coleta agendada repete as três coletas do case | A fonte só tem esses dias, e a repetição mostra que nada é duplicado |
 | 30 | Falha da fonte não é erro do coletor | Ela fica registrada e aparece no painel; erro é não conseguir gravar |
 

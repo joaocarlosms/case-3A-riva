@@ -31,7 +31,7 @@ description: "Tarefas da entrega: coleta agendada por HTTP"
 
 - [ ] T011 Adiada pelo autor: reduzir os papéis da conta `github-actions` e apagar a chave criada à mão (T016 da 008)
 - [X] T012 Atualizar README.md e docs/ e desenhar o fluxo de publicação em docs/publicacao.excalidraw e docs/publicacao.png, citado em docs/plano-de-deploy.md
-- [ ] T013 Procurar segredos, conferir o código com os documentos e levar para a `main`
+- [X] T013 Procurar segredos, conferir o código com os documentos e levar para a `main`
 
 ## Dependencies
 

@@ -63,7 +63,7 @@ tests/paginas/operacao.test.ts        # muda
 
 ## Contrato HTTP da fonte
 
-`GET /{cdi|ipca}?data=AAAA-MM-DD`
+O do anexo do case: `GET /v1/series/{cdi|ipca}/observacoes?dataColeta=AAAA-MM-DD`
 
 | Pedido | Resposta |
 |---|---|

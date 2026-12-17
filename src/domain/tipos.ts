@@ -100,7 +100,13 @@ export interface Repositorio {
   coletaMaisRecente(indicador: Indicador, dataColeta: string): Promise<RegistroColeta | null>;
   /** Todas as coletas, da mais recente para a mais antiga. */
   listarColetas(): Promise<RegistroColeta[]>;
-  /** Grava o registro da coleta e as observações novas juntos, ou nenhum dos dois. */
-  gravarColeta(registro: RegistroColeta, novas: Observacao[]): Promise<void>;
+  /**
+   * Lê o que está gravado, classifica e grava a coleta e as observações novas juntas, ou nada.
+   * Duas gravações da mesma série nunca se cruzam: a segunda já vê o que a primeira gravou.
+   */
+  gravarColeta(
+    indicador: Indicador,
+    classificar: (gravadas: Observacao[]) => { registro: RegistroColeta; novas: Observacao[] },
+  ): Promise<RegistroColeta>;
   encerrar(): Promise<void>;
 }

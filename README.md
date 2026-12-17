@@ -2,7 +2,7 @@
 
 Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiável de cada série e avisa quando ele está atrasado. Os dados são fictícios, do enunciado do case.
 
-A solução roda localmente, como o case pede. A publicação no GCP está planejada, mas não foi feita.
+A solução roda localmente, como o case pede. Como extra, também lê de um banco no Cloud SQL. O painel e o coletor ainda não foram publicados no GCP.
 
 ## Pré-requisitos
 
@@ -55,6 +55,17 @@ Para conferir algo específico, sem depender da interface:
 
 Com o servidor aberto, `/api/saude` responde 200 se o painel consegue ler os dados e 503 se não consegue. O terminal mostra uma linha JSON para cada coleta e cada alerta.
 
+### Ler do Cloud SQL
+
+Opcional, e exige uma instância própria no GCP. Sem essa configuração, o painel usa o banco em memória.
+
+1. Entre com `gcloud auth application-default login`, em uma conta com o papel Cloud SQL Client.
+2. Copie `.env.example` para `.env.local` e preencha. O Git ignora esse arquivo.
+3. Rode `npm run banco:preparar` uma vez. Ele cria o banco, as tabelas e os acessos, e grava o cenário do case.
+4. Rode `npm run dev`. O terminal mostra "Lendo do Cloud SQL".
+
+A saída no terminal, a demonstração e os testes continuam no banco em memória. `npm run test:banco` confere as permissões e as coletas simultâneas em um Postgres local.
+
 ## Onde encontrar
 
 | O quê | Onde |
@@ -64,7 +75,7 @@ Com o servidor aberto, `/api/saude` responde 200 se o painel consegue ler os dad
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e situação de cada um | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md) e [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md), [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md) e [`specs/007-cloud-sql`](specs/007-cloud-sql/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 | Proposta de infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
 | Plano de deploy | [`docs/plano-de-deploy.md`](docs/plano-de-deploy.md) |

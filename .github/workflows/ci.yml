@@ -42,3 +42,54 @@ jobs:
       - run: npm run test:banco
       - run: npm run build
       - run: npm run test:pagina
+
+  # Só depois do merge na develop e com as verificações aprovadas.
+  publicar:
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && vars.GCP_PROJETO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: publicacao
+    permissions:
+      contents: read
+      id-token: write # credencial temporária do GCP, sem chave guardada
+    env:
+      IMAGEM: us-central1-docker.pkg.dev/${{ vars.GCP_PROJETO }}/painel-indicadores-registry/painel:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Montar a imagem
+        run: docker build --tag "$IMAGEM" .
+
+      # Sem nuvem e sem a fonte: se falhar aqui, o problema é da versão.
+      - name: Conferir a imagem com os exemplos do case
+        run: |
+          docker run --detach --name painel --publish 127.0.0.1:8080:8080 "$IMAGEM"
+          node scripts/verificar-painel.ts http://127.0.0.1:8080 || { docker logs painel; exit 1; }
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_NUMERO }}/locations/global/workloadIdentityPools/github/providers/case-3a-riva
+          service_account: github-actions@${{ vars.GCP_PROJETO }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Enviar ao Artifact Registry
+        run: |
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          docker push --quiet "$IMAGEM"
+
+      - name: Publicar a candidata, sem acessos
+        run: |
+          gcloud run deploy painel --project "${{ vars.GCP_PROJETO }}" --region us-central1 \
+            --image "$IMAGEM" --no-traffic --tag candidata --revision-suffix "v${GITHUB_SHA::7}-${GITHUB_RUN_ATTEMPT}" --quiet
+
+      - name: Conferir a candidata
+        run: |
+          endereco=$(gcloud run services describe painel --project "${{ vars.GCP_PROJETO }}" --region us-central1 --format json |
+            jq --raw-output '.status.traffic[] | select(.tag == "candidata") | .url')
+          node scripts/verificar-painel.ts "$endereco"
+          echo "Candidata conferida: $endereco" >> "$GITHUB_STEP_SUMMARY"

@@ -71,6 +71,12 @@ jobs:
           docker run --detach --name painel --publish 127.0.0.1:8080:8080 "$IMAGEM"
           node scripts/verificar-painel.ts http://127.0.0.1:8080 || { docker logs painel; exit 1; }
 
+      - name: Conferir que o coletor e a fonte simulada abrem na mesma imagem
+        run: |
+          docker run --rm "$IMAGEM" node scripts/coletar.ts 2>&1 | grep "Falta CLOUD_SQL_INSTANCIA"
+          docker run --detach --name fonte --env PORT=8080 --publish 127.0.0.1:8081:8080 "$IMAGEM" node scripts/fonte-simulada.ts
+          curl --silent --fail --retry 5 --retry-connrefused --retry-all-errors "http://127.0.0.1:8081/ipca?data=2026-06-10"
+
       - uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/${{ vars.GCP_NUMERO }}/locations/global/workloadIdentityPools/github/providers/case-3a-riva

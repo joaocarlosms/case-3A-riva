@@ -13,6 +13,9 @@ WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=8080
 COPY --from=montagem --chown=node:node /app/.next/standalone ./
 COPY --from=montagem --chown=node:node /app/.next/static ./.next/static
+# O coletor e a fonte simulada usam a mesma imagem, com outro comando.
+COPY --chown=node:node src ./src
+COPY --chown=node:node scripts ./scripts
 USER node
 EXPOSE 8080
 CMD ["node", "server.js"]

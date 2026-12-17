@@ -20,10 +20,10 @@ async function fonteDeTeste(t: TestContext, responder: (tentativa: number, ...r:
   return { pedidos, endereco, fonte: criarFonteHttp(endereco, { esperasMs: [1, 1], prazoMs: 200 }) };
 }
 
-test("busca a série na data pedida", async (t) => {
+test("chama o endereço do contrato do anexo", async (t) => {
   const { fonte, pedidos } = await fonteDeTeste(t, (_, __, r) => r.end("[]"));
   assert.deepEqual(await fonte.buscar("cdi", "2026-06-10"), { statusHttp: 200, corpo: [] });
-  assert.deepEqual(pedidos, ["/cdi?data=2026-06-10"]);
+  assert.deepEqual(pedidos, ["/v1/series/cdi/observacoes?dataColeta=2026-06-10"]);
 });
 
 for (const status of [503, 429]) {
@@ -71,5 +71,5 @@ test("um corpo maior que 1 MB não é lido até o fim", async (t) => {
 test("não segue redirecionamento para outro endereço", async (t) => {
   const { fonte, pedidos } = await fonteDeTeste(t, (_, __, r) => r.writeHead(302, { location: "/outro" }).end());
   assert.equal((await fonte.buscar("cdi", "2026-06-10")).statusHttp, 302);
-  assert.deepEqual(new Set(pedidos), new Set(["/cdi?data=2026-06-10"]));
+  assert.deepEqual(new Set(pedidos), new Set(["/v1/series/cdi/observacoes?dataColeta=2026-06-10"]));
 });

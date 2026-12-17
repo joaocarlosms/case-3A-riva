@@ -8,7 +8,7 @@
 
 **Input**: User description: "Implementar localmente a identificação de registros repetidos e a saída do fim do dia 2, com os requisitos P1 e P2 do PRD que não dependem da página web nem da nuvem."
 
-**Origem**: [PRD](../../docs/prd.md), requisitos RF-01 a RF-14, RF-18 e RF-19.
+**Origem**: [PRD](../../docs/prd/README.md), requisitos RF-01 a RF-14, RF-18 e RF-19.
 
 ## User Scenarios & Testing *(mandatory)*
 

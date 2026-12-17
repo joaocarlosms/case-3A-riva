@@ -8,7 +8,7 @@
 
 **Input**: User description: "Página web que mostra a mesma consulta da saída de terminal no fim do dia 2, com aviso de dados fictícios, legível no celular e sem depender só da cor."
 
-**Origem**: [PRD](../../docs/prd.md), requisito RF-15 (extra, P3). Nenhum requisito exigido pelo case depende desta entrega. As regras de status, motivo e orientação são as da [especificação 001](../001-ultimo-valor-confiavel/spec.md) e não mudam aqui.
+**Origem**: [PRD](../../docs/prd/README.md), requisito RF-15 (extra, P3). Nenhum requisito exigido pelo case depende desta entrega. As regras de status, motivo e orientação são as da [especificação 001](../001-ultimo-valor-confiavel/spec.md) e não mudam aqui.
 
 ## User Scenarios & Testing *(mandatory)*
 

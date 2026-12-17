@@ -4,7 +4,7 @@ A IA participou das regras, dos documentos e do código. O Claude Code foi a fer
 
 ## Como o trabalho foi conduzido
 
-Cada uma das nove entregas, em [`specs`](../specs), passou pelas mesmas etapas. O autor aprovou a especificação, o plano e as tarefas antes do código.
+Cada uma das nove entregas, em [`specs`](../../specs), passou pelas mesmas etapas. O autor aprovou a especificação, o plano e as tarefas antes do código.
 
 | Etapa | O que define |
 |---|---|
@@ -31,7 +31,7 @@ Na primeira entrega, as regras eram independentes entre si. Um agente **orquestr
 - **O que a revisão encontrou:** uma resposta com 200 mil registros interrompia a coleta. O erro foi corrigido e ganhou um teste.
 - **Quando não dividir:** nas outras oito entregas, as tarefas eram poucas ou mexiam nos mesmos arquivos. O orquestrador implementou sozinho, porque integrar custaria mais do que o tempo ganho.
 
-A divisão está em [`specs/001-ultimo-valor-confiavel/tasks.md`](../specs/001-ultimo-valor-confiavel/tasks.md), na seção "Execução com agentes".
+A divisão está em [`specs/001-ultimo-valor-confiavel/tasks.md`](../../specs/001-ultimo-valor-confiavel/tasks.md), na seção "Execução com agentes".
 
 ## Episódio principal: o alerta que chegava tarde
 

@@ -8,14 +8,14 @@ interface Opcoes {
   esperasMs?: number[];
 }
 
-/** Chama a API da fonte. Só repete o que pode se resolver sozinho: rede, 429 e 5xx. */
+/** Chama a API da fonte, no contrato do anexo. Só repete o que pode se resolver sozinho: rede, 429 e 5xx. */
 export function criarFonteHttp(
   endereco: string,
   { prazoMs = 10_000, esperasMs = [1_000, 2_000] }: Opcoes = {},
 ): Fonte {
   return {
     async buscar(indicador, dataColeta) {
-      const url = new URL(`/${indicador}?data=${dataColeta}`, endereco);
+      const url = new URL(`/v1/series/${indicador}/observacoes?dataColeta=${dataColeta}`, endereco);
       let resposta = await tentar(url, prazoMs);
       for (const espera of esperasMs) {
         if (!temporaria(resposta)) break;

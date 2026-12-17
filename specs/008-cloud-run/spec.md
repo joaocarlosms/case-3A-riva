@@ -8,7 +8,7 @@
 
 **Input**: User description: "Ter um Docker para subir a imagem aprovada no GitHub Actions para o Google Artifact Registry e depois publicá-la no Cloud Run."
 
-**Origem**: extra (P3), parte do RF-16 do [PRD](../../docs/prd.md). Coloca em prática o [plano de deploy](../../docs/plano-de-deploy.md) para o painel. O case exige só a execução local, que não muda.
+**Origem**: extra (P3), parte do RF-16 do [PRD](../../docs/prd/README.md). Coloca em prática o [plano de deploy](../../docs/deploy/README.md) para o painel. O case exige só a execução local, que não muda.
 
 ## User Scenarios & Testing *(mandatory)*
 

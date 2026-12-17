@@ -10,7 +10,7 @@ A versão nova é publicada **sem receber acessos**, verificada e só depois lib
 |---|---|
 | Publicar | O merge na `develop` testa, monta a imagem, confere com os exemplos do case e publica a candidata, sem acessos |
 | Verificar | `scripts/verificar-painel.ts` confere valores, referências, status e alerta pelo endereço |
-| Liberar | Ação **Liberar versão**, iniciada pelo autor: confere antes e depois, e atualiza o coletor com a mesma imagem |
+| Liberar | Ação **Liberar versão**, iniciada pelo autor: confere antes e depois, e atualiza o coletor e a fonte simulada com a mesma imagem |
 | Voltar | A mesma ação, com o commit da versão anterior |
 
 ## 1. Preparar
@@ -24,10 +24,9 @@ A versão nova é publicada **sem receber acessos**, verificada e só depois lib
 
 ## 2. Publicar
 
-Nesta ordem: banco, coletor e painel.
+Primeiro o banco, se houver mudança. Depois, o painel, ainda sem acessos:
 
 ```bash
-gcloud run jobs update coletor --image IMAGEM_DO_COMMIT
 gcloud run deploy painel --image IMAGEM_DO_COMMIT --no-traffic --tag candidata
 ```
 
@@ -50,9 +49,10 @@ O 503 de 11/06 é **esperado**: mostra que o painel se comporta bem quando a fon
 
 ```bash
 gcloud run services update-traffic painel --to-tags candidata=100
+gcloud run jobs update coletor --image IMAGEM_DO_COMMIT
 ```
 
-Repetir a checagem de saúde e a da visão do comercial, e acompanhar os logs por 30 minutos.
+O coletor muda junto com o painel, para os dois usarem sempre a mesma versão. Repetir a checagem de saúde e a da visão do comercial, e acompanhar os logs por 30 minutos.
 
 ## Foi a fonte ou a versão?
 

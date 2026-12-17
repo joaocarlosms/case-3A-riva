@@ -8,7 +8,7 @@
 
 **Input**: User description: "Alertar a falha persistente sem esperar o fim do dia e demonstrar isso localmente ao pessoal."
 
-**Origem**: extra (P3) deste projeto, proposto pelo autor. Nenhum requisito exigido pelo case depende desta entrega. As regras de alerta são as do [system design](../../docs/system-design.md#alertas).
+**Origem**: extra (P3) deste projeto, proposto pelo autor. Nenhum requisito exigido pelo case depende desta entrega. As regras de alerta são as do [system design](../../docs/system-design/README.md#alertas).
 
 ## User Scenarios & Testing *(mandatory)*
 

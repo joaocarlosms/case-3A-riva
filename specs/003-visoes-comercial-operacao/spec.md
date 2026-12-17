@@ -8,7 +8,7 @@
 
 **Input**: User description: "Um painel com a visão do comercial, com texto pronto para o cliente, e outro com a visão da operação, com alertas que dizem o que fazer e o registro das coletas."
 
-**Origem**: extra (P3) deste projeto, proposto pelo autor. Nenhum requisito exigido pelo case depende desta entrega. As regras de coleta e de status são as da [especificação 001](../001-ultimo-valor-confiavel/spec.md), e as de alerta são as do [system design](../../docs/system-design.md#alertas).
+**Origem**: extra (P3) deste projeto, proposto pelo autor. Nenhum requisito exigido pelo case depende desta entrega. As regras de coleta e de status são as da [especificação 001](../001-ultimo-valor-confiavel/spec.md), e as de alerta são as do [system design](../../docs/system-design/README.md#alertas).
 
 ## User Scenarios & Testing *(mandatory)*
 

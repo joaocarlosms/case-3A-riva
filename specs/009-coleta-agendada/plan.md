@@ -91,4 +91,4 @@ Toda resposta traz o cabeçalho `x-fonte-simulada: true`.
 | Execução local igual (FR-011) | Testes e saídas, em cópia limpa |
 | Coleta na nuvem (FR-005, SC-001, SC-002) | 3 execuções iniciadas pelo agendador e conferência do painel |
 | Versão e contas (FR-008, FR-009, SC-004) | Configuração lida do GCP e ações recusadas |
-| Documentos (FR-012) e custo (SC-005) | Revisão do texto e da estimativa em docs/infraestrutura.md |
+| Documentos (FR-012) e custo (SC-005) | Revisão do texto e da estimativa em docs/infraestrutura/README.md |

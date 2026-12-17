@@ -74,6 +74,7 @@ src/
 tests/servicos/
 ├── repositorio.test.ts               # muda: os mesmos testes nos dois armazenamentos
 └── verificacao.test.ts               # novo: a conferência recusa uma versão errada
+tests/paginas/demonstracao-web.test.ts # muda: compara os dois armazenamentos
 README.md e docs/                     # mudam: link e o que segue planejado
 ```
 
@@ -81,7 +82,7 @@ README.md e docs/                     # mudam: link e o que segue planejado
 
 ## Como funciona
 
-1. **Preparar o GCP, uma vez.** O script ativa os serviços e cria o repositório de imagens, a conta do painel, o segredo e o acesso do GitHub. Também cria o serviço com uma página de exemplo do Google, para toda versão nossa já nascer sem acessos.
+1. **Preparar o GCP, uma vez.** O script ativa os serviços, usa o registro de imagens já criado pelo autor e cria a conta do painel, o segredo e o acesso do GitHub. Também cria o serviço com uma página de exemplo do Google, para toda versão nossa já nascer sem acessos.
 2. **Merge na `develop`.** Verificações, imagem, conferência da imagem, envio e publicação como `candidata`. Por último, a conferência da candidata.
 3. **Liberar.** O autor escolhe a versão no GitHub. O programa confere a candidata antes e o link principal depois.
 4. **Voltar.** A mesma ação, com o commit da versão anterior.
@@ -93,7 +94,8 @@ README.md e docs/                     # mudam: link e o que segue planejado
 | Demonstração igual e leve (FR-003, SC-007) | `npm test`; imagem com limite de 512 MB |
 | Execução local igual (FR-012, SC-004) | Testes e saídas atuais, em cópia nova |
 | Imagem conferida sem nuvem (FR-005, FR-006) | GitHub Actions |
-| Conferência recusa erro (FR-007, SC-002) | `npm test`, com respostas erradas criadas por nós, e uma versão com falha proposital |
+| Só publica depois do merge e das verificações (FR-004) | Execuções do GitHub em um PR aberto e depois do merge |
+| Conferência recusa erro (FR-007, SC-002) | `npm test`, com respostas erradas criadas por nós, e a imagem aprovada com uma configuração errada de propósito |
 | Link, liberação e volta (FR-001, FR-002, FR-008, SC-001, SC-003) | [quickstart.md](./quickstart.md) |
 | Acessos e limites (FR-009 a FR-011, SC-005) | Configuração lida do GCP e nova publicação depois da redução |
 | Nenhuma senha (FR-013, SC-006) | Busca no repositório, na imagem e no registro |

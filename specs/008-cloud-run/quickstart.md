@@ -16,7 +16,7 @@
 2. Levar a `develop` para a `main`, para o GitHub mostrar a ação "Liberar versão".
 3. Liberar a candidata. Esperado: o link mostra o painel em uma janela anônima.
 4. Publicar e liberar uma segunda versão e voltar para a primeira. Esperado: menos de 2 minutos.
-5. Publicar uma versão com falha proposital, em teste. Esperado: a conferência impede a liberação.
+5. Publicar a imagem aprovada com o nome do banco errado, sem acessos. Esperado: a conferência impede a liberação. Restaurar a configuração em seguida.
 
 ## Fechar
 

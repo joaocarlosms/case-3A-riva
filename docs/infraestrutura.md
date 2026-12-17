@@ -77,4 +77,4 @@ Preços de 16/12/2026, sem impostos: [Cloud SQL](https://cloud.google.com/sql/pr
 
 ## O que falta
 
-Reduzir os papéis da conta do GitHub Actions, hoje mais amplos do que a publicação exige; enviar o alerta à operação; coletar a data do dia em uma fonte real, com calendário de dias úteis; e criar a produção.
+Enviar o alerta à operação, coletar a data do dia em uma fonte real, com calendário de dias úteis, e criar a produção.

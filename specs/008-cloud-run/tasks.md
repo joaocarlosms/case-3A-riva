@@ -81,10 +81,10 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T016 [US4] Reduzir os papéis da conta `github-actions`, apagar a chave criada à mão e publicar de novo
-- [ ] T017 [P] Atualizar README.md e docs/ com o link, o que foi publicado e o que segue planejado
-- [ ] T018 Procurar senha, e-mail pessoal e endereço de rede no repositório, na imagem e nos registros
-- [ ] T019 Conferir o código com a especificação, o plano e as tarefas (convergência)
+- [ ] T016 [US4] Adiada pelo autor: reduzir os papéis da conta `github-actions`, apagar a chave criada à mão e publicar de novo
+- [X] T017 [P] Atualizar README.md e docs/ com o link, o que foi publicado e o que segue planejado
+- [X] T018 Procurar senha, e-mail pessoal e endereço de rede no repositório, na imagem e nos registros
+- [X] T019 Conferir o código com a especificação, o plano e as tarefas (convergência)
 
 ---
 

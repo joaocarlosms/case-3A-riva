@@ -37,6 +37,8 @@ O status compara a última referência gravada com a esperada, e não a idade do
 3. **Na manhã seguinte:** uma tentativa extra antes do expediente.
 4. **Quando a fonte volta:** busca todas as referências que faltam.
 
+Este é o desenho para uso real. **No ar hoje**, em homologação, estão o passo 1 e uma execução por dia útil, às 19:00; os outros passos precisam de uma fonte com dados novos.
+
 503, 429 e timeout são repetidos. 400 e 404 não, porque a chamada pode estar errada. Na execução local não há novas tentativas: ela registra a falha e conserva o último valor.
 
 ## Alertas
@@ -50,7 +52,7 @@ O comercial vê o aviso no painel. A operação recebe um alerta **só quando pr
 | Dado ainda ausente após a tentativa da manhã | Na manhã seguinte, com mais urgência |
 | Valores em conflito ou resposta fora do contrato | Na hora |
 
-O coletor só escreve um log. O monitoramento o transforma em mensagem, então o canal (e-mail, chat, Telegram, WhatsApp) muda sem alterar o coletor. Localmente, o envio é simulado.
+O coletor só escreve um log. O monitoramento o transforma em mensagem, então o canal (e-mail, chat, Telegram, WhatsApp) muda sem alterar o coletor. O envio ainda não existe: na página de demonstração, ele é simulado.
 
 ## Duas decisões de arquitetura
 

@@ -8,7 +8,7 @@
 
 **Input**: User description: "Criei minha instância no Cloud SQL. Estabelecer a conexão com ela."
 
-**Origem**: extra (P3), parte do RF-16 do [PRD](../../docs/prd.md). O case exige só a execução local, que não muda. As regras e os textos são os das entregas anteriores. A trava para coletas simultâneas é a decisão 14 das [notas](../../docs/notas-de-decisoes.md).
+**Origem**: extra (P3), parte do RF-16 do [PRD](../../docs/prd/README.md). O case exige só a execução local, que não muda. As regras e os textos são os das entregas anteriores. A trava para coletas simultâneas é a decisão 14 das [notas](../../docs/decisoes/README.md).
 
 ## User Scenarios & Testing *(mandatory)*
 

@@ -25,12 +25,18 @@ async function abrirFonte(t: TestContext) {
 test("a fonte simulada responde o anexo, se identifica e recusa o resto", async (t) => {
   const endereco = await abrirFonte(t);
   for (const [indicador, data] of [["cdi", "2026-06-10"], ["ipca", "2026-06-10"], ["cdi", "2026-06-11"]] as const) {
-    const resposta = await fetch(`${endereco}/${indicador}?data=${data}`);
+    const resposta = await fetch(`${endereco}/v1/series/${indicador}/observacoes?dataColeta=${data}`);
     const esperada = await fonteExemplos.buscar(indicador, data);
     assert.deepEqual({ statusHttp: resposta.status, corpo: await resposta.json() }, esperada);
     assert.equal(resposta.headers.get("x-fonte-simulada"), "true");
   }
-  for (const caminho of ["/", "/cdi", "/cdi?data=2026-06-12", "/outra?data=2026-06-10", "/constructor?data=x"]) {
+  for (const caminho of [
+    "/",
+    "/v1/series/cdi/observacoes",
+    "/v1/series/cdi/observacoes?dataColeta=2026-06-12",
+    "/v1/series/outra/observacoes?dataColeta=2026-06-10",
+    "/cdi?dataColeta=2026-06-10",
+  ]) {
     assert.equal((await fetch(endereco + caminho)).status, 404);
   }
 });

@@ -81,7 +81,7 @@ Nada a fazer: sem dependência ou configuração nova.
 ## Phase 7: Polish & Cross-Cutting Concerns
 
 - [X] T013 Verificar no Chrome as três páginas: 1366 × 768, 360 px, escala de cinza, série sem dados, consulta indisponível, pedidos de rede e Lighthouse
-- [X] T014 [P] Atualizar README.md e docs/system-design.md com a notificação simulada
+- [X] T014 [P] Atualizar README.md e docs/system-design/README.md com a notificação simulada
 - [X] T015 Executar specs/006-visual-escuro/quickstart.md em uma cópia limpa do repositório
 - [X] T016 [US4] Trocar a notificação por um botão com ícone de sino em src/components/notificacao-simulada.tsx, com teste em tests/paginas/demonstracao-web.test.ts (pedido do autor depois de ver a tela)
 - [X] T017 [US4] Mostrar o sino com a mensagem na barra do topo da visão da operação: src/components/notificacoes-no-topo.tsx, src/components/navegacao.tsx e src/app/operacao/page.tsx, com testes em tests/paginas/operacao.test.ts e tests/paginas/servidor.e2e.ts (pedido do autor)

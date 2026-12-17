@@ -57,11 +57,12 @@ jobs:
       - name: Direcionar os acessos
         run: gcloud run services update-traffic painel $OPCOES --to-revisions "$VERSAO=100" --quiet
 
-      # O coletor usa a mesma imagem, então muda de versão junto com o painel.
-      - name: Atualizar o coletor
+      # Usam a mesma imagem, então mudam de versão junto com o painel.
+      - name: Atualizar a fonte simulada e o coletor
         run: |
           if [ -n "$(gcloud run jobs list $OPCOES --filter "metadata.name=coletor" --format "value(metadata.name)")" ]; then
             imagem=$(gcloud run revisions describe "$VERSAO" $OPCOES --format "value(spec.containers[0].image)")
+            gcloud run services update fonte-simulada $OPCOES --image "$imagem" --quiet
             gcloud run jobs update coletor $OPCOES --image "$imagem" --quiet
           fi
 

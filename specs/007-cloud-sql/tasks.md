@@ -82,7 +82,7 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [X] T019 [P] Atualizar README.md, docs/prd.md, docs/system-design.md, docs/infraestrutura.md e docs/notas-de-decisoes.md, separando o que está no Cloud SQL do que segue planejado
+- [X] T019 [P] Atualizar README.md, docs/prd/README.md, docs/system-design/README.md, docs/infraestrutura/README.md e docs/decisoes/README.md, separando o que está no Cloud SQL do que segue planejado
 - [X] T020 Validar em cópia nova, sem `.env.local`: testes, lint, tipos, build, `test:pagina` e saídas iguais
 - [X] T021 Procurar credencial, e-mail, endereço de rede e o nome da instância no repositório e no registro do servidor
 - [X] T022 Com a aprovação do autor, remover o IP das redes autorizadas e confirmar que o painel continua funcionando

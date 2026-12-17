@@ -95,7 +95,7 @@ Nada a fazer: sem dependência, configuração ou script novo.
 - [X] T019 Ampliar tests/paginas/servidor.e2e.ts: as duas páginas, `/api/saude` com 200, três registros de coleta e um de alerta depois de 10 visitas a cada página
 - [X] T020 Verificar no Chrome as duas páginas: 360 px sem rolagem horizontal da página, tabela alcançável pelo teclado, escala de cinza e Lighthouse sem erros de acessibilidade
 - [X] T021 [P] Atualizar README.md: as duas visões, o registro e o endereço de saúde
-- [X] T022 [P] Atualizar docs/notas-de-decisoes.md e docs/system-design.md com o que passou a existir
+- [X] T022 [P] Atualizar docs/decisoes/README.md e docs/system-design/README.md com o que passou a existir
 - [X] T023 Executar specs/003-visoes-comercial-operacao/quickstart.md em uma cópia limpa do repositório
 
 ---

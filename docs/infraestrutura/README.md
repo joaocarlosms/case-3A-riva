@@ -7,7 +7,7 @@
 | **No ar, em homologação** | [Painel](https://painel-jmvxzdfa2a-uc.a.run.app) no Cloud Run, banco no Cloud SQL, coletor, agendador, fonte simulada, senhas no Secret Manager e publicação pelo GitHub Actions |
 | **Planejado** | Envio do alerta, fonte real e produção |
 
-![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
+![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O envio do alerta à operação, pelo Cloud Logging e pelo Monitoring, está planejado. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
 ## Serviços
 

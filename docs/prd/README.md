@@ -58,7 +58,7 @@ A equipe comercial consulta CDI e IPCA antes de falar com clientes. A fonte pode
 | RNF-04 | Valores e datas no formato brasileiro |
 | RNF-05 | O CI roda lint, tipos, testes e build em cada PR |
 
-Os critérios de aceite de cada entrega estão nas especificações, em [`specs`](../specs).
+Os critérios de aceite de cada entrega estão nas especificações, em [`specs`](../../specs).
 
 ## Premissas
 

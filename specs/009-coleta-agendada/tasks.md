@@ -24,13 +24,13 @@ description: "Tarefas da entrega: coleta agendada por HTTP"
 
 - [X] T007 [US3] Implementar scripts/preparar-coleta.sh e a atualização do coletor em .github/workflows/liberar.yml
 - [X] T008 Validar em cópia limpa e enviar a branch
-- [ ] T009 Com o autor: integrar na `develop` e liberar a versão
-- [ ] T010 [US3] Rodar scripts/preparar-coleta.sh, iniciar 3 execuções pelo agendador e conferir observações, coletas, painel e acessos
+- [X] T009 Com o autor: integrar na `develop` e liberar a versão
+- [X] T010 [US3] Rodar scripts/preparar-coleta.sh, iniciar 3 execuções pelo agendador e conferir observações, coletas, painel e acessos
 
 ## Phase 4: Fechamento da 008 e da 009
 
 - [ ] T011 Adiada pelo autor: reduzir os papéis da conta `github-actions` e apagar a chave criada à mão (T016 da 008)
-- [ ] T012 Atualizar README.md e docs/ e desenhar o fluxo de publicação em docs/publicacao.excalidraw e docs/publicacao.png, citado em docs/plano-de-deploy.md
+- [X] T012 Atualizar README.md e docs/ e desenhar o fluxo de publicação em docs/publicacao.excalidraw e docs/publicacao.png, citado em docs/plano-de-deploy.md
 - [ ] T013 Procurar segredos, conferir o código com os documentos e levar para a `main`
 
 ## Dependencies

@@ -4,7 +4,7 @@ Painel de CDI e IPCA para uma equipe comercial. Mostra o último valor confiáve
 
 **Painel publicado:** https://painel-jmvxzdfa2a-uc.a.run.app. Se estiver parado, leva alguns segundos para abrir.
 
-A solução roda localmente, como o case pede. Como extra, o painel está no Cloud Run e lê de um banco no Cloud SQL. O coletor ainda não foi publicado: os dados da nuvem foram gravados uma vez.
+A solução roda localmente, como o case pede. Como extra, o painel está no Cloud Run, e um agendador repete as coletas do case todo dia útil, chamando por HTTP uma fonte simulada.
 
 ## Pré-requisitos
 
@@ -75,6 +75,7 @@ Opcional. O Docker é usado só aqui, pelo GitHub Actions.
 1. `GCP_PROJETO=id-do-projeto bash scripts/preparar-gcp.sh` prepara o GCP, uma vez.
 2. O merge na `develop` publica uma versão candidata, que não recebe acessos.
 3. A ação **Liberar versão**, no GitHub, coloca a candidata no link ou volta para um commit anterior.
+4. `GCP_PROJETO=id-do-projeto bash scripts/preparar-coleta.sh` cria a fonte simulada, o coletor e o agendador, uma vez.
 
 Detalhes no [plano de deploy](docs/plano-de-deploy.md).
 
@@ -87,10 +88,10 @@ Detalhes no [plano de deploy](docs/plano-de-deploy.md).
 | Verificações | `tests` |
 | Documentos | `docs` |
 | PRD: requisitos e situação de cada um | [`docs/prd.md`](docs/prd.md) |
-| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md), [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md), [`specs/007-cloud-sql`](specs/007-cloud-sql/spec.md) e [`specs/008-cloud-run`](specs/008-cloud-run/spec.md) |
+| Especificação, plano e tarefas | [`specs/001-ultimo-valor-confiavel`](specs/001-ultimo-valor-confiavel/spec.md), [`specs/002-pagina-web`](specs/002-pagina-web/spec.md), [`specs/003-visoes-comercial-operacao`](specs/003-visoes-comercial-operacao/spec.md), [`specs/004-demonstracao-falha-persistente`](specs/004-demonstracao-falha-persistente/spec.md), [`specs/005-pagina-demonstracao`](specs/005-pagina-demonstracao/spec.md), [`specs/006-visual-escuro`](specs/006-visual-escuro/spec.md), [`specs/007-cloud-sql`](specs/007-cloud-sql/spec.md), [`specs/008-cloud-run`](specs/008-cloud-run/spec.md) e [`specs/009-coleta-agendada`](specs/009-coleta-agendada/spec.md) |
 | System design e diagrama | [`docs/system-design.md`](docs/system-design.md) |
 | Infraestrutura | [`docs/infraestrutura.md`](docs/infraestrutura.md) |
-| Plano de deploy | [`docs/plano-de-deploy.md`](docs/plano-de-deploy.md) |
+| Plano de deploy e fluxo de publicação | [`docs/plano-de-deploy.md`](docs/plano-de-deploy.md) |
 | Registro de uso de IA | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
 
 ## Estrutura

@@ -1,0 +1,14 @@
+# Nada de senha, histórico ou arquivo local dentro da imagem.
+.env*
+.git
+.github
+.claude
+.specify
+.next
+node_modules
+docs
+specs
+tests
+README.md
+Dockerfile
+.dockerignore

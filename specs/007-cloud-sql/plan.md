@@ -59,6 +59,7 @@ specs/007-cloud-sql/
 
 ```text
 .env.example                          # novo: nomes das variáveis, sem valores
+.gitignore                            # muda: libera o .env.example
 .github/workflows/ci.yml              # muda: Postgres para os testes do banco
 next.config.ts                        # muda: o conector fica fora do empacotamento
 scripts/preparar-banco.ts             # novo: banco, tabelas, acessos e cenário
@@ -77,6 +78,8 @@ tests/servicos/
 ├── configuracao-banco.test.ts        # novo
 ├── repositorio.test.ts               # muda: nova forma de gravar
 └── postgres.banco.ts                 # novo: permissões, repetição e disputa
+tests/paginas/servidor.e2e.ts         # muda: ignora a configuração da máquina
+README.md e docs/                     # mudam: o que está no Cloud SQL e o que segue planejado
 ```
 
 **Structure Decision**: mesmas pastas. O nome `.banco.ts` deixa esse teste fora do `npm test`, que continua sem Docker.
@@ -95,7 +98,8 @@ tests/servicos/
 | Configuração ausente, completa e incompleta (FR-002, FR-008) | `npm test` |
 | Repetição, permissões e disputa (FR-004, FR-006, FR-007, SC-002, SC-004, SC-005) | `npm run test:banco`, em um Postgres real |
 | Iniciar não grava (FR-005) e as visões são iguais (SC-001) | Cloud SQL, conforme [quickstart.md](./quickstart.md) |
-| Banco fora do ar e retorno (FR-008) | Postgres do Docker parado e religado |
+| Banco sem tabelas, fora do ar e retorno (FR-008) | `npm run test:banco` e Postgres do Docker parado e religado |
+| Documentos (FR-011) | Revisão do texto e dos links |
 | Nenhum segredo nem endereço (FR-009, FR-010, SC-006) | Busca no repositório e no registro do servidor |
 
 ## Complexity Tracking

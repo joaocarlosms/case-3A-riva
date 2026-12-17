@@ -6,7 +6,6 @@ import { consultar } from "../services/consulta.ts";
 import { executar } from "../services/execucao.ts";
 import { fonteExemplos } from "../services/fonte-exemplos.ts";
 import { eventoDeAlerta, type Registrar } from "../services/registro.ts";
-import { criarRepositorioPglite } from "../services/repositorio-pglite.ts";
 
 export type Painel = ReturnType<typeof montarPainel>;
 
@@ -34,6 +33,8 @@ export function montarPainel(fonte: Fonte, repositorio: Repositorio, registrar?:
 
 /** Ambiente local: respostas do anexo e banco em memória. */
 export async function criarPainelLocal(registrar?: Registrar) {
+  // Carregado só aqui: o coletor da nuvem não usa o banco em memória.
+  const { criarRepositorioPglite } = await import("../services/repositorio-pglite.ts");
   return montarPainel(fonteExemplos, await criarRepositorioPglite(), registrar);
 }
 

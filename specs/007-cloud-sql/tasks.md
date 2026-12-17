@@ -19,8 +19,8 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 ## Phase 1: Setup
 
-- [ ] T001 Instalar `pg`, `@google-cloud/cloud-sql-connector` e `@types/pg` com versões fixas em package.json, deixar o conector fora do empacotamento em next.config.ts e conferir `npm audit`
-- [ ] T002 [P] Criar .env.example com as variáveis de contracts/banco.md, sem valores, e liberá-lo no .gitignore
+- [X] T001 Instalar `pg`, `@google-cloud/cloud-sql-connector` e `@types/pg` com versões fixas em package.json, deixar o conector fora do empacotamento em next.config.ts e conferir `npm audit`
+- [X] T002 [P] Criar .env.example com as variáveis de contracts/banco.md, sem valores, e liberá-lo no .gitignore
 
 ---
 
@@ -28,9 +28,9 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 **⚠️ Bloqueia as histórias. O comportamento não muda.**
 
-- [ ] T003 Mudar em tests/servicos/repositorio.test.ts a gravação para receber a classificação, conforme data-model.md; confirmar que falha
-- [ ] T004 Mudar a gravação em src/domain/tipos.ts e src/services/coletor.ts, com a fonte consultada antes da transação
-- [ ] T005 Separar src/services/estrutura-banco.ts e src/services/repositorio-sql.ts de src/services/repositorio-pglite.ts, com a trava por série e a leitura dentro da transação
+- [X] T003 Mudar em tests/servicos/repositorio.test.ts a gravação para receber a classificação, conforme data-model.md; confirmar que falha
+- [X] T004 Mudar a gravação em src/domain/tipos.ts e src/services/coletor.ts, com a fonte consultada antes da transação
+- [X] T005 Separar src/services/estrutura-banco.ts e src/services/repositorio-sql.ts de src/services/repositorio-pglite.ts, com a trava por série e a leitura dentro da transação
 
 **Checkpoint**: `npm test`, `npm run saida` e `npm run demonstracao` iguais aos de antes.
 
@@ -42,9 +42,9 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 **Independent Test**: seguir o README em uma cópia nova.
 
-- [ ] T006 [US2] Escrever tests/servicos/configuracao-banco.test.ts: ausente, completa, incompleta e instância em formato errado; confirmar que falha
-- [ ] T007 [US2] Implementar src/configs/banco.ts, com erro que cita a variável, e não o valor
-- [ ] T008 [US2] Fazer tests/paginas/servidor.e2e.ts ignorar a configuração da máquina, porque o servidor lê o `.env.local`
+- [X] T006 [US2] Escrever tests/servicos/configuracao-banco.test.ts: ausente, completa, incompleta e instância em formato errado; confirmar que falha
+- [X] T007 [US2] Implementar src/configs/banco.ts, com erro que cita a variável, e não o valor
+- [X] T008 [US2] Fazer tests/paginas/servidor.e2e.ts ignorar a configuração da máquina, porque o servidor lê o `.env.local`
 
 ---
 
@@ -54,13 +54,13 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 **Independent Test**: `npm run test:banco` em um Postgres local.
 
-- [ ] T009 [US3] Criar o comando `test:banco` e tests/servicos/postgres.banco.ts, só para banco local: preparar duas vezes mantém 2 observações e soma 6 coletas; confirmar que falha
-- [ ] T010 [US4] Acrescentar a tests/servicos/postgres.banco.ts que o `painel` não inclui, altera, apaga nem cria, e que o `coletor` não altera, apaga nem cria; confirmar que falha
-- [ ] T011 [US5] Acrescentar a tests/servicos/postgres.banco.ts 20 disputas com valores diferentes, com 1 observação e 1 conflito cada, e uma com valores iguais, sem conflito; confirmar que falha
-- [ ] T012 [US3] Implementar src/services/repositorio-postgres.ts, com limite de 5 conexões, tempo máximo de espera e erros sem endereço
-- [ ] T013 [US3] Completar src/services/estrutura-banco.ts com a criação do banco, das tabelas e dos acessos, podendo ser repetida
-- [ ] T014 [US3] Implementar src/services/conexao-cloud-sql.ts e scripts/preparar-banco.ts, com o comando `banco:preparar` e a saída de contracts/banco.md
-- [ ] T015 [US5] Incluir um Postgres 18 e o `test:banco` em .github/workflows/ci.yml
+- [X] T009 [US3] Criar o comando `test:banco` e tests/servicos/postgres.banco.ts, só para banco local: preparar duas vezes mantém 2 observações e soma 6 coletas; confirmar que falha
+- [X] T010 [US4] Acrescentar a tests/servicos/postgres.banco.ts que o `painel` não inclui, altera, apaga nem cria, e que o `coletor` não altera, apaga nem cria; confirmar que falha
+- [X] T011 [US5] Acrescentar a tests/servicos/postgres.banco.ts 20 disputas com valores diferentes, com 1 observação e 1 conflito cada, e uma com valores iguais, sem conflito; confirmar que falha
+- [X] T012 [US3] Implementar src/services/repositorio-postgres.ts, com limite de 5 conexões, tempo máximo de espera e erros sem endereço
+- [X] T013 [US3] Completar src/services/estrutura-banco.ts com a criação do banco, das tabelas e dos acessos, podendo ser repetida
+- [X] T014 [US3] Implementar src/services/conexao-cloud-sql.ts e scripts/preparar-banco.ts, com o comando `banco:preparar` e a saída de contracts/banco.md
+- [X] T015 [US5] Incluir um Postgres 18 e o `test:banco` em .github/workflows/ci.yml
 
 **Checkpoint**: `npm run test:banco` passa no Postgres local.
 
@@ -72,8 +72,8 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 **Independent Test**: comparar as visões com as da execução em memória.
 
-- [ ] T016 [US1] Acrescentar a tests/servicos/postgres.banco.ts: visões iguais às da memória, iniciar sem gravar, banco sem tabelas com orientação no registro, falha com 503 e retorno sem reiniciar; confirmar que falha
-- [ ] T017 [US1] Escolher o banco em src/containers/painel-web.ts, com a conexão aberta na primeira consulta e refeita após falha
+- [X] T016 [US1] Acrescentar a tests/servicos/postgres.banco.ts: visões iguais às da memória, iniciar sem gravar, banco sem tabelas com orientação no registro, falha com 503 e retorno sem reiniciar; confirmar que falha
+- [X] T017 [US1] Escolher o banco em src/containers/painel-web.ts, com a conexão aberta na primeira consulta e refeita após falha
 - [ ] T018 [US1] Gerar as senhas dos dois acessos no `.env.local`, sem exibi-las, preparar o Cloud SQL e executar os passos 1 a 3 de quickstart.md
 
 **Checkpoint**: o painel mostra o fim do dia 2 lido do Cloud SQL.

@@ -1,8 +1,10 @@
+import { lerConfiguracaoDoBanco } from "../configs/banco.ts";
 import { FIM_DO_DIA_2 } from "../configs/cenario.ts";
-import type { SituacaoSerie } from "../domain/tipos.ts";
+import type { Repositorio, SituacaoSerie } from "../domain/tipos.ts";
 import type { SituacaoOperacao } from "../services/consulta-operacao.ts";
+import { fonteExemplos } from "../services/fonte-exemplos.ts";
 import { registrarNoLog } from "../services/registro.ts";
-import { criarPainelLocal, processarCenario, type Painel } from "./painel.ts";
+import { criarPainelLocal, montarPainel, processarCenario, type Painel } from "./painel.ts";
 
 // O Next.js pode carregar a inicialização e a página em cópias separadas deste módulo.
 // O globalThis é o mesmo para as duas.
@@ -19,9 +21,30 @@ export async function prepararPainelWeb(
   servidor.painelDoCase = painel;
 }
 
-/** Uma falha na preparação não derruba o servidor: a página avisa que a consulta está indisponível. */
+/** Lê o que já está gravado. Não cria tabelas nem faz coletas. */
+export function usarBancoGravado(repositorio: Repositorio): void {
+  servidor.painelDoCase = montarPainel(fonteExemplos, repositorio);
+}
+
+/**
+ * Com o Cloud SQL configurado, só lê; sem configuração, processa o cenário em memória.
+ * Uma falha aqui não derruba o servidor: a página avisa que a consulta está indisponível.
+ */
 export async function iniciarServidor(criar?: () => Promise<Painel>): Promise<void> {
   try {
+    servidor.painelDoCase = undefined;
+    const configuracao = criar ? null : lerConfiguracaoDoBanco();
+    if (configuracao) {
+      const { instancia, banco, senhaPainel } = configuracao;
+      // Carregados só aqui: a execução local não usa o Cloud SQL.
+      const { abrirCloudSql } = await import("../services/conexao-cloud-sql.ts");
+      const { criarRepositorioPostgres } = await import("../services/repositorio-postgres.ts");
+      usarBancoGravado(
+        criarRepositorioPostgres(() => abrirCloudSql(instancia, { usuario: "painel", senha: senhaPainel, banco })),
+      );
+      console.log("Lendo do Cloud SQL");
+      return;
+    }
     await prepararPainelWeb(criar);
     console.log("Cenário do case preparado");
   } catch (erro) {

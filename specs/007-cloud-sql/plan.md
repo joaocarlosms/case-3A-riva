@@ -66,6 +66,7 @@ scripts/preparar-banco.ts             # novo: banco, tabelas, acessos e cenário
 src/
 ├── configs/banco.ts                  # novo: lê e confere a configuração
 ├── containers/painel-web.ts          # muda: escolhe o banco ao iniciar
+├── containers/preparacao-banco.ts    # novo: prepara o banco e executa o cenário
 ├── domain/tipos.ts                   # muda: gravação recebe a classificação
 └── services/
     ├── coletor.ts                    # muda: classifica dentro da gravação

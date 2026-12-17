@@ -20,6 +20,8 @@ test("o servidor prepara o cenário uma vez, e 10 visitas a cada página não cr
   const next = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(porta)],
+    // O Next.js lê o .env.local, mas não troca o que já está definido: o teste nunca acessa a nuvem.
+    { env: { ...process.env, CLOUD_SQL_INSTANCIA: "" } },
   );
   let log = "";
   next.stdout.on("data", (parte) => (log += parte));

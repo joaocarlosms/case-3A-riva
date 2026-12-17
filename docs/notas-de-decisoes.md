@@ -32,6 +32,8 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 26 | A imagem conferida no GitHub Actions é a mesma que vai ao ar | Nada é montado de novo depois da aprovação |
 | 27 | Versão nova entra sem acessos, e o autor libera | Uma versão com erro não chega a quem usa, e voltar é a mesma ação |
 | 28 | GitHub acessa o GCP com credencial temporária | Não há chave para guardar nem para vazar |
+| 29 | A coleta agendada repete as três coletas do case | A fonte só tem esses dias, e a repetição mostra que nada é duplicado |
+| 30 | Falha da fonte não é erro do coletor | Ela fica registrada e aparece no painel; erro é não conseguir gravar |
 
 ## Descartado
 

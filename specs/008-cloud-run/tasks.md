@@ -21,8 +21,8 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 **⚠️ Bloqueia a publicação. O comportamento não muda.**
 
-- [ ] T001 Rodar os testes de tests/servicos/repositorio.test.ts nos dois armazenamentos e acrescentar a tests/paginas/demonstracao-web.test.ts que os sete momentos são iguais com os dois; confirmar que falham
-- [ ] T002 Implementar src/services/repositorio-memoria.ts e usá-lo em src/containers/demonstracao.ts
+- [X] T001 Rodar os testes de tests/servicos/repositorio.test.ts nos dois armazenamentos e acrescentar a tests/paginas/demonstracao-web.test.ts que os sete momentos são iguais com os dois; confirmar que falham
+- [X] T002 Implementar src/services/repositorio-memoria.ts e usá-lo em src/containers/demonstracao.ts
 
 **Checkpoint**: `npm test` passa, e `npm run demonstracao` imprime o mesmo texto.
 
@@ -34,11 +34,11 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 **Independent Test**: integrar um PR e acompanhar a execução.
 
-- [ ] T003 [US2] Escrever tests/servicos/verificacao.test.ts: aceita as páginas certas e recusa saúde 503, valor errado, status errado, alerta ausente e aviso ausente; confirmar que falha
-- [ ] T004 [US2] Implementar scripts/verificar-painel.ts conforme contracts/publicacao.md
-- [ ] T005 [US2] Criar Dockerfile e .dockerignore e ligar a saída reduzida em next.config.ts só na montagem da imagem
-- [ ] T006 [US2] Conferir a imagem na máquina do autor: sem configuração, com o Cloud SQL em 512 MB, sem usuário administrador e sem senha dentro
-- [ ] T007 [US2] Acrescentar a .github/workflows/ci.yml a publicação da candidata, só em merge na `develop`, depois das verificações, uma por vez e com credencial temporária
+- [X] T003 [US2] Escrever tests/servicos/verificacao.test.ts: aceita as páginas certas e recusa saúde 503, valor errado, status errado, alerta ausente e aviso ausente; confirmar que falha
+- [X] T004 [US2] Implementar scripts/verificar-painel.ts conforme contracts/publicacao.md
+- [X] T005 [US2] Criar Dockerfile e .dockerignore e ligar a saída reduzida em next.config.ts só na montagem da imagem
+- [X] T006 [US2] Conferir a imagem na máquina do autor: sem configuração, com o Cloud SQL em 512 MB, sem usuário administrador e sem senha dentro
+- [X] T007 [US2] Acrescentar a .github/workflows/ci.yml a publicação da candidata, só em merge na `develop`, depois das verificações, uma por vez e com credencial temporária
 
 **Checkpoint**: a imagem passa na conferência, sem a nuvem.
 
@@ -50,8 +50,8 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 **Independent Test**: rodar o script duas vezes e listar os acessos.
 
-- [ ] T008 [US4] Implementar scripts/preparar-gcp.sh: serviços, regra de limpeza no registro já criado pelo autor, conta `painel`, segredo, acesso do GitHub e serviço inicial com 512 MB e até 2 instâncias
-- [ ] T009 [US4] Rodar o script no projeto do autor, repetir e conferir que a conta `painel` só conecta ao banco e lê a própria senha
+- [X] T008 [US4] Implementar scripts/preparar-gcp.sh: serviços, regra de limpeza no registro já criado pelo autor, conta `painel`, segredo, acesso do GitHub e serviço inicial com 512 MB e até 2 instâncias
+- [X] T009 [US4] Rodar o script no projeto do autor, repetir e conferir que a conta `painel` só conecta ao banco e lê a própria senha
 
 ---
 
@@ -61,7 +61,7 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 **Independent Test**: liberar, voltar e conferir o link.
 
-- [ ] T010 [US3] Criar .github/workflows/liberar.yml: confere a versão antes, direciona os acessos e confere o link depois, com o commit opcional para voltar
+- [X] T010 [US3] Criar .github/workflows/liberar.yml: confere a versão antes, direciona os acessos e confere o link depois, com o commit opcional para voltar
 
 ---
 
@@ -71,7 +71,7 @@ description: "Tarefas da entrega: publicação do painel no Cloud Run"
 
 **Independent Test**: janela anônima, em outra rede.
 
-- [ ] T011 [US1] Validar em cópia nova, sem configuração: testes, lint, tipos, build, `test:pagina` e saídas iguais
+- [X] T011 [US1] Validar em cópia nova, sem configuração: testes, lint, tipos, build, `test:pagina` e saídas iguais
 - [ ] T012 [US1] Com o autor: criar as duas variáveis no GitHub, integrar o PR na `develop` e conferir a candidata
 - [ ] T013 [US1] Com o autor: levar a `develop` para a `main`, liberar a candidata e conferir o link em uma janela anônima
 - [ ] T014 [US3] Com o autor: publicar uma segunda versão, liberar, voltar para a primeira em menos de 2 minutos e liberar a segunda de novo

@@ -64,7 +64,7 @@ Opcional, e exige uma instância própria no GCP. Sem essa configuração, o pai
 3. Rode `npm run banco:preparar` uma vez. Ele cria o banco, as tabelas e os acessos, e grava o cenário do case.
 4. Rode `npm run dev`. O terminal mostra "Lendo do Cloud SQL".
 
-A saída no terminal, a demonstração e os testes continuam no banco em memória. `npm run test:banco` confere as permissões e as coletas simultâneas em um Postgres local.
+A saída no terminal, a demonstração e os testes continuam em memória. `npm run test:banco` confere as permissões e as coletas simultâneas em um Postgres local.
 
 ## Onde encontrar
 

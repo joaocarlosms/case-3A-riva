@@ -28,6 +28,10 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 22 | Visual escuro, com um significado por cor | Situação reconhecida de longe, sempre com texto |
 | 23 | Conector do Google e dois usuários criados por SQL: um só lê, outro lê e inclui | Dispensa liberar IP, e nenhum dos dois consegue alterar o último valor válido |
 | 24 | Cloud SQL fora do ar mostra aviso, sem trocar para a memória | A troca mostraria dados de outra origem sem ninguém perceber |
+| 25 | Demonstração em listas na memória, sem o PGlite | O pico cai de 1,1 GB para 82 MB, com os mesmos sete momentos |
+| 26 | A imagem conferida no GitHub Actions é a mesma que vai ao ar | Nada é montado de novo depois da aprovação |
+| 27 | Versão nova entra sem acessos, e o autor libera | Uma versão com erro não chega a quem usa, e voltar é a mesma ação |
+| 28 | GitHub acessa o GCP com credencial temporária | Não há chave para guardar nem para vazar |
 
 ## Descartado
 

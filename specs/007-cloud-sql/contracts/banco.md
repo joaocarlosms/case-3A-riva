@@ -34,4 +34,4 @@ Observações gravadas: 2
 
 ## Falha do banco
 
-As páginas e `/api/saude` seguem os contratos da entrega [003](../003-visoes-comercial-operacao/contracts/saude.md): aviso de consulta indisponível e 503.
+As páginas e `/api/saude` seguem os contratos da entrega [003](../../003-visoes-comercial-operacao/contracts/saude.md): aviso de consulta indisponível e 503.

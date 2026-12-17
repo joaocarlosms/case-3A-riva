@@ -1,5 +1,6 @@
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { criarRepositorioMemoria } from "../../src/services/repositorio-memoria.ts";
 import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 import type { Observacao, RegistroColeta, Repositorio } from "../../src/domain/tipos.ts";
 
@@ -14,103 +15,110 @@ function coleta(dataColeta: string, conflitos: Observacao[] = []): RegistroColet
   return { indicador: "cdi", dataColeta, resultado: "sucesso", conflitos, rejeitados: 0, novas: 0, repetidas: 0 };
 }
 
-test("gravar a mesma observação duas vezes mantém uma linha, com o valor como número", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
+const ARMAZENAMENTOS = {
+  "banco em memória (PGlite)": criarRepositorioPglite,
+  "listas em memória": async () => criarRepositorioMemoria(),
+};
 
-  await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
-  await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
+for (const [nome, criar] of Object.entries(ARMAZENAMENTOS)) describe(nome, () => {
+  test("gravar a mesma observação duas vezes mantém uma linha, com o valor como número", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
 
-  assert.deepEqual(await repositorio.listarObservacoes("cdi"), [cdiDia10]);
-  assert.deepEqual(await repositorio.listarObservacoes("ipca"), []);
-});
+    await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
+    await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
 
-test("a observação gravada não é alterada por uma gravação posterior", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
+    assert.deepEqual(await repositorio.listarObservacoes("cdi"), [cdiDia10]);
+    assert.deepEqual(await repositorio.listarObservacoes("ipca"), []);
+  });
 
-  // Criado para o teste: outro valor para a mesma referência.
-  const outroValor: Observacao = { ...cdiDia10, valor: 0.05 };
+  test("a observação gravada não é alterada por uma gravação posterior", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
 
-  await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
-  await gravar(repositorio, coleta("2026-06-11"), [outroValor]);
+    // Criado para o teste: outro valor para a mesma referência.
+    const outroValor: Observacao = { ...cdiDia10, valor: 0.05 };
 
-  assert.deepEqual(await repositorio.listarObservacoes("cdi"), [cdiDia10]);
-});
+    await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
+    await gravar(repositorio, coleta("2026-06-11"), [outroValor]);
 
-test("coletaMaisRecente devolve null sem coleta e a de maior id quando há mais de uma", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
+    assert.deepEqual(await repositorio.listarObservacoes("cdi"), [cdiDia10]);
+  });
 
-  assert.equal(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), null);
+  test("coletaMaisRecente devolve null sem coleta e a de maior id quando há mais de uma", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
 
-  // Criado para o teste: duas coletas na mesma data, a primeira com falha.
-  const falha: RegistroColeta = { ...coleta("2026-06-11"), resultado: "fonte_indisponivel" };
-  await gravar(repositorio, falha, []);
-  await gravar(repositorio, coleta("2026-06-11"), []);
+    assert.equal(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), null);
 
-  assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), coleta("2026-06-11"));
-  assert.equal(await repositorio.coletaMaisRecente("ipca", "2026-06-11"), null);
-});
+    // Criado para o teste: duas coletas na mesma data, a primeira com falha.
+    const falha: RegistroColeta = { ...coleta("2026-06-11"), resultado: "fonte_indisponivel" };
+    await gravar(repositorio, falha, []);
+    await gravar(repositorio, coleta("2026-06-11"), []);
 
-test("se uma parte da gravação falha, nada fica gravado", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
+    assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), coleta("2026-06-11"));
+    assert.equal(await repositorio.coletaMaisRecente("ipca", "2026-06-11"), null);
+  });
 
-  // Criado para o teste: um valor que o banco recusa, depois de uma observação válida.
-  const invalida = { ...cdiDia10, referencia: "2026-06-11", valor: "não é número" } as unknown as Observacao;
+  test("se uma parte da gravação falha, nada fica gravado", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
 
-  await assert.rejects(gravar(repositorio, coleta("2026-06-11"), [cdiDia10, invalida]));
+    // Criado para o teste: um valor que o banco recusa, depois de uma observação válida.
+    const invalida = { ...cdiDia10, referencia: "2026-06-11", valor: "não é número" } as unknown as Observacao;
 
-  assert.deepEqual(await repositorio.listarObservacoes("cdi"), []);
-  assert.equal(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), null);
-});
+    await assert.rejects(gravar(repositorio, coleta("2026-06-11"), [cdiDia10, invalida]));
 
-test("os conflitos e os rejeitados voltam iguais aos gravados", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
+    assert.deepEqual(await repositorio.listarObservacoes("cdi"), []);
+    assert.equal(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), null);
+  });
 
-  // Criado para o teste: dois valores divergentes recebidos para a mesma referência.
-  const conflitos: Observacao[] = [
-    { ...cdiDia10, referencia: "2026-06-11", valor: 0.04 },
-    { ...cdiDia10, referencia: "2026-06-11", valor: 0.05 },
-  ];
+  test("os conflitos e os rejeitados voltam iguais aos gravados", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
 
-  const registro = { ...coleta("2026-06-11", conflitos), rejeitados: 3, novas: 2, repetidas: 4 };
-  await gravar(repositorio, registro, []);
+    // Criado para o teste: dois valores divergentes recebidos para a mesma referência.
+    const conflitos: Observacao[] = [
+      { ...cdiDia10, referencia: "2026-06-11", valor: 0.04 },
+      { ...cdiDia10, referencia: "2026-06-11", valor: 0.05 },
+    ];
 
-  assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), registro);
-  assert.deepEqual(await repositorio.listarObservacoes("cdi"), []);
-});
+    const registro = { ...coleta("2026-06-11", conflitos), rejeitados: 3, novas: 2, repetidas: 4 };
+    await gravar(repositorio, registro, []);
 
-test("lista as coletas da mais recente para a mais antiga", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
-  assert.deepEqual(await repositorio.listarColetas(), []);
+    assert.deepEqual(await repositorio.coletaMaisRecente("cdi", "2026-06-11"), registro);
+    assert.deepEqual(await repositorio.listarObservacoes("cdi"), []);
+  });
 
-  await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
-  await gravar(repositorio, { ...coleta("2026-06-10"), indicador: "ipca" }, []);
-  await gravar(repositorio, coleta("2026-06-11"), []);
+  test("lista as coletas da mais recente para a mais antiga", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
+    assert.deepEqual(await repositorio.listarColetas(), []);
 
-  assert.deepEqual(
-    (await repositorio.listarColetas()).map((c) => `${c.indicador} ${c.dataColeta}`),
-    ["cdi 2026-06-11", "ipca 2026-06-10", "cdi 2026-06-10"],
-  );
-});
+    await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
+    await gravar(repositorio, { ...coleta("2026-06-10"), indicador: "ipca" }, []);
+    await gravar(repositorio, coleta("2026-06-11"), []);
 
-test("a classificação recebe só as observações já gravadas da série", async (t) => {
-  const repositorio = await criarRepositorioPglite();
-  t.after(() => repositorio.encerrar());
-  await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
+    assert.deepEqual(
+      (await repositorio.listarColetas()).map((c) => `${c.indicador} ${c.dataColeta}`),
+      ["cdi 2026-06-11", "ipca 2026-06-10", "cdi 2026-06-10"],
+    );
+  });
 
-  const recebidas: Observacao[][] = [];
-  for (const indicador of ["cdi", "ipca"] as const) {
-    const registro = await repositorio.gravarColeta(indicador, (gravadas) => {
-      recebidas.push(gravadas);
-      return { registro: { ...coleta("2026-06-11"), indicador }, novas: [] };
-    });
-    assert.equal(registro.indicador, indicador);
-  }
+  test("a classificação recebe só as observações já gravadas da série", async (t) => {
+    const repositorio = await criar();
+    t.after(() => repositorio.encerrar());
+    await gravar(repositorio, coleta("2026-06-10"), [cdiDia10]);
 
-  assert.deepEqual(recebidas, [[cdiDia10], []]);
+    const recebidas: Observacao[][] = [];
+    for (const indicador of ["cdi", "ipca"] as const) {
+      const registro = await repositorio.gravarColeta(indicador, (gravadas) => {
+        recebidas.push(gravadas);
+        return { registro: { ...coleta("2026-06-11"), indicador }, novas: [] };
+      });
+      assert.equal(registro.indicador, indicador);
+    }
+
+    assert.deepEqual(recebidas, [[cdiDia10], []]);
+  });
 });

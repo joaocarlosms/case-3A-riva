@@ -6,6 +6,7 @@ import { percorrerRoteiro } from "../../src/containers/demonstracao.ts";
 import { consultarDemonstracao, iniciarDemonstracao } from "../../src/containers/demonstracao-web.ts";
 import { consultarFimDoDia2, iniciarServidor } from "../../src/containers/painel-web.ts";
 import { eventoDeAlerta } from "../../src/services/registro.ts";
+import { criarRepositorioPglite } from "../../src/services/repositorio-pglite.ts";
 
 describe("momentos da demonstração", () => {
   it("são sete, calculados uma vez, quando o servidor inicia", async () => {
@@ -30,6 +31,10 @@ describe("momentos da demonstração", () => {
         ["18:00", "vigente", 1],
       ],
     );
+  });
+
+  it("são iguais com as listas em memória e com o Postgres", async () => {
+    assert.deepEqual(await percorrerRoteiro(), await percorrerRoteiro(await criarRepositorioPglite()));
   });
 });
 

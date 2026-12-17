@@ -12,12 +12,12 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 6 | Google Cloud | A empresa já utiliza |
 | 7 | Pastas baseadas em um [artigo sobre Next.js](https://vinniciusgomes.medium.com/arquitetando-uma-aplica%C3%A7%C3%A3o-next-js-4e30f45d69ac), com `domain/` acrescentada | As regras são testadas sem o Next.js |
 | 8 | `develop` para homologação e `main` para produção, com PR e CI | Histórico em etapas e validação antes do merge |
-| 9 | PGlite no local e Cloud SQL na nuvem | Os dois são Postgres, e o local só precisa do Node.js |
+| 9 | PGlite no local e Cloud SQL na nuvem, com as mesmas consultas | Os dois são Postgres, e o local só precisa do Node.js |
 | 10 | Alertar só o que exige ação, uma vez por problema | Alerta demais acaba ignorado |
 | 11 | Cloud Run em vez de servidor sempre ligado | A coleta é curta, e coletor e painel falham separados |
 | 12 | CDI com 3 casas e IPCA com 2; periodicidade sempre visível | As duas taxas não são comparáveis diretamente |
 | 13 | Spec Kit: especificação, plano, tarefas e código | Cada etapa é aprovada antes da seguinte |
-| 14 | Coletas simultâneas: trava no Postgres, na etapa do GCP | Sem ela, um conflito poderia não ser registrado. Não ocorre localmente |
+| 14 | Coletas simultâneas: trava por série no Postgres | Sem ela, um conflito poderia não ser registrado |
 | 15 | Um item inválido não descarta os válidos | Um erro isolado não deixa a equipe sem dados |
 | 16 | Na falha da consulta, nenhum valor aparece | Melhor uma mensagem do que um dado duvidoso |
 | 17 | Visões separadas para comercial e operação | Um precisa do valor; o outro, da próxima ação |
@@ -26,6 +26,8 @@ Resumo do que foi decidido e por quê. As discussões completas estão no histó
 | 20 | Página de demonstração separada | Dados criados por nós não se misturam aos do case |
 | 21 | No máximo 2 arquivos de teste por vez | Cada banco em memória chega a 1,1 GB |
 | 22 | Visual escuro, com um significado por cor | Situação reconhecida de longe, sempre com texto |
+| 23 | Conector do Google e dois usuários criados por SQL: um só lê, outro lê e inclui | Dispensa liberar IP, e nenhum dos dois consegue alterar o último valor válido |
+| 24 | Cloud SQL fora do ar mostra aviso, sem trocar para a memória | A troca mostraria dados de outra origem sem ninguém perceber |
 
 ## Descartado
 

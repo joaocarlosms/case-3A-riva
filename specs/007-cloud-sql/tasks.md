@@ -74,7 +74,7 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 - [X] T016 [US1] Acrescentar a tests/servicos/postgres.banco.ts: visões iguais às da memória, iniciar sem gravar, banco sem tabelas com orientação no registro, falha com 503 e retorno sem reiniciar; confirmar que falha
 - [X] T017 [US1] Escolher o banco em src/containers/painel-web.ts, com a conexão aberta na primeira consulta e refeita após falha
-- [ ] T018 [US1] Gerar as senhas dos dois acessos no `.env.local`, sem exibi-las, preparar o Cloud SQL e executar os passos 1 a 3 de quickstart.md
+- [X] T018 [US1] Gerar as senhas dos dois acessos no `.env.local`, sem exibi-las, preparar o Cloud SQL e executar os passos 1 a 3 de quickstart.md
 
 **Checkpoint**: o painel mostra o fim do dia 2 lido do Cloud SQL.
 
@@ -82,7 +82,7 @@ description: "Tarefas da entrega: conexão com o Cloud SQL"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T019 [P] Atualizar README.md, docs/prd.md, docs/system-design.md, docs/infraestrutura.md e docs/notas-de-decisoes.md, separando o que está no Cloud SQL do que segue planejado
+- [X] T019 [P] Atualizar README.md, docs/prd.md, docs/system-design.md, docs/infraestrutura.md e docs/notas-de-decisoes.md, separando o que está no Cloud SQL do que segue planejado
 - [ ] T020 Validar em cópia nova, sem `.env.local`: testes, lint, tipos, build, `test:pagina` e saídas iguais
 - [ ] T021 Procurar credencial, e-mail, endereço de rede e o nome da instância no repositório e no registro do servidor
 - [ ] T022 Com a aprovação do autor, remover o IP das redes autorizadas e confirmar que o painel continua funcionando

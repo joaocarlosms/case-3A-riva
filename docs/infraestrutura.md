@@ -1,6 +1,6 @@
 # Proposta de infraestrutura
 
-**Provedor:** Google Cloud, que a empresa já utiliza é uma proposta: nada foi publicado, e a execução local não depende dela.
+**Provedor:** Google Cloud, que a empresa já utiliza. É uma proposta, e a execução local não depende dela. **Já existe** o banco de homologação no Cloud SQL, com os dados fictícios do case. O restante está planejado.
 
 ![Diagrama da infraestrutura: a equipe comercial acessa o painel no Cloud Run, que só lê o banco no Cloud SQL. O Cloud Scheduler inicia o coletor no Cloud Run Jobs, que chama a API da fonte, lê e inclui dados no banco e escreve logs. O Cloud Logging e o Monitoring enviam o alerta à operação. O Secret Manager entrega as senhas ao painel e ao coletor.](infraestrutura.png)
 
@@ -56,6 +56,7 @@ A mesma imagem roda em todos os ambientes. Endereços ficam em variáveis do Clo
 | Agendamentos | 0,10 |
 | Cloud Run, senhas, imagens e logs | 0, na faixa gratuita |
 
+- **Banco atual:** foi criado com disco de 20 GB, que não pode ser reduzido. Isso soma perto de US$ 2 por mês.
 - **Controle:** aviso de orçamento em US$ 15 e limite de 2 instâncias do painel.
 - **Limite:** essa máquina não tem garantia de disponibilidade. Em uso real, o primeiro gasto a mais seria o banco.
 - **A confirmar na calculadora:** IP público do banco, que pode aumentar o total, e preços de São Paulo. A conta usa os valores padrão das páginas, que entendemos ser os de Iowa.
@@ -64,4 +65,4 @@ Preços de 16/12/2026, sem impostos: [Cloud SQL](https://cloud.google.com/sql/pr
 
 ## O que falta para publicar
 
-Conexão com o Cloud SQL, chamada HTTP à fonte com novas tentativas, trava para coletas simultâneas, comandos do coletor e do diagnóstico, imagem do contêiner e uma fonte simulada. A página de demonstração continuaria só local, porque usa um banco em memória pesado.
+Chamada HTTP à fonte com novas tentativas, comandos do coletor e do diagnóstico, imagem do contêiner e uma fonte simulada. A página de demonstração continuaria só local, porque usa um banco em memória pesado.

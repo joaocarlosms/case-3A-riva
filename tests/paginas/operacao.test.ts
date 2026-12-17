@@ -102,4 +102,18 @@ describe("coletas na visão da operação", () => {
       "10/06/2026 CDI Sucesso 1 1 0 0",
     ]);
   });
+
+  it("com muitas coletas, mostra as 10 mais recentes e diz quantas existem", async (t) => {
+    await prepararCenario(t);
+    const { coletas } = await consultarOperacaoDoDia2();
+    const linhas = (marcacao: string) => marcacao.split("<tr").length - 2;
+
+    const doze = await html(async () => ({ alertas: [], coletas: Array(4).fill(coletas).flat() }));
+    assert.equal(linhas(doze), 10);
+    assert.match(texto(doze), /As 10 mais recentes, de 12\./);
+
+    const poucas = await html(async () => ({ alertas: [], coletas }));
+    assert.equal(linhas(poucas), 3);
+    assert.doesNotMatch(texto(poucas), /mais recentes, de/);
+  });
 });

@@ -9,18 +9,23 @@
     "lint": "eslint",
     "test": "node --import ./tests/apoio/tsx.ts --test --test-concurrency=2 \"tests/**/*.test.ts\"",
     "test:pagina": "node --test tests/paginas/servidor.e2e.ts",
+    "test:banco": "node --import ./tests/apoio/tsx.ts --test tests/servicos/postgres.banco.ts",
     "typecheck": "tsc --noEmit",
     "saida": "node scripts/saida-dia-2.ts",
-    "demonstracao": "node scripts/demonstracao.ts"
+    "demonstracao": "node scripts/demonstracao.ts",
+    "banco:preparar": "node --env-file-if-exists=.env.local scripts/preparar-banco.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
+    "@google-cloud/cloud-sql-connector": "1.13.2",
     "next": "16.5.2",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

@@ -1,6 +1,6 @@
 # Plano de deploy em homologação
 
-A versão nova é publicada **sem receber acessos**, verificada e só depois liberada. A anterior fica pronta para voltar. É um plano: nada foi publicado ainda.
+A versão nova é publicada **sem receber acessos**, verificada e só depois liberada. A anterior fica pronta para voltar. É um plano: só o banco de homologação já existe; o painel e o coletor ainda não foram publicados.
 
 ## 1. Preparar
 

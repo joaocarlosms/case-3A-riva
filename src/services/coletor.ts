@@ -11,8 +11,8 @@ export async function coletar(
   registrar?: Registrar,
 ): Promise<void> {
   const resposta = await fonte.buscar(indicador, dataColeta);
-  const gravadas = await repositorio.listarObservacoes(indicador);
-  const { registro, novas } = processarColeta(gravadas, indicador, dataColeta, resposta);
-  await repositorio.gravarColeta(registro, novas);
+  const registro = await repositorio.gravarColeta(indicador, (gravadas) =>
+    processarColeta(gravadas, indicador, dataColeta, resposta),
+  );
   registrar?.(eventoDeColeta(registro));
 }
